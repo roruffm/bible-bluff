@@ -133,6 +133,11 @@ export function Home() {
         </details>
       </section>
 
+      <a class="card home-winter" href="/kids-club/">
+        <svg class="home-winter-cup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="m30 30 12 12M14 20h12m-6-6v12"/></svg>
+        <span class="home-winter-copy"><small>Solo-Abenteuer · 6–11 Jahre</small><strong>Biblebluff Kids Club</strong><span>Entdecke Bibelgeschichten mit Professor Bluff.</span></span>
+      </a>
+
       <a class="card home-winter" href="/gluehwein/">
         <svg class="home-winter-cup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M10 19h25l-2 20H12Z" /><path d="M35 22h3a6 6 0 0 1 0 12h-4M18 13c-4-4 4-5 0-9M27 13c-4-4 4-5 0-9" />

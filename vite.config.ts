@@ -54,6 +54,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./src/client/index.html', import.meta.url)),
         gluehwein: fileURLToPath(new URL('./src/client/gluehwein/index.html', import.meta.url)),
+        'kids-club': fileURLToPath(new URL('./src/client/kids-club/index.html', import.meta.url)),
       },
     },
   },

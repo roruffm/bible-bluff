@@ -240,6 +240,7 @@ export function KidsPage() {
       <button type="button" class="kids-button kids-setup-remote" disabled={remote.busy} onClick={() => startShow(true)}>Smartphone-Fernbedienung einrichten</button>
       <button type="button" class="kids-tool kids-preparation-music" aria-pressed={sound === 'on'} onClick={() => { void toggleSound(); }}>{sound === 'on' ? '♫ Musik ausschalten' : '♫ Musik starten'}</button>
       <p class="kids-setup-note">Die Kinder sehen nur die Show. Die Helfer steuern per Fernbedienung.<br/><b>Am Computer: H</b> blendet die Mausbedienung ein oder aus. → / Leertaste: weiter · P: Pause.</p>
+      <p class="kids-setup-note">Alleine auf Entdeckungsreise? <a href="/kids-club/"><b>Zum Biblebluff Kids Club</b></a></p>
       <KidsTechCheck checked={checked} testing={testing} sound={sound} onCheck={() => { void checkTech(); }} fullscreen={canFullscreen ? fullscreen : null} onFullscreen={() => { void toggleFullscreen(); }}/>
       <details class="kids-organizer"><summary>Helferplan & Ablauf</summary><p>Moderation, Beamer-Bedienung und Gruppenhelfer einplanen. Genug Platz für die aktive Gruppe und begleitende Eltern lassen. Elternkarten 1–3 und ein Kissen für die Final-Pantomime bereitlegen.</p><p>Begrüßung 5 Min. · 3 Kapitel je 9 Min. · Showeinlagen 6 Min. · Finale 7 Min. Alle Punkte sind fest geregelt. Gewertet werden nur abgeschlossene Aufgaben. Über „Abschluss“ könnt ihr jederzeit den Endbildschirm zeigen.</p></details></div>
     </section> : <>
