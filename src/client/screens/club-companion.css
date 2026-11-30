@@ -2,6 +2,7 @@
 .club-companion{display:flex;align-items:center;justify-content:center;gap:14px;max-width:760px;margin:16px auto 24px;text-align:left;min-width:0}
 .club-companion-figure{width:140px;flex:0 0 140px;align-self:center}
 .club-companion-figure>.bluff-professor{display:block;width:100%;height:auto;overflow:visible}
+.club-companion .bluff-professor .bluff-canvas{width:240px!important;height:280px!important}
 .club-companion-bubble{position:relative;flex:1;min-width:0;background:#fffdf4;border:2px solid #dac78e;border-radius:22px;padding:18px 20px;box-shadow:0 4px 0 #e7dfc5}
 .club-companion-bubble:before{content:'';position:absolute;left:-10px;top:calc(50% - 9px);width:16px;height:16px;background:#fffdf4;border-left:2px solid #dac78e;border-bottom:2px solid #dac78e;transform:rotate(45deg)}
 .club-companion-name{display:block;color:#7254a0;font-size:14px;font-weight:800;letter-spacing:.2px;margin-bottom:6px}
