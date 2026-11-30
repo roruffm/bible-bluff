@@ -1,0 +1,63 @@
+/* Club-only companion layout: every figure stays in normal document flow. */
+.club-companion{display:flex;align-items:center;justify-content:center;gap:14px;max-width:760px;margin:16px auto 24px;text-align:left;min-width:0}
+.club-companion-figure{width:140px;flex:0 0 140px;align-self:center}
+.club-companion-figure>.bluff-professor{display:block;width:100%;height:auto;overflow:visible}
+.club-companion-bubble{position:relative;flex:1;min-width:0;background:#fffdf4;border:2px solid #dac78e;border-radius:22px;padding:18px 20px;box-shadow:0 4px 0 #e7dfc5}
+.club-companion-bubble:before{content:'';position:absolute;left:-10px;top:calc(50% - 9px);width:16px;height:16px;background:#fffdf4;border-left:2px solid #dac78e;border-bottom:2px solid #dac78e;transform:rotate(45deg)}
+.club-companion-name{display:block;color:#7254a0;font-size:14px;font-weight:800;letter-spacing:.2px;margin-bottom:6px}
+.club-companion .club-companion-copy{font-size:19px;line-height:1.5;margin:0;padding:0;color:#153e4b;text-wrap:pretty}
+.club-companion-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.club-companion-actions>.club-secondary,.club-companion-actions>.club-audio{font-size:17px;min-height:50px;min-width:0;padding:10px 14px}
+.club-companion.is-hero .club-companion-figure{width:175px;flex-basis:175px}
+.club-companion.is-hero .club-companion-copy{font-size:20px}
+.club-companion .professor-showcase .bluff-performer,.club-companion .professor-showcase :is(.bluff-arm-left,.bluff-arm-right,.bluff-head,.bluff-glasses){animation-duration:1.8s;animation-iteration-count:1}
+.club-companion .professor-showcase.motion-applaud :is(.bluff-arm-left,.bluff-arm-right){animation-duration:.7s;animation-iteration-count:2}
+.club-companion.is-speaking .bluff-mouth{transform-box:view-box;transform-origin:120px 160px;animation:club-speaking-mouth .24s ease-in-out infinite alternate}
+.club-companion.is-speaking .bluff-arm-right{animation:professor-open-right 2.4s ease-in-out infinite}
+.club-companion.companion-puzzle-help .bluff-puzzle-piece{transform-box:fill-box;transform-origin:center;animation:club-piece-offer 1.3s ease-out 1}
+.club-story-gallery>.club-companion,.puzzle-gallery>.club-companion{max-width:710px;margin-top:20px}
+.club .club-welcome{max-width:900px}
+.club .club-welcome-scene{gap:16px;align-items:center}
+.club-welcome-scene>.club-companion{flex:1;margin:0;max-width:550px}
+.club-welcome-scene>.club-next-story{flex:0 0 205px;transform:rotate(2deg)}
+.club .club-result{max-width:900px}
+.club-result-scene{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.6fr);align-items:center;gap:16px;margin:22px 0}
+.club-result-scene>.club-correct-art{width:100%;max-width:260px;margin:0 auto}
+.club-result-scene>.club-companion{margin:0}
+.club-result-scene .club-companion.is-hero .club-companion-figure{width:135px;flex-basis:135px}
+.club-more>.club-companion{margin:8px auto 20px}
+.club .club-more summary>svg{width:28px;height:28px;color:#7254a0}
+.club-finish>.club-companion{max-width:660px}
+.puzzle-main .club-companion{max-width:830px}
+.puzzle-main>section>.club-companion:not(.is-hero){margin:14px auto 24px}
+.puzzle-success>.club-companion{margin:22px auto}
+@keyframes club-speaking-mouth{from{transform:scaleY(.85)}to{transform:scaleY(1.4)}}
+@keyframes club-piece-offer{0%,100%{translate:0 0}45%{translate:0 -9px;rotate:-7deg}}
+@media(max-width:700px){
+  .club-companion{gap:8px;margin:12px auto 20px;align-items:center}
+  .club-companion-figure{width:94px;flex-basis:94px}
+  .club-companion.is-hero .club-companion-figure{width:112px;flex-basis:112px}
+  .club-companion-bubble{padding:13px 14px;border-radius:17px;box-shadow:0 3px 0 #e7dfc5}
+  .club-companion-name{font-size:14px;margin-bottom:4px}
+  .club-companion .club-companion-copy,.club-companion.is-hero .club-companion-copy{font-size:17px;line-height:1.45}
+  .club-companion-actions{gap:8px;margin-top:12px}
+  .club-companion-actions>.club-secondary,.club-companion-actions>.club-audio{font-size:16px;padding:9px 10px;min-height:48px;gap:6px}
+  .club-companion-actions .club-hint-button{font-size:17px}
+  .club .club-welcome-scene{flex-direction:column;gap:20px}
+  .club-welcome-scene>.club-next-story{width:200px;flex-basis:auto}
+  .club .club-result-scene{grid-template-columns:1fr;gap:12px;margin-top:18px}
+  .club-result-scene>.club-correct-art{max-width:205px}
+  .club-result-scene .club-companion.is-hero .club-companion-figure{width:112px;flex-basis:112px}
+  .club-more>.club-companion .club-companion-figure{width:85px;flex-basis:85px}
+  .club-more>.club-companion .club-companion-bubble{padding:12px}
+  .puzzle-main>section>.club-companion:not(.is-hero){margin-bottom:20px}
+}
+@media(max-width:370px){
+  .club-companion-figure{width:78px;flex-basis:78px}
+  .club-companion.is-hero .club-companion-figure,.club-result-scene .club-companion.is-hero .club-companion-figure{width:95px;flex-basis:95px}
+  .club-companion-bubble{padding:11px 12px}
+  .club-companion .club-companion-copy,.club-companion.is-hero .club-companion-copy{font-size:16px}
+  .club-companion-actions{flex-direction:column}
+  .club-companion-actions>button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.club-companion *,.club-companion *:before{animation:none!important;transition:none!important}}

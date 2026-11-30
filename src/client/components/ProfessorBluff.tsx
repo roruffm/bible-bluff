@@ -30,7 +30,7 @@ const LABELS: Partial<Record<ProfessorMotion, string>> = {
 };
 
 /** Gezeichnete Grundposen bleiben auch nach der kurzen Bewegung und ohne Animation erkennbar. */
-export function ProfessorBluff({ mood = 'confident', motion }: { mood?: ProfessorMood; motion?: ProfessorMotion }) {
+export function ProfessorBluff({ mood = 'confident', motion, item }: { mood?: ProfessorMood; motion?: ProfessorMotion; item?: 'puzzle' }) {
   const pose = motion ? POSES[motion] : 'explain', expression = expressionFor(mood, motion);
   const label = motion && LABELS[motion] || (mood === 'startled' ? 'erschrickt über eure Punkte' : mood === 'kind' ? 'macht euch Mut' : mood === 'panic' ? 'ist aufgeregt' : '');
   return <svg class={`bluff-professor professor-character mood-${mood} pose-${pose}${motion ? ` professor-showcase motion-${motion}` : ''}`} data-motion={motion} data-pose={pose} data-expression={expression} viewBox={motion ? '-28 -38 296 326' : '0 0 240 280'} role="img" aria-label={`Professor Bluff${label ? ` ${label}` : ''}`}>
@@ -54,6 +54,10 @@ export function ProfessorBluff({ mood = 'confident', motion }: { mood?: Professo
         </g>
         <BluffHead expression={expression}/>
         <Arms pose={pose}/>
+        {item==='puzzle'&&<g class="bluff-puzzle-piece" transform={`translate(${pose==='welcome'?217:220} ${pose==='welcome'?153:180}) rotate(12)`} fill="#ffda69" stroke="#12324a" stroke-width="3" stroke-linejoin="round">
+          <path d="M-17-17h11q-4-12 5-12t5 12h13v11q12-4 12 5T17 4v13H5q4 12-5 12t-5-12h-12V5q-12 4-12-5t12-5z"/>
+          <path d="m-8 1 5 5L8-6" fill="none" stroke="#a77725" stroke-linecap="round"/>
+        </g>}
         {(expression === 'flustered' || expression === 'worried') && <g class="bluff-sweat" fill="#78dbe0" stroke="#12324a" stroke-width="2.5"><path d="M193 67q16 23 3 26-14-2-3-26"/></g>}
       </g>
     </svg>
