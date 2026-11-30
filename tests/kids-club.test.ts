@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { CLUB_STATIONS, clubRiddle, freshClubGame, readClubGame, updateClubGame } from '../src/shared/kids-club';
+import { CLUB_STATIONS, clubMapStations, clubRiddle, freshClubGame, readClubGame, updateClubGame } from '../src/shared/kids-club';
 
 describe('Kids Club solo expedition',()=>{
-  it.each(['discover','detective'] as const)('can finish all six stations in %s, awarding each card once',level=>{
+  it.each(['discover','detective'] as const)('can finish every station in %s, awarding each card once',level=>{
     let game=freshClubGame(level);
-    for(let i=0;i<6;i++) {
+    for(let i=0;i<CLUB_STATIONS.length;i++) {
       game=updateClubGame(game,{type:'start'});
       game=updateClubGame(game,{type:'answer',index:clubRiddle(game).correct});
       expect(game.stars).toHaveLength(i+1);
@@ -12,7 +12,7 @@ describe('Kids Club solo expedition',()=>{
       expect(readClubGame(JSON.stringify(game))).toEqual(game);
       game=updateClubGame(game,{type:'next'});
     }
-    expect(game.phase).toBe('finished');expect(game.stars).toEqual([3,3,3,3,3,3]);
+    expect(game.phase).toBe('finished');expect(game.stars).toEqual(CLUB_STATIONS.map(()=>3));
     expect(readClubGame(JSON.stringify(game))).toEqual(game);
   });
   it('allows retries with help and still awards a card; rejects duplicate/invalid taps',()=>{
@@ -31,6 +31,23 @@ describe('Kids Club solo expedition',()=>{
     let game=updateClubGame(freshClubGame(),{type:'start'});
     game=updateClubGame(game,{type:'answer',index:2});game=updateClubGame(game,{type:'hint'});
     expect(readClubGame(JSON.stringify(game))).toEqual(game);
+  });
+  it('continues an old completed expedition at the first new story and keeps all earned stars',()=>{
+    const saved={version:1,level:'discover',step:6,phase:'finished',stars:[3,2,3,1,3,2],wrong:[],hinted:false};
+    const game=readClubGame(JSON.stringify(saved))!;
+    expect(game).toEqual({...saved,version:2,phase:'map'});
+    const next=updateClubGame(game,{type:'start'});
+    expect(next.phase).toBe('question');expect(clubRiddle(next)).toBe(CLUB_STATIONS[6].discover);
+    expect(next.stars).toEqual(saved.stars);
+  });
+  it('keeps hints and retry choices when upgrading an unfinished old save',()=>{
+    const saved={...freshClubGame(),version:1,phase:'question',wrong:[2],hinted:true};
+    expect(readClubGame(JSON.stringify(saved))).toEqual({...saved,version:2});
+  });
+  it('shows six stations per map and keeps the last page safe after the finale',()=>{
+    expect(clubMapStations(0).map(s=>s.index)).toEqual([0,1,2,3,4,5]);
+    expect(clubMapStations(6).map(s=>s.index)).toEqual([6,7,8,9,10,11]);
+    expect(clubMapStations(CLUB_STATIONS.length)).toEqual(clubMapStations(CLUB_STATIONS.length-1));
   });
   it.each([null,'broken','{}',JSON.stringify({...freshClubGame(),step:100}),JSON.stringify({...freshClubGame(),stars:[999]}),JSON.stringify({...freshClubGame(),phase:'finished'}),JSON.stringify({...freshClubGame(),phase:'question',wrong:[0]}),JSON.stringify({...freshClubGame(),wrong:[1,1]})])('safely ignores malformed or inconsistent saves: %s',raw=>{
     expect(readClubGame(raw)).toBeNull();
