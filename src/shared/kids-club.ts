@@ -13,7 +13,7 @@ export const CLUB_COUNT_PICTURES = {
   'friends-12': { kind: 'friends', count: 12 },
 } as const;
 export type ClubCountPicture = keyof typeof CLUB_COUNT_PICTURES;
-export type ClubScenePicture = 'sheep' | 'house' | 'help' | 'friends' | 'bed' | 'children' | 'shepherd' | 'coins' | 'prayer' | 'angel';
+export type ClubScenePicture = 'sheep' | 'house' | 'help' | 'friends' | 'bed' | 'children' | 'shepherd' | 'coins' | 'prayer' | 'angel' | 'horse' | 'healed';
 export type ClubExtraPicture = ClubScenePicture | ClubCountPicture;
 export type ClubPicture = StoryMotif | ClubExtraPicture;
 export interface ClubAnswer { text: string; picture: ClubPicture }
@@ -402,8 +402,8 @@ export const CLUB_STATIONS: readonly ClubStation[] = [
           "picture": "ship"
         },
         {
-          "text": "Auf eine Krone",
-          "picture": "crown"
+          "text": "Auf ein Pferd",
+          "picture": "horse"
         },
         {
           "text": "Auf einen Baum",
@@ -573,27 +573,27 @@ export const CLUB_STATIONS: readonly ClubStation[] = [
       "insight": "Die Freunde gaben nicht auf. Gemeinsam fanden sie einen Weg, ihrem Freund zu helfen."
     },
     "detective": {
-      "question": "Wie viele Freunde trugen den Mann zu Jesus?",
-      "context": "Der Mann liegt auf einer Matte. Seine Freunde tragen ihn zusammen. Sie hoffen, dass Jesus ihm hilft.",
+      "question": "Was tat der Mann, nachdem Jesus ihn geheilt hatte?",
+      "context": "Die Freunde haben den Mann zu Jesus gebracht. Er kann nicht laufen. Jesus sieht ihn und spricht mit ihm.",
       "answers": [
         {
-          "text": "2 Freunde",
-          "picture": "friends-2"
+          "text": "Er blieb auf seiner Matte liegen",
+          "picture": "bed"
         },
         {
-          "text": "4 Freunde",
-          "picture": "friends-4"
+          "text": "Er stand auf und trug seine Matte",
+          "picture": "healed"
         },
         {
-          "text": "12 Freunde",
-          "picture": "friends-12"
+          "text": "Er kletterte auf einen Baum",
+          "picture": "tree"
         }
       ],
       "correct": 1,
-      "hint": "Denk an die vier Ecken einer Matte.",
-      "explanation": "Vier Freunde trugen ihn. Jesus heilte den Mann. Er konnte aufstehen und seine Matte selbst tragen.",
-      "reference": "Markus 2,3–12",
-      "insight": "Du musst nicht alles allein schaffen. Freunde können einander helfen."
+      "hint": "Seine Freunde mussten ihn danach nicht mehr tragen.",
+      "explanation": "Jesus heilte den Mann. Er stand auf, nahm seine Matte und ging nach Hause.",
+      "reference": "Markus 2,10–12",
+      "insight": "Die Menschen staunten und lobten Gott. So etwas hatten sie noch nie gesehen!"
     }
   },
   {

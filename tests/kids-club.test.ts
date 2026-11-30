@@ -64,6 +64,6 @@ describe('Kids Club solo expedition',()=>{
       expect(CLUB_COUNT_PICTURES[answer.picture as ClubCountPicture]).toEqual({count:Number(match[1]),kind:kinds[match[2]]});
       checked++;
     }
-    expect(checked).toBe(9);
+    expect(checked).toBe(6);
   });
 });

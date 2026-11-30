@@ -45,6 +45,22 @@ function RasterPicture({src,background}:{src:string;background:string}) {
 }
 
 const ART: Record<ClubScenePicture,()=>JSX.Element> = {
+  horse:()=> <><rect width="220" height="140" fill="#d5f1ff" stroke="none"/><Cloud x={30} y={28}/><path d="M0 112q110-22 220 0v28H0z" fill="#addd93"/>
+    <path d="M76 104v24m18-24v24m29-24v24m15-24v24" stroke="#b67d51" stroke-width="10"/>
+    <path d="M68 84q-23-8-24 16" fill="none" stroke="#79513d" stroke-width="9"/>
+    <ellipse cx="105" cy="91" rx="43" ry="24" fill="#d9a071"/>
+    <path d="M125 87q12-15 11-42l23 4q3 28-12 49z" fill="#d9a071"/>
+    <path d="M135 43q-7-15-2-20 11 3 12 18m15-1q2-16 10-17 5 9-2 23" fill="#d9a071"/>
+    <path d="M135 44q-12 7-12 35l10 7q-3-21 7-33" fill="#79513d"/>
+    <ellipse cx="156" cy="52" rx="23" ry="22" fill="#d9a071"/><ellipse cx="161" cy="66" rx="18" ry="11" fill="#f1d2ad"/>
+    <Face x={156} y={49} s={.65}/><path d="M151 33q5-8 11 0l-3 14h-5z" fill="#fff4da" stroke="none"/><Spark x={190} y={28}/>
+  </>,
+  healed:()=> <><rect width="220" height="140" fill="#dceff4" stroke="none"/><path d="M0 119h220v21H0z" fill="#d8bf91"/>
+    <path d="m94 104-16 23m29-23 19 22" stroke="#b78d6d" stroke-width="8"/><ellipse cx="75" cy="128" rx="11" ry="5" fill="#79513d"/><ellipse cx="129" cy="127" rx="11" ry="5" fill="#79513d"/>
+    <Kid x={98} y={39} s={.9} robe="#9c87cf" beard="#8a5a3c"/>
+    <g transform="rotate(-18 155 80)"><rect x="139" y="43" width="33" height="73" rx="9" fill="#fff1d5"/><path d="M145 49v61m9-61v61m9-61v61" stroke="#cba97e" stroke-width="2"/><path d="M140 66h31m-31 29h31" stroke="#9c87cf" stroke-width="4"/></g>
+    <path d="m112 75 26 7" stroke="#ffdcc4" stroke-width="8"/><circle cx="141" cy="83" r="5" fill="#ffdcc4"/><Spark x={52} y={31}/><Spark x={190} y={27} r={5}/>
+  </>,
   prayer:()=> <RasterPicture src="/kids-club/prayer-v1.webp" background="#e6eef8"/>,
   angel:()=> <RasterPicture src="/kids-club/angel-v1.webp" background="#fff1d5"/>,
   sheep:()=> <><rect width="220" height="140" fill="#d5f1ff" stroke="none"/><Cloud x={20} y={30}/><path d="M0 110q100-30 220 0v30H0z" fill="#addd93"/><Sheep/><Spark x={181} y={37}/></>,
