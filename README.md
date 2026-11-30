@@ -511,6 +511,17 @@ Nach „Show vorbereiten“ zeigt die Fernbedienung im Bereich „Ablauf“ den 
 
 Die Vorbereitung nimmt die Videodatei in die Offline-Kopie auf; die Smartphone-Fernbedienung benötigt weiterhin Internet.
 
+## Biblebluff Kids Club – Puzzle-Modus
+
+Unter `/kids-club/?mode=puzzle` setzen Kinder von 6 bis 11 Jahren zwölf Bibelbilder zusammen.
+Die Stufen haben 4, 6 und 12 Teile. Ein Teil kann angetippt und anschließend auf seinem Platz
+eingesetzt oder dorthin gezogen werden. Die Bildvorlage und eine Hilfe ohne Zeitdruck bleiben
+erreichbar; fertige Bilder führen zu einer kurzen Erklärung der Bibelgeschichte.
+
+Rätsel und Puzzle lassen sich über die Startseite und das Menü wechseln. Puzzle speichern
+angefangene Bilder und geschaffte Stufen unabhängig vom Rätselspiel auf demselben Gerät.
+Tastaturbedienung ist möglich: Ein Teil mit Enter auswählen, dann seinen Platz wählen.
+
 ## Glühwein-Slide
 
 Das eigenständige Winterspiel ist unter `/gluehwein/` erreichbar; die Startseite verlinkt darauf.
