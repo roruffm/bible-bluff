@@ -142,6 +142,8 @@ body:has(.club){margin:0;background:#f3f8f6;background-image:none}
 .club-result-professor{display:flex;align-items:center;justify-content:center;gap:10px;max-width:700px;margin:auto}
 .club-result-professor .bluff-professor{width:90px;height:115px;flex-shrink:0}
 .club-result-professor p{font-size:15px;color:#74568e;font-weight:600}
+.club-result-professor>div{padding:14px 0}
+.club-result-professor>div>span{display:block;margin-bottom:5px;font-size:10px;letter-spacing:1.3px;font-weight:800;color:#77599c}
 .club-result-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 .club-finish{max-width:830px;margin:0 auto;text-align:center;padding:20px 0}
 .club-finish h1 em{display:block;white-space:normal}

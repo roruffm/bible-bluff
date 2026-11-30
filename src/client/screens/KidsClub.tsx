@@ -38,7 +38,7 @@ export function KidsClubPage() {
     u.onerror=e=>{setSpeaking(false);if(e.error!=='interrupted'&&e.error!=='canceled')setAudioError('Das Vorlesen klappt gerade nicht. Du kannst die Bilder und Texte weiter benutzen.');};
     window.speechSynthesis.speak(u);
   }
-  const questionVoice=()=>`${riddle.question} Professor Bluff überlegt: ${riddle.claim} ${riddle.answers.map((a,i)=>`Antwort ${i+1}: ${a.text}.`).join(' ')} Tippe auf deine Antwort. Mit der Lupe bekommst du einen Tipp.`;
+  const questionVoice=()=>`${riddle.question} Professor Bluff erzählt: ${riddle.context} ${riddle.answers.map((a,i)=>`Antwort ${i+1}: ${a.text}.`).join(' ')} Tippe auf deine Antwort. Mit der Lupe bekommst du einen Tipp.`;
   function act(action:ClubAction){setStarted(true);setGame(g=>updateClubGame(g,action));}
   function choose(index:number){
     if(index===riddle.correct){act({type:'answer',index});}
@@ -56,7 +56,7 @@ export function KidsClubPage() {
   useEffect(()=>{
     if(!started||modal)return;
     if(game.phase==='question')say(questionVoice());
-    else if(game.phase==='reveal')say(`Richtig! ${riddle.explanation} Professor Bluff sagt: ${riddle.reaction} Tippe auf Weiter zur Karte.`);
+    else if(game.phase==='reveal')say(`Richtig! ${riddle.explanation} Professor Bluff sagt: ${riddle.insight} Tippe auf Weiter zur Karte.`);
     else if(game.phase==='finished')say(`Expedition geschafft! Du hast sechs Geschichten entdeckt und ${total} Sterne gesammelt. Deine sechs Entdeckerkarten warten im Sammelalbum.`);
     else if(game.step>0)say(`Weiter geht es mit Station ${game.step+1}: ${station.title}. Tippe auf Nächstes Rätsel.`);
     heading.current?.focus({preventScroll:true});
@@ -77,7 +77,7 @@ export function KidsClubPage() {
 
     <main class="club-main">
       {game.phase==='map' && <>
-        <div class="club-map-heading"><div><p class="club-eyebrow"><span/> DEINE ERSTE EXPEDITION</p><h1 ref={heading} tabIndex={-1}>Dem Bluff <em>auf der Spur.</em></h1><p>Sechs Bibelrätsel. Ein frecher Professor. Und du mittendrin!</p></div>
+        <div class="club-map-heading"><div><p class="club-eyebrow"><span/> DEINE ERSTE EXPEDITION</p><h1 ref={heading} tabIndex={-1}>Die Bibel <em>entdecken.</em></h1><p>Sechs Bibelrätsel. Ein neugieriger Professor. Und du mittendrin!</p></div>
           <fieldset class="club-level"><legend>Wie möchtest du spielen?</legend><button class={game.level==='discover'?'is-selected':''} onClick={()=>changeLevel('discover')} aria-pressed={game.level==='discover'}><span>🔎</span><b>Ich entdecke</b><small>Einfacher · ca. 6–8 Jahre</small></button><button class={game.level==='detective'?'is-selected':''} onClick={()=>changeLevel('detective')} aria-pressed={game.level==='detective'}><span>✦</span><b>Ich kenne mich aus</b><small>Kniffliger · ca. 9–11 Jahre</small></button></fieldset>
         </div>
         <div class="club-expedition">
@@ -91,7 +91,7 @@ export function KidsClubPage() {
           <aside class="club-mission">
             <span class="club-mission-label">PROFESSOR BLUFF WARTET AUF DICH</span>
             <div class="club-professor-welcome"><div class="club-speech"><b>Pssst …</b> Meine Sternenkarte ist weg! Hilfst du mir suchen?</div><ProfessorBluff mood="kind" motion="greet"/></div>
-            <div class="club-mission-copy"><p class="club-eyebrow">STATION {game.step+1} VON 6</p><h2>{station.title}</h2><p>Finde die richtige Antwort. Hör genau hin: Der Professor bringt gerne etwas durcheinander.</p><button class="club-primary" onClick={()=>act({type:'start'})}><Icon name="play"/>{game.step===0?'Abenteuer starten':'Nächstes Rätsel'}</button><span class="club-no-rush">Ohne Zeitdruck · In deinem Tempo</span></div>
+            <div class="club-mission-copy"><p class="club-eyebrow">STATION {game.step+1} VON 6</p><h2>{station.title}</h2><p>Professor Bluff begleitet dich mit spannenden Infos zu jeder Bibelgeschichte. Finde die passende Antwort!</p><button class="club-primary" onClick={()=>act({type:'start'})}><Icon name="play"/>{game.step===0?'Abenteuer starten':'Nächstes Rätsel'}</button><span class="club-no-rush">Ohne Zeitdruck · In deinem Tempo</span></div>
           </aside>
         </div>
       </>}
@@ -100,7 +100,7 @@ export function KidsClubPage() {
         <div class="club-play-top"><button class="club-text-button" onClick={()=>{stopVoice();setGame(g=>g.phase==='reveal'?updateClubGame(g,{type:'next'}):{...g,phase:'map'});}}><Icon name="home"/>Zur Karte</button><div class="club-steps" aria-label={`Station ${game.step+1} von 6`}>{CLUB_STATIONS.map((s,i)=><span key={s.id} class={i<game.step?'is-done':i===game.step?'is-current':''}>{i<game.step?'✓':i+1}</span>)}</div><span class="club-level-badge">{game.level==='discover'?'Entdecker':'Bibelprofi'}</span></div>
         {game.phase==='question'?<>
           <p class="club-eyebrow">STATION {game.step+1} · {station.title.toUpperCase()}</p><h1 ref={heading} tabIndex={-1}>{riddle.question}</h1>
-          <div class="club-professor-tip"><ProfessorBluff mood={game.wrong.length?'kind':'confident'} motion={game.wrong.length?'encourage':'think'}/><div><span>PROFESSOR BLUFF ÜBERLEGT …</span><p>„{riddle.claim}“</p></div></div>
+          <div class="club-professor-tip"><ProfessorBluff mood="kind" motion={game.wrong.length?'encourage':'guide'}/><div><span>PROFESSOR BLUFF ERZÄHLT …</span><p>„{riddle.context}“</p></div></div>
           <div class="club-answer-grid">{riddle.answers.map((answer,i)=><button key={i} class={`club-answer answer-${i}${game.wrong.includes(i)?' is-wrong':''}`} disabled={game.wrong.includes(i)} onClick={()=>choose(i)}><span class="club-answer-number"><i>{['●','▲','■'][i]}</i>{i+1}</span><span class="club-answer-art">{answer.picture?<StoryPicture motif={answer.picture}/>:<span class="club-symbol">{answer.symbol==='Gebet'?'🙏':answer.symbol==='Engel'?'✦':answer.symbol}</span>}</span><b>{answer.text}</b>{game.wrong.includes(i)&&<small>Noch einmal überlegen</small>}</button>)}</div>
           <div class="club-question-actions"><button class="club-secondary" disabled={!canSpeak} onClick={()=>{setStarted(true);say(questionVoice(),true);}}><Icon name="sound"/>{speaking?'Noch einmal hören':'Frage anhören'}</button><button class="club-secondary club-hint-button" onClick={()=>{act({type:'hint'});say(riddle.hint);}} aria-expanded={game.hinted} aria-controls="club-hint"><Icon name="search"/>Ein Tipp, bitte!</button></div>
           {game.hinted&&<p id="club-hint" class="club-hint" role="status"><Icon name="search"/>{riddle.hint}</p>}
@@ -108,8 +108,8 @@ export function KidsClubPage() {
         </>:<>
           <div class="club-result-heading"><span class="club-result-check"><Icon name="check"/></span><p class="club-eyebrow">RÄTSEL GELÖST!</p><h1 ref={heading} tabIndex={-1}>Gut entdeckt!</h1><Stars count={game.stars[game.step]}/></div>
           <div class="club-discovery"><div class="club-discovery-art"><StoryPicture motif={station.picture}/><span>ENTDECKERKARTE {game.step+1}</span></div><div><span class="club-correct-label">DIE RICHTIGE ANTWORT</span><h2>{riddle.answers[riddle.correct].text}</h2><p>{riddle.explanation}</p><span class="club-reference">In der Bibel: {riddle.reference}</span></div></div>
-          <div class="club-result-professor"><ProfessorBluff mood="startled" motion="adjust"/><p>„{riddle.reaction}“</p></div>
-          <div class="club-result-actions"><button class="club-secondary" disabled={!canSpeak} onClick={()=>say(`${riddle.explanation} ${riddle.reaction}`,true)}><Icon name="sound"/>Noch einmal hören</button><button class="club-primary" onClick={()=>act({type:'next'})}>{game.step===5?'Expedition abschließen':'Weiter zur Karte'}</button></div>
+          <div class="club-result-professor"><ProfessorBluff mood="kind" motion="guide"/><div><span>NOCH EINE ENTDECKUNG</span><p>{riddle.insight}</p></div></div>
+          <div class="club-result-actions"><button class="club-secondary" disabled={!canSpeak} onClick={()=>say(`${riddle.explanation} ${riddle.insight}`,true)}><Icon name="sound"/>Noch einmal hören</button><button class="club-primary" onClick={()=>act({type:'next'})}>{game.step===5?'Expedition abschließen':'Weiter zur Karte'}</button></div>
         </>}
       </section>}
 
@@ -122,7 +122,7 @@ export function KidsClubPage() {
     <footer class="club-footer"><a href="/">Biblebluff</a><span>Ein kleines Abenteuer für große Entdecker.</span><div><a href="/kids">Das Gruppenspiel</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></footer>
 
     {modal==='album'&&<ClubDialog title="Dein Sammelalbum" onClose={()=>setModal(null)}><p class="club-dialog-intro">Für jede gelöste Station erhältst du eine Entdeckerkarte. Du hast {game.stars.length} von 6 entdeckt.</p><div class="club-album">{CLUB_STATIONS.map((s,i)=><article key={s.id} class={i<game.stars.length?'is-collected':'is-uncollected'}>{i<game.stars.length?<StoryPicture motif={s.picture}/>:<span class="club-card-mystery">?</span>}<span>KARTE {i+1}</span><h3>{i<game.stars.length?s.sticker:'Noch unentdeckt'}</h3>{i<game.stars.length&&<Stars count={game.stars[i]}/>}</article>)}</div><button class="club-primary" onClick={()=>setModal(null)}>Zurück zu meinem Abenteuer</button></ClubDialog>}
-    {modal==='help'&&<ClubDialog title="So spielst du" onClose={()=>setModal(null)}><div class="club-help-art"><ProfessorBluff mood="kind" motion="guide"/></div><ol class="club-help-list"><li>Starte das nächste Rätsel auf deiner Karte.</li><li>Hör zu oder lies die Frage. Der Professor kann sich irren!</li><li>Tippe auf eine der drei großen Antworten.</li><li>Brauchst du Hilfe? Die Lupe gibt dir einen Tipp.</li><li>Entdecke die Lösung und sammle deine Karte!</li></ol><p>Du hast alle Zeit der Welt. Eine falsche Antwort? Versuch es einfach noch einmal.</p><p>Eine Lösung beim ersten Versuch bringt drei Sterne. Ein Tipp oder ein weiterer Versuch kostet jeweils einen Stern. Du bekommst immer mindestens einen Stern und deine Entdeckerkarte.</p><button class="club-secondary" disabled={!canSpeak} onClick={()=>say('So spielst du. Starte das nächste Rätsel auf deiner Karte. Hör die Frage an und tippe auf eine der drei Antworten. Der Professor kann sich irren. Die Lupe gibt dir einen Tipp. Für jede gelöste Station sammelst du eine Karte. Du hast alle Zeit der Welt.',true)}><Icon name="sound"/>Erklärung anhören</button><p class="club-small-note">Dein Fortschritt bleibt auf diesem Gerät. Die Vorlesestimme hängt von deinem Browser ab.</p></ClubDialog>}
+    {modal==='help'&&<ClubDialog title="So spielst du" onClose={()=>setModal(null)}><div class="club-help-art"><ProfessorBluff mood="kind" motion="guide"/></div><ol class="club-help-list"><li>Starte das nächste Rätsel auf deiner Karte.</li><li>Hör zu oder lies mit. Der Professor erzählt dir etwas zur Bibelgeschichte.</li><li>Tippe auf eine der drei großen Antworten.</li><li>Brauchst du Hilfe? Die Lupe gibt dir einen Tipp.</li><li>Entdecke die Lösung und sammle deine Karte!</li></ol><p>Du hast alle Zeit der Welt. Eine falsche Antwort? Versuch es einfach noch einmal.</p><p>Eine Lösung beim ersten Versuch bringt drei Sterne. Ein Tipp oder ein weiterer Versuch kostet jeweils einen Stern. Du bekommst immer mindestens einen Stern und deine Entdeckerkarte.</p><button class="club-secondary" disabled={!canSpeak} onClick={()=>say('So spielst du. Starte das nächste Rätsel auf deiner Karte. Hör die Frage an und tippe auf eine der drei Antworten. Der Professor erzählt dir etwas zur Bibelgeschichte. Die Lupe gibt dir einen Tipp. Für jede gelöste Station sammelst du eine Karte. Du hast alle Zeit der Welt.',true)}><Icon name="sound"/>Erklärung anhören</button><p class="club-small-note">Dein Fortschritt bleibt auf diesem Gerät. Die Vorlesestimme hängt von deinem Browser ab.</p></ClubDialog>}
     {modal==='restart'&&<ClubDialog title="Neue Expedition?" onClose={()=>setModal(null)}><p>Du startest wieder bei Station 1. Dein bisheriger Spielstand und die Karten dieser Expedition werden ersetzt.</p><fieldset class="club-level club-dialog-level"><legend>Wähle deine Herausforderung</legend><button class={pendingLevel==='discover'?'is-selected':''} aria-pressed={pendingLevel==='discover'} onClick={()=>setPendingLevel('discover')}><b>Ich entdecke</b><small>Einfacher</small></button><button class={pendingLevel==='detective'?'is-selected':''} aria-pressed={pendingLevel==='detective'} onClick={()=>setPendingLevel('detective')}><b>Ich kenne mich aus</b><small>Kniffliger</small></button></fieldset><div class="club-dialog-actions"><button class="club-secondary" onClick={()=>setModal(null)}>Hier weiterspielen</button><button class="club-primary" onClick={()=>restart(pendingLevel)}>Neu starten</button></div></ClubDialog>}
   </div>;
 }
