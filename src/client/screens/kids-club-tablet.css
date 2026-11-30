@@ -1,0 +1,168 @@
+/* Tablet play uses the available viewport; long supporting text opens in a dialog. */
+.club-gallery-heading>.club-mode-picker{max-width:640px;margin:0 auto 26px}
+.club-gallery-heading>h1{text-align:center;text-wrap:balance}
+.club-gallery-top>.club-companion{max-width:710px;margin:20px auto 24px}
+.club-gallery-options>.club-journey-link{margin-bottom:8px;line-height:1.35}
+.club-gallery-options>.club-story-collection{display:flex;align-items:center;justify-content:center;gap:8px;color:#376749;margin:20px 0;font-size:17px}
+.club-gallery-options>.puzzle-resume{display:flex;flex-wrap:wrap;margin:24px auto}
+.club-welcome-actions{display:grid;gap:16px;width:min(100%,400px);margin:0 auto}
+.club-welcome-actions>.club-primary,.club-welcome-actions>.club-secondary{width:100%;margin:0}
+.puzzle-board-space{width:100%;min-width:0}
+.club-page-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.club-page-controls>span{font-size:16px;font-weight:600;color:#476970;text-align:center}
+.club-page-controls .club-secondary{min-height:44px;font-size:17px;gap:9px;padding:8px 14px}
+.club-page-controls button>span{font-size:26px;line-height:1}
+.club-tablet{height:100dvh;min-height:0;display:flex;flex-direction:column}
+.club-tablet .club-header{height:52px;min-height:52px;max-height:52px;flex:0 0 52px;width:100%;padding:4px 20px}
+.club-tablet .club-brand{font-size:20px;gap:8px}.club-tablet .club-brand>img{width:36px;height:36px}.club-tablet .club-brand-tag{margin-top:4px;font-size:11px}.club-tablet .club-brand-tag b{font-size:10px;padding:2px 5px}
+.club-tablet .club-menu-button{min-height:44px;padding:8px 12px;font-size:16px}.club-tablet .club-menu-button>svg{width:22px!important;height:22px!important}
+.club-tablet>.club-main{flex:1;min-height:0;width:100%;padding:6px 18px 10px;display:flex;flex-direction:column;gap:6px}
+.club-tablet>.club-footer{display:none}
+.club-tablet .club-progress{width:100%;max-width:100%;flex:none;font-size:15px;margin:0;min-height:22px;gap:16px}
+.club-tablet .club-progress>div{height:8px;max-width:370px}
+.club-tablet .club-story-toolbar,.club-tablet .puzzle-toolbar{flex:none;width:100%;max-width:100%;margin:0;min-height:44px;gap:12px}
+.club-tablet .club-story-toolbar>.club-secondary,.club-tablet .puzzle-toolbar>.club-secondary{min-height:44px;font-size:16px;padding:8px 12px}
+.club-tablet .puzzle-toolbar>.club-secondary:last-child{width:auto}
+.club-tablet h1{font-size:28px;line-height:1.15;letter-spacing:-.5px}
+.club-tablet .club-companion,.club-tablet .club-companion.is-hero{gap:8px;max-width:100%;margin:0;min-width:0}
+.club-tablet .club-companion-figure,.club-tablet .club-companion.is-hero .club-companion-figure{width:88px;flex-basis:88px}
+.club-tablet .club-companion-bubble{padding:10px 13px;border-radius:17px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.club-tablet .club-companion-name{font-size:14px;margin-bottom:3px;grid-column:1}
+.club-tablet .club-companion .club-companion-copy,.club-tablet .club-companion.is-hero .club-companion-copy{font-size:17px;line-height:1.35;grid-column:1}
+.club-tablet .club-companion-actions{grid-column:2;grid-row:1 / span 2;margin:0;display:flex;flex-direction:row;gap:8px}
+.club-tablet .club-companion-actions>button{width:auto;min-height:44px;font-size:16px;padding:8px 10px;gap:6px}
+.club-tablet .club-companion-actions .club-hint-button{min-width:0;font-size:16px}
+.club-tablet .club-story-gallery{flex:1;min-height:0;width:100%;max-width:100%;margin:0;display:flex;flex-direction:column;gap:8px}
+.club-tablet .club-gallery-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;flex:none}
+.club-tablet .club-gallery-heading{min-width:0;display:flex;flex-direction:column;gap:6px}
+.club-tablet .club-gallery-heading>.club-mode-picker{margin:0;width:100%;max-width:100%}
+.club-tablet .club-gallery-top>.club-companion{margin:0;max-width:100%}
+.club-tablet .club-gallery-top .club-companion-actions{grid-column:1 / -1;grid-row:auto;margin-top:6px}
+.club-tablet .club-mode-picker{gap:8px}
+.club-tablet .club-mode-picker legend{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.club-tablet .club-mode-picker button{min-height:44px;padding:8px;font-size:17px;gap:7px;border-radius:12px}
+.club-tablet .club-mode-picker button>svg{width:22px!important;height:22px!important}
+.club-tablet .club-gallery-options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.club-tablet .club-gallery-options>.club-level,.club-tablet .club-gallery-options>.puzzle-levels{flex:1;min-width:0;max-width:400px;margin:0;padding:0;gap:8px}
+.club-tablet .club-gallery-options legend{font-size:15px;line-height:1.2;margin-bottom:4px}
+.club-tablet .club-story-levels button{min-height:44px;font-size:17px;padding:8px 10px;gap:6px}
+.club-tablet .puzzle-levels button{min-height:48px;font-size:17px;padding:5px 8px;gap:0;line-height:1.2}
+.club-tablet .puzzle-levels button>span{font-size:14px;line-height:1.2}
+.club-tablet .club-gallery-options>.club-journey-link,.club-tablet .club-gallery-options>.puzzle-resume{flex:0 1 230px;max-width:230px;min-height:44px;margin:0;font-size:16px;padding:8px 12px;line-height:1.2}
+.club-tablet .club-gallery-options>.puzzle-resume>span{font-size:14px;line-height:1.2}
+.club-tablet .club-gallery-options>.club-story-collection,.club-tablet .club-gallery-options>.puzzle-collection{flex:0 1 170px;margin:0!important;font-size:15px!important;line-height:1.3;gap:5px}
+.club-tablet .club-story-grid,.club-tablet .puzzle-picture-grid{flex:1;min-height:0;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.club-tablet .club-story-card,.club-tablet .puzzle-picture{min-height:0;padding:6px 8px 9px;gap:5px;font-size:17px;line-height:1.2;border-radius:15px;justify-content:center}
+.club-tablet .club-story-card>.kids-story-picture,.club-tablet .puzzle-picture>.kids-story-picture{flex:1;min-height:0;width:100%;height:100%;max-height:100%}
+.club-tablet .club-story-card>b,.club-tablet .puzzle-picture>b{flex:none}
+.club-tablet .club-story-state,.club-tablet .puzzle-picture-state{flex:none;font-size:14px;gap:5px}
+.club-tablet .club-story-state .club-stars{width:auto}
+.club-tablet .club-page-controls{flex:none;width:100%;min-height:44px}
+.club-tablet .club-play{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:100%;gap:8px}
+.club-tablet .club-play>h1{flex:none;margin:0 auto;max-width:100%;font-size:27px}
+.club-tablet .club-play>.club-companion{flex:none}
+.club-tablet .club-answer-grid{flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.club-tablet .club-answer{display:flex;flex-direction:column;min-height:0;height:100%;gap:8px;padding:14px 10px 12px;font-size:20px;line-height:1.25;justify-content:center;text-align:center}
+.club-tablet .club-answer-art{flex:1;min-height:0;width:100%;height:100%;max-height:100%}
+.club-tablet .club-answer-art .kids-story-picture{width:100%;height:100%;max-width:100%}
+.club-tablet .club-answer>b{flex:none}
+.club-tablet .club-answer-number{top:6px;left:6px;width:26px;height:26px;font-size:16px}
+.club-tablet .club-encouragement{display:none}
+.club-tablet .club-question-actions{flex:none;gap:12px;margin:0;min-height:44px}
+.club-tablet .club-question-actions>.club-secondary{font-size:17px;min-height:44px;padding:8px 14px;min-width:0}
+.club-tablet .club-welcome{flex:1;min-height:0;width:100%;max-width:100%;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.club-tablet .club-welcome>.club-mode-picker{width:100%;margin:0}
+.club-tablet .club-welcome-intro{font-size:17px;margin:0!important;line-height:1.3}
+.club-tablet .club-welcome-scene{flex:1;min-height:0;flex-direction:row;gap:16px;margin:0}
+.club-tablet .club-welcome-scene>.club-companion{margin:0;max-width:550px}
+.club-tablet .club-welcome-scene>.club-next-story{height:100%;max-height:100%;min-height:0;flex:0 0 200px;display:flex;flex-direction:column;padding:6px 8px 10px}
+.club-tablet .club-next-story>.kids-story-picture{flex:1;min-height:0;width:100%;height:100%}
+.club-tablet .club-next-story h2{font-size:18px;line-height:1.2;margin-top:4px;flex:none}
+.club-tablet .club-welcome-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:100%;gap:10px;margin:0}
+.club-tablet .club-welcome-actions>button{width:100%;margin:0;min-height:48px;font-size:17px;padding:8px 10px;line-height:1.2;gap:6px}
+.club-tablet .club-no-rush{font-size:16px;line-height:1.2;margin:0!important}
+.club-tablet .club-how{flex:none;margin:0;padding:6px 0;gap:10px}
+.club-tablet .club-how>span{flex-direction:row;justify-content:center;gap:6px;font-size:14px;line-height:1.2}
+.club-tablet .club-how>span>svg{width:24px!important;height:24px!important}
+.club-tablet .club-result{flex:1;min-height:0;width:100%;max-width:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:6px}
+.club-tablet .club-result-heading{margin:0;gap:16px}
+.club-tablet .club-result-check{font-size:21px}
+.club-tablet .club-result-check>svg{padding:3px}
+.club-tablet .club-stars svg{width:24px!important;height:24px!important}
+.club-tablet .club-result>h1{font-size:28px;line-height:1.2;margin:0}
+.club-tablet .club-result-scene{min-height:0;height:100%;margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px}
+.club-tablet .club-correct-art{min-height:0;height:100%;width:100%;max-width:300px;margin:0 auto;padding:6px;display:flex;align-items:center;justify-content:center}
+.club-tablet .club-correct-art>.kids-story-picture{width:100%;height:100%;min-height:0}
+.club-tablet .club-result-scene>.club-companion{margin:0;min-width:0}
+.club-tablet .club-card-earned{font-size:16px;line-height:1.2;margin:0!important;gap:7px}
+.club-tablet .club-next-bar{padding:0;margin:0}
+.club-tablet .club-next-bar>.club-primary{min-height:48px;font-size:20px;padding:9px 18px}
+.club-tablet .club-open-insight,.club-tablet .club-result>.club-secondary{justify-self:center;min-height:44px;font-size:17px;padding:8px 14px;margin:0}
+.club-tablet .club-finish{flex:1;min-height:0;width:100%;max-width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:8px}
+.club-tablet .club-finish-sparks{display:none}
+.club-tablet .club-finish>h1{grid-column:1/-1;grid-row:1;font-size:32px;line-height:1.15}
+.club-tablet .club-finish>.club-companion{grid-column:1/-1;grid-row:2}
+.club-tablet .club-finish>p{grid-column:1/-1;grid-row:3;font-size:18px;margin:0}
+.club-tablet .club-finish-cards{grid-column:1/-1;grid-row:4;min-height:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.club-tablet .club-finish-cards>div{display:flex;align-items:center;justify-content:center;min-height:0}
+.club-tablet .club-finish-cards .kids-story-picture{min-height:0;width:100%;height:100%}
+.club-tablet .club-finish>.club-primary,.club-tablet .club-finish>.club-secondary{grid-row:5;width:100%;max-width:100%;min-height:48px;font-size:17px;line-height:1.2;padding:8px 10px;margin:0}
+.club-tablet .puzzle-main>section[aria-label="Dein Bilderpuzzle"]{flex:1;min-height:0;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:6px}
+.club-tablet .puzzle-main section>h1{font-size:27px;line-height:1.15;margin:0 auto}
+.club-tablet .puzzle-progress{width:100%;font-size:16px;line-height:1.25;margin:0 auto;gap:14px}
+.club-tablet .puzzle-main>section>.club-companion:not(.is-hero){margin:0}
+.club-tablet .puzzle-workspace{width:100%;height:100%;min-height:0;max-width:100%;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);align-items:stretch;gap:16px;margin:0}
+.club-tablet .puzzle-board-space{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.club-tablet .puzzle-board{max-width:100%;flex:none;padding:3px;border-width:2px;gap:2px;border-radius:15px}
+.club-tablet .puzzle-slot,.club-tablet .puzzle-slot.is-placed{border-width:1px;min-height:0}
+.club-tablet .puzzle-tray{width:100%;height:100%;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;border-radius:15px}
+.club-tablet .puzzle-tray-medium{grid-template-columns:repeat(3,minmax(0,1fr))}
+.club-tablet .puzzle-tray-tricky{grid-template-columns:repeat(4,minmax(0,1fr))}
+.club-tablet .puzzle-piece,.club-tablet .puzzle-piece-done{min-height:0;min-width:0;padding:4px;border-width:2px}
+.club-tablet .puzzle-piece>.puzzle-crop{max-width:var(--club-piece-width,100%);max-height:none;height:auto}
+.club-tablet .puzzle-success{flex:1;min-height:0;width:100%;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:6px 20px;align-items:stretch}
+.club-tablet .puzzle-celebration{display:none}
+.club-tablet .puzzle-success>h1{grid-column:1/-1;grid-row:1;font-size:28px!important;margin:0!important}
+.club-tablet .puzzle-success>h2{grid-column:1;grid-row:2;font-size:21px;line-height:1.2;margin:0}
+.club-tablet .puzzle-finished-image{grid-column:1;grid-row:3/6;min-height:0;height:100%;width:100%;max-width:100%;margin:0;padding:6px;display:flex;align-items:center;justify-content:center}
+.club-tablet .puzzle-finished-image>.kids-story-picture{min-height:0;width:100%;height:100%}
+.club-tablet .puzzle-success>.club-companion{grid-column:2;grid-row:2/4;max-width:100%;margin:0}
+.club-tablet .puzzle-success>.club-primary{grid-column:2;grid-row:4;width:100%;min-height:48px;padding:8px 14px;margin:0;font-size:20px}
+.club-tablet .puzzle-success>.club-open-insight{grid-column:2;grid-row:5;width:100%;justify-self:stretch}
+.club-tablet .puzzle-success-actions{grid-column:1/-1;grid-row:6;display:flex;justify-content:center;flex-wrap:nowrap;gap:12px;margin:0}
+.club-tablet .puzzle-success-actions>.club-secondary{min-height:44px;font-size:17px;padding:8px 14px;line-height:1.2}
+@media(orientation:portrait){
+  .club-tablet .club-story-grid,.club-tablet .puzzle-picture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .club-tablet .club-answer-grid{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+  .club-tablet .club-answer{display:grid;grid-template-columns:minmax(140px,32%) minmax(0,1fr);gap:16px;padding:10px 16px;font-size:22px;text-align:left}
+  .club-tablet .club-answer-art{height:100%;max-height:180px}
+  .club-tablet .club-result-scene{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+  .club-tablet .club-correct-art{max-width:360px}
+  .club-tablet .club-finish-cards{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+  .club-tablet .puzzle-workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(112px,.42fr);gap:12px}
+  .club-tablet .puzzle-tray{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .club-tablet .puzzle-tray-medium,.club-tablet .puzzle-tray-tricky{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .club-tablet .puzzle-success{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto;gap:6px}
+  .club-tablet .puzzle-success>h1{grid-column:1;grid-row:1}
+  .club-tablet .puzzle-success>h2{grid-column:1;grid-row:2}
+  .club-tablet .puzzle-finished-image{grid-column:1;grid-row:3;max-width:480px;justify-self:center}
+  .club-tablet .puzzle-success>.club-companion{grid-column:1;grid-row:4}
+  .club-tablet .puzzle-success>.club-primary{grid-column:1;grid-row:5}
+  .club-tablet .puzzle-success>.club-open-insight{grid-column:1;grid-row:6}
+  .club-tablet .puzzle-success-actions{grid-column:1;grid-row:7}
+}
+@media(max-width:899px){
+  .club-tablet .club-gallery-top{gap:12px}
+  .club-tablet .club-gallery-heading>h1{font-size:24px}
+  .club-tablet .club-gallery-top .club-companion-figure,.club-tablet .club-gallery-top .club-companion.is-hero .club-companion-figure{width:72px;flex-basis:72px}
+  .club-tablet .club-gallery-top .club-companion-bubble{padding:9px 10px}
+  .club-tablet .club-gallery-top .club-companion-copy{font-size:16px}
+  .club-tablet .club-gallery-options{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+  .club-tablet .club-gallery-options>.club-level,.club-tablet .club-gallery-options>.puzzle-levels{grid-column:1/-1;max-width:100%;width:100%}
+  .club-tablet .club-gallery-options>.club-journey-link,.club-tablet .club-gallery-options>.puzzle-resume{max-width:100%;width:100%;justify-self:center}
+  .club-tablet .club-gallery-options>.club-story-collection,.club-tablet .club-gallery-options>.puzzle-collection{max-width:100%;justify-self:center}
+  .club-tablet .club-welcome-actions>button{font-size:16px;padding:8px;gap:5px}
+  .club-tablet .club-welcome-scene>.club-next-story{flex-basis:180px}
+  .club-tablet .club-welcome-scene>.club-companion .club-companion-figure{width:75px;flex-basis:75px}
+  .club-tablet .club-companion-actions{flex-wrap:wrap}
+}
