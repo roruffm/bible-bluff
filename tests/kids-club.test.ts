@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CLUB_STATIONS, clubMapStations, clubRiddle, freshClubGame, readClubGame, updateClubGame } from '../src/shared/kids-club';
+import { CLUB_STATIONS, CLUB_COUNT_PICTURES, type ClubCountPicture, clubMapStations, clubRiddle, freshClubGame, readClubGame, updateClubGame } from '../src/shared/kids-club';
 
 describe('Kids Club solo expedition',()=>{
   it.each(['discover','detective'] as const)('can finish every station in %s, awarding each card once',level=>{
@@ -54,5 +54,16 @@ describe('Kids Club solo expedition',()=>{
   });
   it('provides three distinct choices, a valid solution, a hint and a biblical reference for every level',()=>{
     for(const station of CLUB_STATIONS)for(const level of ['discover','detective'] as const){const r=station[level];expect(new Set(r.answers.map(a=>a.text)).size).toBe(3);expect(r.answers[r.correct]).toBeTruthy();expect(r.hint.length).toBeGreaterThan(20);expect(r.reference).toBeTruthy();}
+  });
+  it('matches every counting illustration to the amount and subject named by its answer',()=>{
+    const kinds:Record<string,string>={Korb:'baskets',Körbe:'baskets',Schafe:'sheep',Freunde:'friends'};
+    let checked=0;
+    for(const station of CLUB_STATIONS)for(const level of ['discover','detective'] as const)for(const answer of station[level].answers){
+      const match=answer.text.match(/^(\d+) (Korb|Körbe|Schafe|Freunde)$/);
+      if(!match)continue;
+      expect(CLUB_COUNT_PICTURES[answer.picture as ClubCountPicture]).toEqual({count:Number(match[1]),kind:kinds[match[2]]});
+      checked++;
+    }
+    expect(checked).toBe(9);
   });
 });

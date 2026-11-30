@@ -1,9 +1,22 @@
 import type { StoryMotif } from './kids-show-questions';
 
 export type ClubLevel = 'discover' | 'detective';
-export type ClubExtraPicture = 'sheep' | 'house' | 'help' | 'friends' | 'bed' | 'children' | 'shepherd' | 'coins';
+export const CLUB_COUNT_PICTURES = {
+  'baskets-1': { kind: 'baskets', count: 1 },
+  'baskets-3': { kind: 'baskets', count: 3 },
+  'baskets-12': { kind: 'baskets', count: 12 },
+  'sheep-7': { kind: 'sheep', count: 7 },
+  'sheep-12': { kind: 'sheep', count: 12 },
+  'sheep-100': { kind: 'sheep', count: 100 },
+  'friends-2': { kind: 'friends', count: 2 },
+  'friends-4': { kind: 'friends', count: 4 },
+  'friends-12': { kind: 'friends', count: 12 },
+} as const;
+export type ClubCountPicture = keyof typeof CLUB_COUNT_PICTURES;
+export type ClubScenePicture = 'sheep' | 'house' | 'help' | 'friends' | 'bed' | 'children' | 'shepherd' | 'coins' | 'prayer' | 'angel';
+export type ClubExtraPicture = ClubScenePicture | ClubCountPicture;
 export type ClubPicture = StoryMotif | ClubExtraPicture;
-export interface ClubAnswer { text: string; picture?: ClubPicture; symbol?: string }
+export interface ClubAnswer { text: string; picture: ClubPicture }
 export interface ClubRiddle {
   question: string; context: string; answers: [ClubAnswer, ClubAnswer, ClubAnswer]; correct: number;
   hint: string; explanation: string; reference: string; insight: string;
@@ -97,7 +110,7 @@ export const CLUB_STATIONS: readonly ClubStation[] = [
       "answers": [
         {
           "text": "Er betete zu Gott",
-          "symbol": "Gebet"
+          "picture": "prayer"
         },
         {
           "text": "Er baute ein Boot",
@@ -205,7 +218,7 @@ export const CLUB_STATIONS: readonly ClubStation[] = [
         },
         {
           "text": "Gott schickte einen Engel",
-          "symbol": "Engel"
+          "picture": "angel"
         },
         {
           "text": "Daniel war in der Arche",
@@ -253,15 +266,15 @@ export const CLUB_STATIONS: readonly ClubStation[] = [
       "answers": [
         {
           "text": "12 Körbe",
-          "symbol": "12"
+          "picture": "baskets-12"
         },
         {
           "text": "1 Korb",
-          "symbol": "1"
+          "picture": "baskets-1"
         },
         {
           "text": "3 Körbe",
-          "symbol": "3"
+          "picture": "baskets-3"
         }
       ],
       "correct": 0,
@@ -461,15 +474,15 @@ export const CLUB_STATIONS: readonly ClubStation[] = [
       "answers": [
         {
           "text": "12 Schafe",
-          "symbol": "12"
+          "picture": "sheep-12"
         },
         {
           "text": "7 Schafe",
-          "symbol": "7"
+          "picture": "sheep-7"
         },
         {
           "text": "100 Schafe",
-          "symbol": "100"
+          "picture": "sheep-100"
         }
       ],
       "correct": 2,
@@ -565,15 +578,15 @@ export const CLUB_STATIONS: readonly ClubStation[] = [
       "answers": [
         {
           "text": "2 Freunde",
-          "symbol": "2"
+          "picture": "friends-2"
         },
         {
           "text": "4 Freunde",
-          "symbol": "4"
+          "picture": "friends-4"
         },
         {
           "text": "12 Freunde",
-          "symbol": "12"
+          "picture": "friends-12"
         }
       ],
       "correct": 1,
