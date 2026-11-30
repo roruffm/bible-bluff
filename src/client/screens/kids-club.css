@@ -116,3 +116,20 @@ body:has(.club){margin:0;background:#f3f8f6;background-image:none}
 
 .club-dialog .club-new-child{width:100%;justify-content:flex-start;margin-top:24px;background:#fff4d5;border-color:#d8bb68;line-height:1.35;text-align:left}
 .club-reset-list{padding-left:24px;font-size:18px;line-height:1.6;margin:20px 0}.club-reset-list>li+li{margin-top:10px}.club-dialog .club-reset-confirm{background:#fff1ed;border-color:#bd6858;color:#813e32;line-height:1.35}
+
+.club-welcome>.club-choose-story{display:flex;width:min(100%,400px);margin:16px auto 0}
+.club-story-gallery{max-width:960px;margin:auto;text-align:center}
+.club-story-gallery>.club-mode-picker{max-width:640px;margin:0 auto 26px}
+.club-story-gallery>h1{text-wrap:balance}.club-story-gallery>p{font-size:18px;margin:14px 0 24px}
+.club-story-levels{display:flex;gap:12px;max-width:500px;margin:24px auto}.club-story-levels legend{text-align:center;width:100%}.club-story-levels button{flex:1;grid-template-columns:28px auto;justify-content:center;font-size:20px}
+.club-story-gallery>.club-journey-link{margin-bottom:8px;line-height:1.35}
+.club-story-gallery>.club-story-collection{display:flex;justify-content:center;align-items:center;gap:8px;color:#376749;margin:20px 0;font-size:17px}
+.club-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:24px 0}
+.club-story-card{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;padding:12px 12px 16px;border:2px solid #c8dcd6;border-radius:19px;background:#fff;box-shadow:0 5px 0 #dce8e2;font-size:19px;line-height:1.3;transition:transform .15s,border-color .15s}
+.club-story-card:hover{border-color:#087d83;transform:translateY(-3px)}.club-story-card>.kids-story-picture{display:block;width:100%;height:auto}.club-story-card>b{text-wrap:balance}.club-story-card.is-collected{border-color:#70aa7e;background:#f3faf0}
+.club-story-state{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;color:#346647;font-size:15px}.club-story-state>svg{width:19px!important;height:19px!important}.club-story-state .club-stars{gap:2px}.club-story-state .club-stars svg{width:18px!important;height:18px!important}
+.club-story-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:930px;margin:0 auto 20px}.club-story-toolbar>span{font-size:17px;font-weight:600;color:#476970}
+@media(max-width:700px){
+  .club-story-gallery>h1{font-size:28px}.club-story-gallery>p{font-size:17px}.club-story-gallery>.club-mode-picker{margin-bottom:24px}.club-story-levels{gap:10px;margin:22px auto}.club-story-levels button{padding:12px 10px;gap:8px;font-size:19px}.club-story-levels legend{font-size:16px}
+  .club-story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin:20px 0}.club-story-card{padding:7px 7px 12px;gap:7px;border-radius:15px;font-size:17px}.club-story-state{font-size:14px}.club-story-state .club-stars{width:100%;justify-content:center}.club-story-gallery>.club-journey-link{font-size:16px;max-width:100%;padding:12px}.club-story-toolbar{margin-bottom:16px}.club-story-toolbar>.club-secondary{min-height:48px;font-size:16px;padding:9px 12px}.club-story-toolbar>span{font-size:15px}
+}
