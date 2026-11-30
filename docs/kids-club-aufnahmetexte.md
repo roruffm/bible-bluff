@@ -1,6 +1,19 @@
 # Professor Bluff · Aufnahmetexte für den Kids Club
 
-Alle Texte sind vorbereitet. Es wurden keine Audios erzeugt. Der Kids Club bleibt ohne Aufnahmen stumm; es gibt keine automatische Gerätestimme.
+Alle Texte sind vorbereitet. Sechs vom Nutzer gelieferte Aufnahmen sind eingebunden. Für die übrigen Texte bleibt der Kids Club stumm; es gibt keine automatische Gerätestimme und es wurden keine Audios erzeugt.
+
+## Bereits eingebundene Aufnahmen
+
+| Nummer aus der Sprechtextliste | Gelieferte Datei | Eingebundene Datei |
+| --- | --- | --- |
+| 1 | 1 Bluff.mp3 | club-welcome.mp3 |
+| 2 | 2 Bluff.mp3 | club-choose-story.mp3 |
+| 7 | 7 Bluff.mp3 | club-correct.mp3 |
+| 8 | 8 Bluff.mp3 | club-choose-next.mp3 |
+| 12 | 12 Bluff.mp3 | club-puzzle-intro.mp3 |
+| 19 | 19 Bluff.mp3 | club-puzzle-done.mp3 |
+
+Die kurze Puzzle-Anleitung wird verwendet, solange die ausführliche Aufnahme fehlt. Die fertige Puzzle-Aufnahme kann über den Audiobutton erneut abgespielt werden, solange die Geschichte noch nicht vertont ist. Laufende Aufnahmen lassen sich über „Stopp“ beenden.
 
 ## So können die Aufnahmen ergänzt werden
 

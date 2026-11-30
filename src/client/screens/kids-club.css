@@ -15,6 +15,7 @@ body:has(.club){margin:0;background:#f3f8f6;background-image:none}
 .club-brand>img{width:48px;height:48px;object-fit:contain}
 .club-brand-tag{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:13px;letter-spacing:2px}
 .club-brand-tag b{padding:3px 6px;background:var(--club-yellow);border-radius:5px;font-size:12px}
+.club-header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .club-menu-button,.club-secondary,.club-icon,.club-audio,.club-dialog .club-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 18px;border:2px solid var(--club-line);border-radius:15px;background:#fff;font-weight:800;font-size:17px;box-shadow:0 3px 0 #dce8e2}
 .club-icon{width:52px;padding:10px;flex-shrink:0}
 .club-main{max-width:1050px;margin:auto;padding:8px 28px 36px}
@@ -132,4 +133,11 @@ body:has(.club){margin:0;background:#f3f8f6;background-image:none}
 @media(max-width:700px){
   .club-story-gallery>h1{font-size:28px}.club-story-gallery>p{font-size:17px}.club-story-gallery>.club-mode-picker{margin-bottom:24px}.club-story-levels{gap:10px;margin:22px auto}.club-story-levels button{padding:12px 10px;gap:8px;font-size:19px}.club-story-levels legend{font-size:16px}
   .club-story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin:20px 0}.club-story-card{padding:7px 7px 12px;gap:7px;border-radius:15px;font-size:17px}.club-story-state{font-size:14px}.club-story-state .club-stars{width:100%;justify-content:center}.club-story-gallery>.club-journey-link{font-size:16px;max-width:100%;padding:12px}.club-story-toolbar{margin-bottom:16px}.club-story-toolbar>.club-secondary{min-height:48px;font-size:16px;padding:9px 12px}.club-story-toolbar>span{font-size:15px}
+}
+
+@media(max-width:450px){
+  .club-header{gap:8px}
+  .club-header-actions>.club-menu-button{gap:6px;padding:9px 10px}
+  .club-header-actions>button[aria-label="Vorlesen stoppen"]{width:44px;min-height:44px;padding:8px}
+  .club-stop-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
 }

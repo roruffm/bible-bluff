@@ -41,13 +41,15 @@ export function KidsClubPuzzle({modePicker,playAudio,hasAudio,stopVoice,speaking
   const solved=!!board&&board.placed.length===count;
   const station=CLUB_STATIONS[game.story??0];
   const collected=completedPuzzles(game,choice);
+  const instructionCue=clubLineAudio(hasAudio([clubLineAudio('puzzleInstructions')])?'puzzleInstructions':'puzzleIntro');
+  const replayCue=solved?(hasAudio([clubQuizAudio(station.id,'discover','explanation')])?clubQuizAudio(station.id,'discover','explanation'):clubLineAudio('puzzleDone')):instructionCue;
   useLayoutEffect(()=>{try{localStorage.setItem(SAVE,JSON.stringify(game));setStorageError(false);}catch{setStorageError(true);}},[game]);
   useEffect(()=>{
     heading.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
     if(!started.current)return;
     if(view==='gallery'){playAudio([clubLineAudio('puzzleChoose')]);return;}
     if(solved)playAudio([clubLineAudio('puzzleDone'),clubQuizAudio(station.id,'discover','explanation')]);
-    else playAudio([clubLineAudio('puzzleInstructions')]);
+    else playAudio([instructionCue]);
   },[view,game.story,game.level,solved]);
   useLayoutEffect(()=>{
     if(!tablet.active||view!=='play'||solved||!boardSpace.current||!tray.current)return;
@@ -103,7 +105,7 @@ export function KidsClubPuzzle({modePicker,playAudio,hasAudio,stopVoice,speaking
   </main>;
 
   return <main class="club-main puzzle-main">
-    <div class="puzzle-toolbar"><button class="club-secondary" onClick={gallery}><Icon name="book"/>Bilder</button><span>{count} Teile · {PUZZLE_LEVELS[game.level].label}</span>{hasAudio([solved?clubQuizAudio(station.id,'discover','explanation'):clubLineAudio('puzzleInstructions')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else playAudio([solved?clubQuizAudio(station.id,'discover','explanation'):clubLineAudio('puzzleInstructions')],true);}} aria-label={speaking?'Vorlesen stoppen':'Puzzle erklären'}><Icon name={speaking?'stop':'sound'}/></button>}</div>
+    <div class="puzzle-toolbar"><button class="club-secondary" onClick={gallery}><Icon name="book"/>Bilder</button><span>{count} Teile · {PUZZLE_LEVELS[game.level].label}</span>{hasAudio([replayCue])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else playAudio([replayCue],true);}} aria-label={speaking?'Vorlesen stoppen':'Puzzle erklären'}><Icon name={speaking?'stop':'sound'}/></button>}</div>
     {solved?<section class="puzzle-success" aria-label="Puzzle geschafft"><div class="puzzle-celebration" aria-hidden="true">✦ ★ ✦</div><h1 ref={heading} tabIndex={-1}>Dein Bild ist fertig!</h1><div class="puzzle-finished-image"><ClubPuzzlePicture storyId={station.id}/></div><h2>{station.title}</h2><ClubCompanion state="puzzle-done" text={station.discover.explanation} speaking={speaking} eventKey={station.id+':'+game.level} hero/><button class="club-primary" onClick={()=>nextStory===undefined?gallery():start(nextStory,game.level)}>{nextStory===undefined?'Alle Bilder ansehen':'Nächstes Puzzle'}</button>{tablet.active?<button class="club-secondary club-open-insight" onClick={()=>{stopVoice();setMore(true);}}><Icon name="book"/>Professor erzählt mehr</button>:<><details class="club-more"><summary><Icon name="book"/><span>Professor erzählt mehr</span></summary><ClubCompanion state="explain" text={station.discover.insight} speaking={speaking&&audioCue===clubQuizAudio(station.id,'discover','insight')} hero>{hasAudio([clubQuizAudio(station.id,'discover','insight')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else playAudio([clubQuizAudio(station.id,'discover','insight')],true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion><p class="club-reference">In der Bibel: {station.discover.reference}</p></details></>}<div class="puzzle-success-actions"><button class="club-secondary" onClick={gallery}><Icon name="book"/>Bild wählen</button><button class="club-secondary" onClick={()=>start(game.story!,game.level)}><Icon name="puzzle"/>Nochmal puzzeln</button></div></section>:<section aria-label="Dein Bilderpuzzle">
       <h1 ref={heading} tabIndex={-1}>{station.title}</h1>
       <div class="puzzle-progress"><span>{board.placed.length} von {count} Teilen</span><div role="progressbar" aria-label="Eingesetzte Puzzleteile" aria-valuenow={board.placed.length} aria-valuemin={0} aria-valuemax={count}><span style={{width:board.placed.length/count*100+'%'}}/></div></div>
