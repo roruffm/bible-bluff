@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { CLUB_STATIONS, clubRiddle, freshClubGame, readClubGame, updateClubGame, type ClubAction, type ClubLevel } from '../../shared/kids-club';
+import { CLUB_STORAGE, resetClubProgress } from '../../shared/kids-club-storage';
 import { ClubDialog, ClubModePicker, Icon, Stars, type ClubMode } from '../components/KidsClubUi';
 import { KidsClubPuzzle } from './KidsClubPuzzle';
 import { ClubPicture } from '../components/ClubPicture';
@@ -7,17 +8,17 @@ import { ProfessorBluff } from '../components/ProfessorBluff';
 import '../components/professor-bluff.css';
 import './kids-club.css';
 
-const SAVE='biblebluff:kids-club:v1';
-const MODE_SAVE='biblebluff:kids-club:mode:v1';
+const SAVE=CLUB_STORAGE.quiz;
+const MODE_SAVE=CLUB_STORAGE.mode;
 type SpeechPart = {text:string;answer?:number};
-type ClubModal = 'menu'|'album'|'help'|'restart'|null;
+type ClubModal = 'menu'|'album'|'help'|'restart'|'reset-all'|null;
 export function KidsClubPage() {
   const [mode,setMode]=useState<ClubMode>(()=>{try{const requested=new URLSearchParams(window.location.search).get('mode');if(requested==='puzzle'||requested==='quiz')return requested;return localStorage.getItem(MODE_SAVE)==='puzzle'?'puzzle':'quiz';}catch{return 'quiz';}});
   const [game,setGame]=useState(()=>{try{return readClubGame(localStorage.getItem(SAVE)) || freshClubGame();}catch{return freshClubGame();}});
   const [sound,setSound]=useState(true), [started,setStarted]=useState(false), [speaking,setSpeaking]=useState(false);
   const [spokenAnswer,setSpokenAnswer]=useState<number|null>(null);
   const [modal,setModal]=useState<ClubModal>(null), [pendingLevel,setPendingLevel]=useState<ClubLevel>('discover');
-  const [audioError,setAudioError]=useState(''), [storageError,setStorageError]=useState(false);
+  const [audioError,setAudioError]=useState(''), [storageError,setStorageError]=useState(false), [resetError,setResetError]=useState('');
   const heading=useRef<HTMLHeadingElement>(null), speechRun=useRef(0);
   const stationCount=CLUB_STATIONS.length;
   const riddle=clubRiddle(game), station=CLUB_STATIONS[Math.min(game.step,stationCount-1)], total=game.stars.reduce((a,b)=>a+b,0);
@@ -50,6 +51,15 @@ export function KidsClubPage() {
   function nextRiddle(){setStarted(true);setGame(g=>{const next=updateClubGame(g,{type:'next'});return next.phase==='map'?updateClubGame(next,{type:'start'}):next;});}
   function pause(){stopVoice();setAudioError('');setGame(g=>g.phase==='reveal'?updateClubGame(g,{type:'next'}):g.phase==='question'?{...g,phase:'map'}:g);setModal(null);}
   function restart(level:ClubLevel){stopVoice();setAudioError('');setGame(freshClubGame(level));setModal(null);setStarted(true);}
+  function startNewChild(){
+    stopVoice();setResetError('');
+    let reset=false;try{reset=resetClubProgress(localStorage,crypto.randomUUID());}catch{}
+    if(!reset){setResetError('Das Zurücksetzen hat nicht vollständig geklappt. Bitte versuche es noch einmal.');return;}
+    setGame(freshClubGame());setMode('quiz');setPendingLevel('discover');setSound(true);setStarted(false);setAudioError('');setStorageError(false);setModal(null);
+    try{const url=new URL(window.location.href);url.searchParams.delete('mode');window.history.replaceState(null,'',url);}catch{}
+    window.scrollTo({top:0,behavior:'instant'});
+    requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));
+  }
   function changeLevel(level:ClubLevel){if(level===game.level)return;if(game.step>0||game.phase!=='map'){setPendingLevel(level);setModal('restart');}else setGame(freshClubGame(level));}
   function changeMode(next:ClubMode){stopVoice();setAudioError('');setMode(next);setModal(null);setStarted(true);try{const url=new URL(window.location.href);url.searchParams.set('mode',next);window.history.replaceState(null,'',url);}catch{}}
   useEffect(()=>{try{localStorage.setItem(MODE_SAVE,mode);}catch{}},[mode]);
@@ -68,6 +78,14 @@ export function KidsClubPage() {
     else if(game.phase==='finished')say('Geschafft! Du hast alle Geschichten entdeckt. Schau dir deine Karten an!');
   },[game.phase,game.step,mode]);
   useEffect(()=>{if(modal)stopVoice();},[modal]);
+  useEffect(()=>{
+    const onReset=(event:StorageEvent)=>{
+      if(event.storageArea!==localStorage||event.key!==CLUB_STORAGE.reset||!event.newValue)return;
+      stopVoice();const url=new URL(window.location.href);url.searchParams.delete('mode');window.location.replace(url.href);
+    };
+    window.addEventListener('storage',onReset);return()=>window.removeEventListener('storage',onReset);
+  },[]);
+
 
   return <div class={'club club-mode-'+mode+' club-view-'+game.phase}>
     <header class="club-header">
@@ -120,12 +138,14 @@ export function KidsClubPage() {
 
     {modal==='menu'&&<ClubDialog title="Dein Club" onClose={()=>setModal(null)}>
       <ClubModePicker mode={mode} onChange={changeMode}/><div class="club-menu-list">{mode==='quiz'&&<button class="club-secondary" onClick={()=>setModal('album')}><Icon name="book"/>Meine Karten <b>{game.stars.length} / {stationCount}</b></button>}<button class="club-secondary" onClick={()=>setModal('help')}><Icon name="help"/>So geht’s</button><button class="club-secondary" disabled={!canSpeak} aria-pressed={sound} onClick={toggleSound}><Icon name={sound?'sound':'mute'}/>{sound?'Vorlesen: an':'Vorlesen: aus'}</button>{mode==='quiz'&&(game.phase==='question'||game.phase==='reveal')&&<button class="club-secondary" onClick={pause}><Icon name="home"/>Pause machen</button>}</div>
+      <button class="club-secondary club-new-child" onClick={()=>{setResetError('');setModal('reset-all');}}><Icon name="play"/>Für ein neues Kind starten</button>
       {mode==='quiz'&&<details class="club-settings"><summary>Rätsel auswählen</summary><fieldset class="club-level"><legend>Wie möchtest du spielen?</legend><button class={game.level==='discover'?'is-selected':''} onClick={()=>changeLevel('discover')} aria-pressed={game.level==='discover'}><Icon name="search"/><b>Einfach</b><span>Für den Anfang · ab 6 Jahren</span></button><button class={game.level==='detective'?'is-selected':''} onClick={()=>changeLevel('detective')} aria-pressed={game.level==='detective'}><Icon name="star"/><b>Knifflig</b><span>Wenn du schon viel weißt</span></button></fieldset></details>}
       {mode==='quiz'&&<p class="club-menu-score"><Icon name="star"/>{total} Sterne gesammelt</p>}<button class="club-primary" onClick={()=>setModal(null)}>Weiterspielen</button><nav class="club-menu-links" aria-label="Weitere Seiten"><a href="/">Biblebluff</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav>
     </ClubDialog>}
     {modal==='album'&&<ClubDialog title="Meine Karten" onClose={()=>setModal(null)}><p>Du hast {game.stars.length} von {stationCount} Karten gesammelt.</p><div class="club-album">{CLUB_STATIONS.map((s,i)=><article key={s.id} class={i<game.stars.length?'is-collected':'is-uncollected'}>{i<game.stars.length?<ClubPicture motif={s.picture}/>:<span class="club-card-mystery" aria-hidden="true">?</span>}<h3>{i<game.stars.length?s.sticker:'Noch versteckt'}</h3>{i<game.stars.length&&<Stars count={game.stars[i]}/>}</article>)}</div><button class="club-primary" onClick={()=>setModal(null)}>Weiterspielen</button></ClubDialog>}
     {modal==='help'&&mode==='quiz'&&<ClubDialog title="So geht’s" onClose={()=>setModal(null)}><ol class="club-help-list"><li><Icon name="sound"/><span><b>Hör zu.</b> Ich lese dir alles vor.</span></li><li><Icon name="search"/><span><b>Tippe auf ein Bild.</b> Welches passt zur Frage?</span></li><li><Icon name="book"/><span><b>Sammle deine Karte!</b> Dann geht’s weiter.</span></li></ol><p>Du weißt nicht weiter? Tippe auf <b>„Hilf mir!“</b>. Du darfst es immer noch einmal versuchen.</p><button class="club-secondary" disabled={!canSpeak} onClick={()=>say('So geht’s. Hör zu. Ich lese dir alles vor. Tippe auf das Bild, das zur Frage passt. Du weißt nicht weiter? Tippe auf Hilf mir. Du darfst es immer noch einmal versuchen. Dann sammelst du deine Karte. Mit Weiter kommt das nächste Rätsel.',true)}><Icon name="sound"/>Anhören</button><button class="club-primary" onClick={()=>setModal(null)}>Alles klar!</button><details class="club-settings"><summary>Für Begleitpersonen</summary><p>Vorlesen startet nach „Los geht’s!“ automatisch. Die Stimme hängt vom Gerät ab. Der Spielstand bleibt auf diesem Gerät gespeichert.</p><p>Beim ersten Versuch gibt es drei Sterne. Ein Tipp oder ein weiterer Versuch kostet einen Stern. Eine Karte und mindestens einen Stern gibt es immer.</p></details></ClubDialog>}
     {modal==='help'&&mode==='puzzle'&&<ClubDialog title="So puzzelst du" onClose={()=>setModal(null)}><ol class="club-help-list"><li><Icon name="puzzle"/><span><b>Wähle ein Bild.</b> Du kannst mit 4, 6 oder 12 Teilen spielen.</span></li><li><Icon name="search"/><span><b>Tippe ein Teil an.</b> Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen.</span></li><li><Icon name="check"/><span><b>Setze das Bild zusammen!</b> Ein passendes Teil bleibt liegen.</span></li></ol><p>"Bild ansehen" zeigt dir die Vorlage. Mit "Hilf mir!" setze ich ein Teil für dich ein. Du hast alle Zeit der Welt.</p><button class="club-secondary" onClick={()=>say('Wähle ein Bild. Tippe unten ein Teil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch ziehen. Bild ansehen zeigt dir die Vorlage. Mit Hilf mir setze ich ein Teil für dich ein.',true)} disabled={!canSpeak}><Icon name="sound"/>Anhören</button><button class="club-primary" onClick={()=>setModal(null)}>Alles klar!</button></ClubDialog>}
+    {modal==='reset-all'&&<ClubDialog title="Ganz von vorne starten?" onClose={()=>setModal(null)}><p>Für das nächste Kind beginnt alles wieder bei null.</p><ul class="club-reset-list"><li>Alle Rätsel, Sterne und Sammelkarten werden zurückgesetzt.</li><li>Alle Puzzle-Fortschritte werden gelöscht – bei 4, 6 und 12 Teilen.</li></ul><p>Das gilt für den Kids Club auf diesem Gerät. Die bisherigen Fortschritte können danach nicht wiederhergestellt werden.</p>{resetError&&<p class="club-notice" role="alert">{resetError}</p>}<div class="club-dialog-actions"><button class="club-primary" onClick={()=>setModal(null)}>Weiterspielen</button><button class="club-secondary club-reset-confirm" onClick={startNewChild}>Ja, alles zurücksetzen</button></div></ClubDialog>}
     {modal==='restart'&&<ClubDialog title="Neu anfangen?" onClose={()=>setModal(null)}><p>Du beginnst wieder beim ersten Rätsel und sammelst deine Karten neu.</p><fieldset class="club-level"><legend>Wähle dein Spiel</legend><button class={pendingLevel==='discover'?'is-selected':''} aria-pressed={pendingLevel==='discover'} onClick={()=>setPendingLevel('discover')}><Icon name="search"/><b>Einfach</b></button><button class={pendingLevel==='detective'?'is-selected':''} aria-pressed={pendingLevel==='detective'} onClick={()=>setPendingLevel('detective')}><Icon name="star"/><b>Knifflig</b></button></fieldset><div class="club-dialog-actions"><button class="club-primary" onClick={()=>setModal(null)}>Hier weiterspielen</button><button class="club-secondary" onClick={()=>restart(pendingLevel)}>Neu anfangen</button></div></ClubDialog>}
   </div>;
 }

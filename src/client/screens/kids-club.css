@@ -113,3 +113,6 @@ body:has(.club){margin:0;background:#f3f8f6;background-image:none}
 }
 @media(max-width:370px){.club-header{padding:10px 14px;min-height:68px}.club-main{padding:4px 12px 20px}.club-brand{font-size:19px}.club-brand>img{width:36px;height:36px}.club-welcome{padding:20px 12px}.club-welcome-scene>.bluff-professor{width:95px;height:142px}.club-next-story{width:160px}.club-play>h1{font-size:24px}.club-answer{grid-template-columns:110px minmax(0,1fr);min-height:96px;font-size:18px;gap:8px;padding-right:10px}.club-answer-art{height:74px}.club-progress{font-size:14px;gap:10px}.club-how{gap:8px}.club-how>span{font-size:14px}.club-menu-button{padding:9px 10px}.club-dialog{width:calc(100% - 20px)}}
 @media(prefers-reduced-motion:reduce){.club *,.club *:before,.club *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.club-dialog .club-new-child{width:100%;justify-content:flex-start;margin-top:24px;background:#fff4d5;border-color:#d8bb68;line-height:1.35;text-align:left}
+.club-reset-list{padding-left:24px;font-size:18px;line-height:1.6;margin:20px 0}.club-reset-list>li+li{margin-top:10px}.club-dialog .club-reset-confirm{background:#fff1ed;border-color:#bd6858;color:#813e32;line-height:1.35}

@@ -2,12 +2,13 @@ import type { ComponentChildren, JSX } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { CLUB_STATIONS, type ClubPicture as Motif } from '../../shared/kids-club';
 import { PUZZLE_LEVELS, completedPuzzles, freshPuzzleGame, puzzleBoard, puzzleCount, puzzleKey, readPuzzleGame, updatePuzzle, type PuzzleLevel } from '../../shared/kids-club-puzzle';
+import { CLUB_STORAGE } from '../../shared/kids-club-storage';
 import { ClubPicture } from '../components/ClubPicture';
 import { ClubDialog, Icon } from '../components/KidsClubUi';
 import { ProfessorBluff } from '../components/ProfessorBluff';
 import './kids-club-puzzle.css';
 
-const SAVE='biblebluff:kids-club:puzzle:v1';
+const SAVE=CLUB_STORAGE.puzzle;
 const INSTRUCTIONS='Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen. Mit Bild ansehen siehst du die Vorlage. Mit Hilf mir setze ich ein Teil für dich ein.';
 function PieceArt({motif,level,piece}:{motif:Motif;level:PuzzleLevel;piece:number}){
   const {columns,rows}=PUZZLE_LEVELS[level],x=piece%columns,y=Math.floor(piece/columns);
