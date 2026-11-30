@@ -3,7 +3,8 @@ import { CLUB_STATIONS, freshClubGame, updateClubGame } from '../src/shared/kids
 import { CLUB_STORAGE } from '../src/shared/kids-club-storage';
 import { freshClubStories } from '../src/shared/kids-club-stories';
 
-test.use({ isMobile:false, hasTouch:true, reducedMotion:'reduce' });
+test.use({ isMobile:false, hasTouch:true });
+test.beforeEach(async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});});
 const viewports=[{width:1024,height:768},{width:1280,height:800},{width:768,height:1024},{width:600,height:800},{width:960,height:540},{width:1024,height:600}];
 
 async function fits(page:Page){
