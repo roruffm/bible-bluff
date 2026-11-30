@@ -21,6 +21,9 @@ export const CLUB_LINES = {
   puzzleFirst: 'Wähle zuerst ein Puzzleteil aus. Dann suchst du seinen Platz.',
   puzzleDone: 'Dein Bild ist fertig! Toll, wie du es zusammengesetzt hast!',
   quizHelp: 'Wähle eine Geschichte oder spiele die Reise der Reihe nach. Schau dir die Frage und die drei Bilder an. Tippe auf das Bild, das passt. Mit Hilf mir bekommst du einen Tipp. Du darfst es immer noch einmal versuchen.',
+  paintChoose: 'Welches Bild möchtest du bunt machen? Wähle dein Lieblingsbild!',
+  paintIntro: 'Wähle eine Farbe. Tippe dann auf eine Fläche im Bild. Du darfst alle Farben nehmen!',
+  paintSaved: 'Dein Bild ist bereit zum Speichern. Toll, wie bunt es geworden ist!',
 } as const;
 export type ClubLine = keyof typeof CLUB_LINES;
 export type QuizAudioPart = 'question'|'hint'|'explanation'|'insight';

@@ -20,7 +20,7 @@ Die kurze Puzzle-Anleitung wird verwendet, solange die ausführliche Aufnahme fe
 - Eine Aufnahme pro Tabellenzeile. Bitte möglichst den angegebenen Dateinamen verwenden.
 - MP3 wird bevorzugt. WAV-Dateien können ebenfalls zur Ergänzung geschickt werden.
 - Die Dateien können einzeln oder gesammelt als ZIP gesendet werden.
-- Die 20 Begleitsätze stehen zuerst. Danach folgen die 24 Rätsel mit je vier Aufnahmen.
+- Die 23 Begleitsätze stehen zuerst (die drei neuen Malwerkstatt-Sätze folgen nach den bisherigen 20). Danach folgen die 24 Rätsel mit je vier Aufnahmen.
 - Frage: Ein zusammenhängender Clip mit kurzer Geschichte, Frage und allen drei Antworten. „Bild 1“ bitte als „Bild eins“ sprechen.
 - Hint: Tipp zur Frage. Explanation: Erklärung nach der Lösung. Insight: Zusatz unter „Professor erzählt mehr“.
 - Die Aufnahmen für „Einfach“ werden auch nach dem passenden Puzzle verwendet.
@@ -28,7 +28,7 @@ Die kurze Puzzle-Anleitung wird verwendet, solange die ausführliche Aufnahme fe
 - Alle Texte bleiben lesbar. Fehlende Aufnahmen werden übersprungen und erzeugen keine Fehlermeldung.
 - Die optionalen Zeitmarken für Antwort 1, 2 und 3 können bei der späteren Einbindung ergänzt werden; das Kind muss dafür nichts einstellen.
 
-Anzahl: 116 vorbereitete Clips, davon 20 Begleitsätze und 96 Rätsel-Clips. Es können zunächst auch nur die Begleitsätze ergänzt werden.
+Anzahl: 119 vorbereitete Clips, davon 23 Begleitsätze und 96 Rätsel-Clips. Es können zunächst auch nur die Begleitsätze ergänzt werden.
 
 ## Aufnahmen
 
@@ -54,6 +54,9 @@ Anzahl: 116 vorbereitete Clips, davon 20 Begleitsätze und 96 Rätsel-Clips. Es 
 | club-puzzle-first.mp3 | Begleitung | Wähle zuerst ein Puzzleteil aus. Dann suchst du seinen Platz. |
 | club-puzzle-done.mp3 | Begleitung | Dein Bild ist fertig! Toll, wie du es zusammengesetzt hast! |
 | club-quiz-help.mp3 | Begleitung | Wähle eine Geschichte oder spiele die Reise der Reihe nach. Schau dir die Frage und die drei Bilder an. Tippe auf das Bild, das passt. Mit Hilf mir bekommst du einen Tipp. Du darfst es immer noch einmal versuchen. |
+| club-paint-choose.mp3 | Begleitung | Welches Bild möchtest du bunt machen? Wähle dein Lieblingsbild! |
+| club-paint-intro.mp3 | Begleitung | Wähle eine Farbe. Tippe dann auf eine Fläche im Bild. Du darfst alle Farben nehmen! |
+| club-paint-saved.mp3 | Begleitung | Dein Bild ist bereit zum Speichern. Toll, wie bunt es geworden ist! |
 | quiz-noah-einfach-question.mp3 | Alle an Bord! · Einfach | Gott sagt einem Mann: Baue ein großes Schiff! Deine Familie und viele Tiere sollen darin Platz haben. Wer fuhr mit den Tieren auf der Arche? Bild 1: Noah. Bild 2: Maria. Bild 3: Daniel. Welches Bild passt? Tippe darauf. |
 | quiz-noah-einfach-hint.mp3 | Alle an Bord! · Einfach | Sein Name fängt mit N an. Er baute das Schiff. |
 | quiz-noah-einfach-explanation.mp3 | Alle an Bord! · Einfach | Das war Noah. Sein Schiff heißt Arche. Seine Familie und die Tiere waren darin sicher. |

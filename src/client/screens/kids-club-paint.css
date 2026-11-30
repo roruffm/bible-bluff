@@ -1,0 +1,82 @@
+/* Three large mode choices, shared by quiz, puzzles and the painting workshop. */
+.club .club-mode-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
+.paint-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.paint-gallery{max-width:1050px}
+.paint-collection{display:flex;align-items:center;justify-content:center;gap:8px;color:#376749;font-size:17px;margin:12px auto!important}
+.paint-picture>img{display:block;width:100%;height:auto;object-fit:contain;background:#fff;border:2px solid #d5e2db;border-radius:12px}
+.paint-main{max-width:1200px}
+.paint-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin:0 0 16px}
+.paint-toolbar>h1{text-align:center;font-size:28px;line-height:1.2;text-wrap:balance}
+.paint-toolbar>.club-secondary{min-height:48px;padding:8px 13px;font-size:17px}
+.paint-workspace{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}
+.paint-picture-column{min-width:0}
+.paint-picture-space{min-width:0;display:flex;align-items:center;justify-content:center}
+.paint-picture-fit{width:100%;max-width:100%;flex:none}
+.paint-paper{position:relative;aspect-ratio:11/7;width:100%;border:3px solid #b5cfc4;border-radius:18px;background:#fff;box-shadow:0 5px 0 #dce8e2;overflow:hidden}
+.club .paint-paper>canvas{display:block;width:100%;height:100%;padding:0;touch-action:manipulation;cursor:crosshair}
+.paint-paper:focus-within{outline:3px solid #7756a9;outline-offset:3px}
+.paint-cursor{position:absolute;width:23px;height:23px;transform:translate(-50%,-50%);border:3px solid #153e4b;border-radius:50%;outline:2px solid #fff;pointer-events:none;background:#ffffff45}
+.paint-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:20px;text-align:center;background:#fff;font-size:18px}
+.paint-tools{display:flex;flex-direction:column;gap:12px;padding:16px;background:#eee8f5;border:2px solid #d9cce7;border-radius:20px}
+.paint-palette{border:0;padding:0;margin:0;min-width:0}
+.paint-palette>legend{font-size:17px;font-weight:800;text-align:center;width:100%;margin-bottom:10px}
+.paint-palette>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.club .paint-swatch{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:48px;padding:5px;border:2px solid #b6a8c8;border-radius:12px;background:var(--paint-color);box-shadow:0 3px 0 #b8a8ca}
+.club .paint-swatch.is-selected{outline:3px solid #153e4b;outline-offset:2px;border-color:#fff}
+.paint-swatch>span{display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%}
+.paint-swatch.is-selected>span{background:#ffffffcf;color:#153e4b}
+.paint-swatch svg{width:22px!important;height:22px!important}
+.paint-history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.paint-history>.club-secondary{flex-direction:column;min-width:0;min-height:62px;padding:7px 4px;gap:3px;font-size:14px;line-height:1.2}
+.paint-history svg{width:24px!important;height:24px!important}
+.paint-save,.paint-clear{width:100%;min-height:48px;padding:9px;font-size:18px;line-height:1.2;gap:8px}
+.paint-clear{font-size:16px}
+.paint-auto-save{font-size:14px;line-height:1.3;text-align:center;color:#476970}
+.paint-notice{margin:8px auto 0!important;font-size:16px;text-align:center;color:#376749;line-height:1.3}
+.paint-picture-column>.club-companion{margin:18px auto 0}
+.club-tablet .paint-collection{flex:none;margin:0!important;font-size:16px}
+.club-tablet .paint-picture>img{flex:1;min-height:0;width:100%;height:100%;max-height:100%;object-fit:contain}
+.club-tablet .paint-picture-grid{margin:0}
+.club-tablet .paint-toolbar{flex:none;min-height:44px;margin:0;gap:12px}
+.club-tablet .paint-toolbar>h1{font-size:25px}
+.club-tablet .paint-toolbar>.club-secondary{min-height:44px;padding:8px 12px;font-size:16px}
+.club-tablet .paint-workspace{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 240px;align-items:stretch;gap:14px}
+.club-tablet .paint-picture-column{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+.club-tablet .paint-picture-space{height:100%;min-height:0}
+.club-tablet .paint-paper{border-radius:15px}
+.club-tablet .paint-picture-column>.club-companion{margin:0}
+.club-tablet .paint-tools{min-height:0;align-self:center;padding:12px;gap:8px}
+.club-tablet .paint-palette>legend{font-size:16px;margin-bottom:8px}
+.club-tablet .paint-palette>div{gap:7px}
+.club-tablet .paint-swatch{min-height:44px}
+.club-tablet .paint-save,.club-tablet .paint-clear{min-height:44px}
+.club-tablet .paint-notice{flex:none;margin:0!important}
+@media(orientation:portrait){
+  .club-tablet .paint-workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+  .club-tablet .paint-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px;align-self:stretch}
+  .club-tablet .paint-palette{grid-column:1/-1}
+  .club-tablet .paint-palette>legend{margin-bottom:7px}
+  .club-tablet .paint-palette>div{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .club-tablet .paint-history{min-height:44px}
+  .club-tablet .paint-history>.club-secondary{min-height:44px;flex-direction:row}
+  .club-tablet .paint-history span{display:none}
+  .club-tablet .paint-save,.club-tablet .paint-clear{font-size:16px;padding:7px}
+  .club-tablet .paint-auto-save{grid-column:1/-1}
+}
+@media(max-width:899px){
+  .club-tablet .club-gallery-heading .club-mode-picker button{flex-direction:column;gap:3px;font-size:16px;padding:5px 3px}
+  .club-tablet .paint-toolbar>h1{font-size:23px}
+  .club-tablet .paint-toolbar>.club-secondary{padding:8px;font-size:16px;gap:5px}
+}
+@media(max-width:700px){
+  .club .club-mode-picker button{flex-direction:column;gap:4px;padding:7px 4px;font-size:16px}
+  .paint-workspace{grid-template-columns:1fr;gap:16px}
+  .paint-tools{gap:10px;padding:13px}
+  .paint-palette>div{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .paint-history>.club-secondary{flex-direction:row;min-height:48px;font-size:16px}
+  .paint-toolbar{gap:9px}
+  .paint-toolbar>h1{font-size:23px}
+  .paint-toolbar>.club-secondary{padding:8px;font-size:16px;gap:5px}
+  .paint-story-button>span{display:none}
+  .paint-picture-column>.club-companion{margin-top:14px}
+}

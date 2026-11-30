@@ -1,3 +1,4 @@
+import { freshPaintGame, freshPaintSession, readPaintGame, updatePaint } from '../src/shared/kids-club-paint';
 import { describe, expect, it } from 'vitest';
 import { freshClubGame, readClubGame, clubRiddle, updateClubGame } from '../src/shared/kids-club';
 import { freshPuzzleGame, readPuzzleGame, updatePuzzle, type PuzzleLevel } from '../src/shared/kids-club-puzzle';
@@ -17,7 +18,9 @@ function savedProgress(){
   }
   let stories=updateClubStories(freshClubStories(),{type:'start',story:11});
   stories=updateClubStories(stories,{type:'hint'});
-  return new Map([[CLUB_STORAGE.quiz,JSON.stringify(quiz)],[CLUB_STORAGE.puzzle,JSON.stringify(puzzle)],[CLUB_STORAGE.stories,JSON.stringify(stories)],[CLUB_STORAGE.mode,'puzzle'],['other-game-score','42'],['language','en']]);
+  let paint=updatePaint(freshPaintSession(freshPaintGame()),{type:'open',story:'schaf'});
+  paint=updatePaint(paint,{type:'color',area:1,color:'#eb6060'});
+  return new Map([[CLUB_STORAGE.paint,JSON.stringify(paint.game)],[CLUB_STORAGE.quiz,JSON.stringify(quiz)],[CLUB_STORAGE.puzzle,JSON.stringify(puzzle)],[CLUB_STORAGE.stories,JSON.stringify(stories)],[CLUB_STORAGE.mode,'puzzle'],['other-game-score','42'],['language','en']]);
 }
 function memory(values:Map<string,string>){return {getItem:(key:string)=>values.get(key)??null,setItem:(key:string,value:string)=>{values.set(key,value);},removeItem:(key:string)=>{values.delete(key);}};}
 
@@ -28,6 +31,7 @@ describe('a fresh Kids Club session for the next child',()=>{
     expect(readClubGame(values.get(CLUB_STORAGE.quiz)!)).toEqual(freshClubGame());
     expect(readPuzzleGame(values.get(CLUB_STORAGE.puzzle)!)).toEqual(freshPuzzleGame());
     expect(readClubStories(values.get(CLUB_STORAGE.stories)!)).toEqual(freshClubStories());
+    expect(readPaintGame(values.get(CLUB_STORAGE.paint)!)).toEqual(freshPaintGame());
     expect(values.get(CLUB_STORAGE.mode)).toBe('quiz');
     expect(values.get(CLUB_STORAGE.reset)).toBe('next-child');
     expect(values.get('other-game-score')).toBe('42');expect(values.get('language')).toBe('en');
@@ -39,6 +43,7 @@ describe('a fresh Kids Club session for the next child',()=>{
         expect(readClubGame(values.get(CLUB_STORAGE.quiz)!)).toEqual(freshClubGame());
         expect(readPuzzleGame(values.get(CLUB_STORAGE.puzzle)!)).toEqual(freshPuzzleGame());
         expect(readClubStories(values.get(CLUB_STORAGE.stories)!)).toEqual(freshClubStories());
+    expect(readPaintGame(values.get(CLUB_STORAGE.paint)!)).toEqual(freshPaintGame());
         expect(values.get(CLUB_STORAGE.mode)).toBe('quiz');notified=true;
       }
       storage.setItem(key,value);

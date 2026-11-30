@@ -3,9 +3,9 @@ import { useEffect, useState } from 'preact/hooks';
 import { ProfessorBluff } from './ProfessorBluff';
 import type { ProfessorMotion } from '../lib/professor-motion';
 
-export type ClubCompanionState='welcome'|'choose'|'question'|'wait'|'hint'|'retry'|'success'|'puzzle'|'puzzle-help'|'puzzle-done'|'explain'|'finish';
+export type ClubCompanionState='welcome'|'choose'|'question'|'wait'|'hint'|'retry'|'success'|'puzzle'|'puzzle-help'|'puzzle-done'|'explain'|'finish'|'paint'|'paint-done';
 const MOTIONS:Record<ClubCompanionState,ProfessorMotion>={
-  welcome:'greet',choose:'greet',question:'adjust',wait:'watch',hint:'guide',retry:'encourage',
+  paint:'guide','paint-done':'applaud',welcome:'greet',choose:'greet',question:'adjust',wait:'watch',hint:'guide',retry:'encourage',
   success:'celebrate',puzzle:'listen','puzzle-help':'guide','puzzle-done':'applaud',explain:'listen',finish:'celebrate',
 };
 export function ClubCompanion({state,text,speaking=false,eventKey='',hero=false,puzzlePiece=false,live=false,children}:{
@@ -20,7 +20,7 @@ export function ClubCompanion({state,text,speaking=false,eventKey='',hero=false,
   },[state,eventKey]);
   const motion=speaking?'listen':looking&&(state==='choose'||state==='welcome')?'watch':MOTIONS[state];
   return <div class={'club-companion companion-'+state+(hero?' is-hero':'')+(speaking?' is-speaking':'')} data-companion-state={state}>
-    <div class="club-companion-figure" aria-hidden="true"><ProfessorBluff key={state+':'+eventKey} mood={state==='success'||state==='puzzle-done'||state==='finish'?'victory':'kind'} motion={motion} item={puzzlePiece?'puzzle':undefined}/></div>
+    <div class="club-companion-figure" aria-hidden="true"><ProfessorBluff key={state+':'+eventKey} mood={state==='success'||state==='puzzle-done'||state==='finish'||state==='paint-done'?'victory':'kind'} motion={motion} item={puzzlePiece?'puzzle':undefined}/></div>
     <div class="club-companion-bubble"><span class="club-companion-name">Professor Bluff</span><p class="club-companion-copy" aria-live={live?'polite':undefined}>{text}</p>{children&&<div class="club-companion-actions">{children}</div>}</div>
   </div>;
 }
