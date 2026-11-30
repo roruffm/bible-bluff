@@ -2,18 +2,18 @@ import { useId } from 'preact/hooks';
 
 /** Puzzle artwork is separate from quiz answer cards. */
 export const PUZZLE_PICTURES: Record<string, string> = {
-  noah: '/kids-club/puzzles/ark-v1.webp',
-  jona: '/kids-club/puzzles/prayer-v1.webp',
-  petrus: '/kids-club/puzzles/coin-v1.webp',
-  daniel: '/kids-club/puzzles/lion-v1.webp',
-  teilen: '/kids-club/puzzles/five-breads-two-fish-v1.webp',
-  sturm: '/kids-club/puzzles/boat-v1.webp',
-  geburt: '/kids-club/puzzles/manger-v1.webp',
-  zachaeus: '/kids-club/puzzles/tree-v1.webp',
+  noah: '/kids-club/puzzles/ark-v2.webp',
+  jona: '/kids-club/puzzles/prayer-v2.webp',
+  petrus: '/kids-club/puzzles/coin-v2.webp',
+  daniel: '/kids-club/puzzles/lion-v2.webp',
+  teilen: '/kids-club/puzzles/five-breads-two-fish-v2.webp',
+  sturm: '/kids-club/puzzles/boat-v2.webp',
+  geburt: '/kids-club/puzzles/manger-v2.webp',
+  zachaeus: '/kids-club/puzzles/tree-v2.webp',
   schaf: '/kids-club/sheep-v2.webp',
-  helfen: '/kids-club/help-v2.webp',
-  freunde: '/kids-club/puzzles/friends-v1.webp',
-  kinder: '/kids-club/puzzles/children-v1.webp',
+  helfen: '/kids-club/puzzles/help-v3.webp',
+  freunde: '/kids-club/puzzles/friends-v2.webp',
+  kinder: '/kids-club/puzzles/children-v2.webp',
 };
 
 export function ClubPuzzlePicture({storyId}:{storyId:string}) {
