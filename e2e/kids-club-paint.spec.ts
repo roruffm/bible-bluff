@@ -8,6 +8,7 @@ test.setTimeout(30_000);
 test.beforeEach(async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});});
 
 async function openPicture(page:Page,title:string){
+  await expect(page.locator('.paint-gallery')).toBeVisible();
   const previous=page.getByRole('button',{name:'Vorige Seite',exact:true});
   while(await previous.count()&&await previous.isEnabled())await previous.click();
   for(let i=0;i<4;i++){
@@ -68,9 +69,9 @@ test('painting: fills stay inside outlines, undo, redo, eraser, reload and real 
   expect(await pixel(page)).toEqual(original);
   await page.getByRole('button',{name:'Letzte Farbe rückgängig',exact:true}).click();
   expect(await pixel(page)).toEqual(colored);
-  await page.getByRole('button',{name:'Bilder',exact:true}).click();
+  await page.getByRole('button',{name:'Zur Auswahl',exact:true}).click();
   await openPicture(page,'Alle an Bord!');
-  await page.getByRole('button',{name:'Bilder',exact:true}).click();
+  await page.getByRole('button',{name:'Zur Auswahl',exact:true}).click();
   await openPicture(page,'Ein Schaf fehlt!');
   expect(await pixel(page)).toEqual(colored);
 });
@@ -105,14 +106,14 @@ test('painting: all twelve source pictures load; reset for a new child clears pa
   for(const station of CLUB_STATIONS){
     await openPicture(page,station.title);
     await page.locator('canvas').press('Enter');
-    await page.getByRole('button',{name:'Bilder',exact:true}).click();
+    await page.getByRole('button',{name:'Zur Auswahl',exact:true}).click();
   }
   expect(await page.evaluate(key=>Object.keys(JSON.parse(localStorage.getItem(key)!).pages).length,CLUB_STORAGE.paint)).toBe(12);
   await page.getByRole('button',{name:'Menü',exact:true}).click();
   await page.getByRole('button',{name:'Für ein neues Kind starten',exact:true}).click();
   await page.getByRole('button',{name:'Ja, alles zurücksetzen',exact:true}).click();
   expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!).pages,CLUB_STORAGE.paint)).toEqual({});
-  await page.getByRole('button',{name:'Malen',exact:true}).click();
+  await page.getByRole('button',{name:'Malwerkstatt',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Welches Bild malst du aus?',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Puzzle',exact:true}).click();
   await expect(page.locator('.puzzle-picture').first()).toBeVisible();

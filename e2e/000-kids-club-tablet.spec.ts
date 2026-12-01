@@ -66,14 +66,14 @@ for(const viewport of viewports)test('Kids Club tablet '+viewport.width+'×'+vie
   await page.getByRole('button',{name:'Kinder sind willkommen',exact:true}).click();
   await expect(page.locator('.puzzle-slot')).toHaveCount(4);
   await fits(page);
-  await page.getByRole('button',{name:'Bilder',exact:true}).click();
+  await page.getByRole('button',{name:'Zur Auswahl',exact:true}).click();
   // Returning to an unfinished picture adds a resume control; it must still fit.
   await fits(page);
   await page.getByRole('button',{name:'6 Teile Mittel',exact:true}).click();
   await page.locator('.puzzle-picture').first().click();
   await expect(page.locator('.puzzle-slot')).toHaveCount(6);
   await fits(page);
-  await page.getByRole('button',{name:'Bilder',exact:true}).click();
+  await page.getByRole('button',{name:'Zur Auswahl',exact:true}).click();
   await page.getByRole('button',{name:'12 Teile Knifflig',exact:true}).click();
   await page.locator('.puzzle-picture').first().click();
   await expect(page.locator('.puzzle-piece')).toHaveCount(12);

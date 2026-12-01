@@ -10,8 +10,8 @@ import { ClubPaintCanvas } from '../components/ClubPaintCanvas';
 import { PAINT_PAGES } from '../lib/club-paint-pages';
 import { clubPage, type ClubTabletLayout } from '../lib/use-club-tablet';
 
-export function KidsClubPaint({modePicker,tablet,playAudio,hasAudio,stopVoice,speaking}:{
-  modePicker:ComponentChildren;tablet:ClubTabletLayout;playAudio:(ids:readonly string[],force?:boolean)=>void;
+export function KidsClubPaint({galleryRequest,modePicker,tablet,playAudio,hasAudio,stopVoice,speaking}:{
+  galleryRequest:number;modePicker:ComponentChildren;tablet:ClubTabletLayout;playAudio:(ids:readonly string[],force?:boolean)=>void;
   hasAudio:(ids:readonly string[])=>boolean;stopVoice:()=>void;speaking:boolean;
 }) {
   const [state,dispatch]=useReducer(updatePaint,undefined,()=>{try{return freshPaintSession(readPaintGame(localStorage.getItem(CLUB_STORAGE.paint))??freshPaintGame());}catch{return freshPaintSession(freshPaintGame());}});
@@ -33,6 +33,7 @@ export function KidsClubPaint({modePicker,tablet,playAudio,hasAudio,stopVoice,sp
   },[tablet.active,game.story]);
   function open(story:string){stopVoice();setNotice('');setSaved(false);dispatch({type:'open',story});playAudio([clubLineAudio('paintIntro')]);}
   function gallery(){stopVoice();setNotice('');setSaved(false);dispatch({type:'gallery'});playAudio([clubLineAudio('paintChoose')]);}
+  useLayoutEffect(()=>{if(galleryRequest)gallery();},[galleryRequest]);
   function download(){
     if(!canvas.current||!station)return;
     try{
@@ -51,7 +52,7 @@ export function KidsClubPaint({modePicker,tablet,playAudio,hasAudio,stopVoice,sp
   </main>;
 
   return <main class="club-main paint-main">
-    <div class="paint-toolbar"><button class="club-secondary" onClick={gallery}><Icon name="book"/>Bilder</button><h1 ref={heading} tabIndex={-1}>{station.title}</h1><button class="club-secondary paint-story-button" aria-label="Geschichte" onClick={()=>{stopVoice();setDialog('story');}}><Icon name="book"/><span>Geschichte</span></button></div>
+    <div class="paint-toolbar"><h1 ref={heading} tabIndex={-1}>{station.title}</h1><button class="club-secondary paint-story-button" aria-label="Geschichte" onClick={()=>{stopVoice();setDialog('story');}}><Icon name="book"/><span>Geschichte</span></button></div>
     <div class="paint-workspace">
       <div class="paint-picture-column">
         <div class="paint-picture-space" ref={pictureSpace}><div class="paint-picture-fit" style={tablet.active&&pictureWidth?{width:pictureWidth+'px'}:undefined}>

@@ -77,7 +77,7 @@ test('Kids Club recordings: short puzzle instructions and finished-puzzle record
   await expect(stop(page)).toHaveCount(0,{timeout:10000});
   await page.getByRole('button',{name:'Puzzle erklären',exact:true}).click();
   await expect.poll(async()=>(await played(page)).filter(p=>p===recording('puzzle-done')).length).toBe(2);
-  await page.getByRole('button',{name:'Bilder',exact:true}).click();
+  await page.getByRole('button',{name:'Zur Auswahl',exact:true}).click();
   await expect(stop(page)).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollHeight-innerHeight)).toBe(0);
 });
