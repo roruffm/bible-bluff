@@ -5,6 +5,8 @@
 .club-companion .bluff-professor .bluff-canvas{width:240px!important;height:280px!important}
 .club-companion-bubble{position:relative;flex:1;min-width:0;background:#fffdf4;border:2px solid #dac78e;border-radius:22px;padding:18px 20px;box-shadow:0 4px 0 #e7dfc5}
 .club-companion-bubble:before{content:'';position:absolute;left:-10px;top:calc(50% - 9px);width:16px;height:16px;background:#fffdf4;border-left:2px solid #dac78e;border-bottom:2px solid #dac78e;transform:rotate(45deg)}
+.club-companion.is-text-only{width:100%;gap:0}
+.club-companion.is-text-only>.club-companion-bubble:before{display:none}
 .club-companion-name{display:block;color:#7254a0;font-size:14px;font-weight:800;letter-spacing:.2px;margin-bottom:6px}
 .club-companion .club-companion-copy{font-size:19px;line-height:1.5;margin:0;padding:0;color:#153e4b;text-wrap:pretty}
 .club-companion-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
