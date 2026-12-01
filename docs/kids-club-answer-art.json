@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-01",
+  "styleReference": "/kids-club/sheep-v2.webp",
+  "scope": "All Club answer illustrations; story/puzzle/coloring illustrations already match this style. Event multiplayer artwork is unchanged.",
+  "delivery": "18 landscape illustrations 1100x700 WebP plus 7 transparent cutout units, maximum 512px.",
+  "generation": "Each distinct new asset generated separately with built-in image generation and inspected against the sheep style reference.",
+  "composition": "Counting cards repeat exactly one illustrated cutout per named item; calendar numbers and food quantities are composed in SVG. Existing five loaves and two fish illustration is reused.",
+  "assets": [
+    {
+      "motif": "mary",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-ed4364c2-efb8-4d7b-b257-4f049b1ecac6.png",
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club quiz answer picture, landscape 11:7. Input images: image 1 sheep and image 2 Noah's ark are style references only. Replace old simple answer art with the exact cute children's storybook cartoon style of those references: thick dark navy rounded outlines, soft simple shaded pastel colors, large round face, glossy dark eyes with white catchlights, rosy cheeks. Subject: Mary from the Bible alone, friendly young woman with brown hair partly covered by a blue hood and a simple blue tunic, full body seated comfortably on a grassy hill, hands resting together in her lap. A light blue sky, single small rounded cloud, green rolling meadow and two small flowers. Keep her clearly recognizable and large, safe generous margins, composition legible on a 220x140 answer card. No infant, no other person, no animals, no professor, no text, numbers, border, logos or watermark.",
+      "method": "built-in image_gen",
+      "dimensions": [
+        1100,
+        700
+      ],
+      "asset": "/kids-club/answers/mary-v3.webp"
+    },
+    {
+      "motif": "angel",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-8583301f-f948-45df-b087-7bfc175b1249.png",
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club quiz answer picture, landscape 11:7. Input images: image 1 sheep and image 2 Noah's ark are style references only. Make a replacement illustration in exactly that cute children's storybook cartoon style: thick dark navy rounded outlines, very soft simple shading, warm pastel colors, large round head, glossy dark eyes with white catchlights, rosy cheeks. Subject: one very friendly angel, softly smiling with brown curly hair, cream tunic, small golden halo above head, two clearly visible rounded white feather wings. The angel stands on a soft rounded warm cloud in a pale warm sky with two little golden sparkles. Large centered complete figure with safe generous margins, clear at 220x140. Gentle and comforting for children 6-11. No other people, no animals, no professor, no text, numbers, border, logos or watermark.",
+      "method": "built-in image_gen",
+      "dimensions": [
+        1100,
+        700
+      ],
+      "asset": "/kids-club/answers/angel-v3.webp"
+    },
+    {
+      "motif": "shepherd",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-d6a36f39-67e9-4874-8390-fc49d7a330ea.png",
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club quiz answer picture, landscape 11:7. Input images: image 1 sheep and image 2 Noah's ark are style references only. Recreate exact cute children's storybook cartoon style: thick dark navy rounded outlines, very soft simple shading, warm pastel colors, large round heads, glossy dark eyes with white catchlights, rosy cheeks. Subject: one friendly bearded biblical shepherd in a purple tunic and cream headscarf, sitting on a green hill at night with a curved wooden shepherd's crook held safely beside him, and one adorable woolly sheep next to him matching reference image 1. Gentle deep periwinkle night sky, two small golden stars, one rounded cloud. Friendly quiet mood, two complete subjects large and unmistakable, safe margins, clear at 220x140. No other people or animals, no professor, no text, numbers, border, logos or watermark.",
+      "method": "built-in image_gen",
+      "dimensions": [
+        1100,
+        700
+      ],
+      "asset": "/kids-club/answers/shepherd-v3.webp"
+    },
+    {
+      "motif": "healed",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-aec9e3eb-01c0-45f8-887e-24935958bf95.png",
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club quiz answer picture, landscape 11:7. Input images: image 1 sheep and image 2 Noah's ark are style references only. Exact same cute children's storybook cartoon style, broad flat pastel color fields and a few pale cel-shadows, smooth uniform thick dark navy rounded outlines, round face glossy dark eyes with white catchlights, rosy cheeks. Main subject: one happy biblical man with short brown beard, cream headscarf, purple tunic with brown belt and sandals, taking a confident walking step while carrying his rolled straw sleeping mat under one arm. The cylindrical rolled beige mat must be large and clearly visible with spiral cross-section and a simple purple tie. Both feet visible, natural simple hands gripping mat, no waving. Pale blue sky, single rounded cloud, green rolling meadow, two little flowers. Man and mat large centered, complete silhouette, generous safe margin, recognizable at 220x140. No other characters, no animals, no professor, no text, numbers, border, logos or watermark. No gradients, painted texture, realistic anatomy, complicated fingers or photorealism.",
+      "method": "built-in image_gen",
+      "dimensions": [
+        1100,
+        700
+      ],
+      "asset": "/kids-club/answers/healed-v3.webp"
+    },
+    {
+      "motif": "runner",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-2e782cb8-0655-41ac-b299-80070b98b421.png",
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club quiz answer picture, landscape 11:7. Input images: image 1 sheep and image 2 Noah's ark are style references only. Exact same cute children's storybook cartoon style with broad flat pastel color fields and a few pale cel-shadows, smooth uniform thick dark navy outlines, large round face, glossy dark eyes with white catchlights, rosy cheek. Subject: one biblical traveler in a simple sand-colored tunic, dark blue cloth sash, cream head covering, brown sandals, small travel bag. He walks casually AWAY along a curving path toward the right background, body turned three-quarter side/back, head gently looking in direction of travel. Walking, not running or athletics. Whole body visible, a clear step and unobstructed path; very simple friendly scene. Pale blue sky, single rounded cloud, green rolling hill with two tiny flowers. Large centered legible silhouette and safe margins, clear at 220x140. No injured person, no other people, no animals, no professor, no text, numbers, border, logos or watermark. No gradients, painterly texture or realism.",
+      "method": "built-in image_gen",
+      "dimensions": [
+        1100,
+        700
+      ],
+      "asset": "/kids-club/answers/runner-v3.webp"
+    },
+    {
+      "motif": "ark-build",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-971a0930-ff2c-40b7-83f2-1c529ab43f95.png",
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club quiz answer picture, landscape 11:7. Input images: image 1 sheep is style reference and image 2 Noah's ark is style AND character identity reference. Exact same cute children's storybook cartoon style: broad flat pastel color fields and a few pale cel-shadows, smooth uniform thick dark navy rounded outlines, round face, glossy dark eyes with white catchlights, rosy cheeks. Main subject: Noah from image 2 with the same round white beard, cream headscarf and purple tunic, standing on the grass while building an unfinished small wooden ark. Noah holds a small wooden carpenter's hammer down at his side, one other hand resting naturally on a plank. The ark hull occupies one half of image, clear wooden curved boat hull with a partially constructed simple wooden cabin, a few unassembled planks beside it. Blue sky, single rounded cloud, grass. Noah and boat clear, legible at 220x140, full silhouettes, safe margins. No animals, no other characters, no modern machinery, no professor, no text, numbers, border, logos or watermark. No gradients, painterly texture or realism.",
+      "method": "built-in image_gen",
+      "dimensions": [
+        1100,
+        700
+      ],
+      "asset": "/kids-club/answers/ark-build-v3.webp"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer card illustration. Input image 1 and image 2 are STYLE REFERENCES ONLY. Create a new landscape children's picture-book cartoon in exactly their thick rounded dark navy outlines, pastel colors, soft simple shading, glossy black eyes with white catchlights and pink cheeks. Subject: one adorable chestnut pony with cream muzzle, sweet mane tuft and FOUR short cute legs standing on a green meadow, fully visible including ears and hooves. Simple pastel blue sky with one white cloud and two small flowers. Rounded big head friendly expression, concrete clear silhouette recognizable by a six-year-old. Composition centered with ample safe margin on all edges, fills most of frame and remains legible at 220x140. No people, no sheep, no saddle, no text, no numbers, no logos, no border.",
+      "asset": "/kids-club/answers/horse-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-b9fc85d1-dea7-4bcc-883a-f261ee134b21.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer card illustration. Input image 1 and image 2 are STYLE REFERENCES ONLY. Create a new landscape children's picture-book cartoon in exactly their thick rounded dark navy outlines, pastel colors, soft simple shading, glossy black eyes with white catchlights and pink cheeks. Subject: ONE adorable golden camel with TWO obvious rounded humps on its back, long gently curved neck, cute rounded muzzle, little mane tuft and FOUR short sweet legs, standing on pale sandy ground beside a small patch of green. Fully visible including ears and hooves. Simple pastel blue sky with one white cloud, no clutter. Friendly big head, concrete clear silhouette recognizable by a six-year-old. Composition centered with ample safe margin on all edges, fills most of frame and remains legible at 220x140. No people, no sheep, no saddle, no text, no numbers, no logos, no border.",
+      "asset": "/kids-club/answers/camel-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-faf36883-feab-48e6-9bff-9acea5cd4bd8.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer card illustration. Input image 1 and image 2 are STYLE REFERENCES ONLY. Create a new landscape children's picture-book cartoon in EXACTLY their FLAT broad colors with only a few pale CEL-SHADOW shapes, very thick rounded dark navy outlines. NO 3D rendering, no realistic texture, no gradients. Glossy black eyes with white catchlights and pink cheeks. Subject: ONE adorable gray donkey with unmistakably LONG ears, dark short mane, cream muzzle and FOUR short sweet legs, standing on green meadow. Fully visible including ears and hooves. Simple pastel blue sky with one white cloud and two small flowers. Rounded big head friendly expression, concrete clear silhouette recognizable by a six-year-old. Composition centered with ample safe margin on all edges, fills most of frame and remains legible at 220x140. No people, no sheep, no saddle, no text, no numbers, no logos, no border.",
+      "asset": "/kids-club/answers/donkey-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-4598b108-c32a-4770-a62c-2ce76b039382.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer card illustration. Input image 1 and image 2 are STYLE REFERENCES ONLY. Create a new landscape children's picture-book cartoon in EXACTLY their FLAT broad colors with only a few pale CEL-SHADOW shapes, very thick rounded dark navy outlines. NO 3D rendering, no realistic texture, no gradients. Subject: ONE large golden crown with five rounded points and jewel tips, simple colorful red blue green gems, resting on a small green meadow mound. No face on crown. Simple pastel blue sky with one white cloud and two small flowers. Concrete clear silhouette recognizable by a six-year-old. Composition centered with ample safe margin on all edges, fills most of frame and remains legible at 220x140. No people, no king, no sheep, no extra crowns, no text, no numbers, no logos, no border.",
+      "asset": "/kids-club/answers/crown-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-dc6541f8-3ae6-462d-a703-0dfb5aeb0df0.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer card illustration. Input image 1 and image 2 are STYLE REFERENCES ONLY. Create a new landscape children's picture-book cartoon in EXACTLY their FLAT broad colors with only a few pale CEL-SHADOW shapes, very thick rounded dark navy outlines. NO 3D rendering, no realistic texture, no gradients. Subject: ONE welcoming small biblical inn built of sandy stone with FLAT ROOF, a big inviting arched doorway and two small blue windows. Ground level frontal three-quarter view. The whole building is visible with generous safe margins, green meadow and short sandy path leading to door, pastel blue sky with one white cloud and two small flowers. Warm friendly rounded concrete architecture recognizable as a house by a six-year-old. No face on house. Composition centered fills most of frame and legible at 220x140. No people, no animals, no modern features, no hotel signs, no text, no numbers, no logos, no border.",
+      "asset": "/kids-club/answers/house-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-ee3510a8-3953-45f2-980f-15ef83e16e9d.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer card illustration. Input image 1 and image 2 are STYLE REFERENCES ONLY. Create a new landscape children's picture-book cartoon in EXACTLY their FLAT broad colors with only a few pale CEL-SHADOW shapes, very thick rounded dark navy outlines. NO 3D rendering, no realistic texture, no gradients. Subject: ONE small simple biblical wooden fishing ROWBOAT, completely EMPTY with no people or animals. Visible inside seats, two short oars resting across gunwale, curved bow and warm orange-brown wood. Floating on gentle blue water with three simple broad curved wave lines, pastel blue sky with one white cloud. Entire boat and oars visible with generous safe margins, clear concrete friendly silhouette easily recognizable by a six-year-old. No face on boat. Composition centered fills most of frame and legible at 220x140. No cabin, no ark, no sail, no people, no animals, no fish, no text, no numbers, no logos, no border.",
+      "asset": "/kids-club/answers/boat-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-9e3a52ef-eeef-4f58-99b7-44bb38279d0d.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer card illustration. Input image 1 and image 2 are STYLE REFERENCES ONLY. Create a new landscape children's picture-book cartoon in EXACTLY their FLAT broad colors with only a few pale CEL-SHADOW shapes, very thick rounded dark navy outlines. NO 3D rendering, no realistic texture, no gradients. Subject: ONE adorable black RAVEN perched standing on green grass. Rounded plump shiny dark charcoal-black body, short strong black beak, two rounded folded wings, short tail and two tiny feet. Big glossy dark eyes with white catchlights and soft pink cheeks, friendly clear raven shape recognizable by a six-year-old. Entire bird visible with generous safe margins, pastel blue sky with one white cloud and two small flowers. Composition centered fills most of frame and legible at 220x140. No people, no other birds, no sheep, no text, no numbers, no logos, no border.",
+      "asset": "/kids-club/answers/raven-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-d5493f67-b61d-4e74-9935-2d9e211973d6.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer-card illustration. Input images are STYLE REFERENCES ONLY: image 1 Salomaeh sheep, image 2 friendly fish. Create a different subject matching exactly their sweet children's picture-book cartoon style: thick smooth rounded dark navy outlines, large simple softly shaded pastel shapes, crisp clean edges. Primary subject: one single large recognizable fresh green OLIVE LEAF with a tiny stem, lying diagonally on a small rolling green meadow under pale blue sky. Leaf fills most of frame and has simple olive-leaf narrow oval shape and clear central vein. No face on leaf. Landscape composition about 11:7 with generous safe padding for rounded crop, readable as a tiny answer card. No characters, no sheep or fish, no additional leaves, no text, numbers, border, watermark, logo, or photorealism.",
+      "generator": "built-in image_gen",
+      "size": [
+        1100,
+        700
+      ],
+      "transparent": false,
+      "asset": "/kids-club/answers/leaf-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-6b9d24b5-15a2-4aed-bfaf-f44d45f38a1e.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer-card illustration. Input images are STYLE REFERENCES ONLY: image 1 Salomaeh sheep, image 2 friendly fish with coin. Create a different subject matching exactly their sweet children's picture-book cartoon style: thick smooth rounded dark navy outlines, large simple softly shaded pastel shapes, crisp clean edges. Primary subject: one golden coin clearly partly peeking out of a cut opening in ONE large round golden bread loaf on warm simple wooden tabletop. Coin round and gold, obvious against brown bread. No faces on objects. Warm cream/lavender simple background. Landscape composition about 11:7 with generous safe padding for rounded crop, readable as a tiny answer card. No characters, no sheep or fish, no extra food, no text, numbers, border, watermark, logo, or photorealism.",
+      "generator": "built-in image_gen",
+      "size": [
+        1100,
+        700
+      ],
+      "transparent": false,
+      "asset": "/kids-club/answers/coin-bread-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-6fd9fd21-8344-49e0-877a-b419a9e6855b.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer-card illustration. Input images are STYLE REFERENCES ONLY: image 1 Salomaeh sheep, image 2 friendly fish with coin. Match exactly sweet simple children's picture-book cartoon: thick smooth uniform dark navy outlines, BROAD FLAT COLORS with only a few pale cel-shadow shapes, rounded simplified forms. No texture, gradients, realism or 3D rendering. Primary subject: one soft pale cream PILLOW with one lifted corner clearly revealing a large golden COIN underneath. Both pillow and coin are obvious recognizable main objects, centered large on simple lavender bedding, against pale lavender background. No faces on objects. Landscape 11:7 with generous safe padding for rounded crop, readable as tiny answer card. No characters, no sheep or fish, no extra objects, no text, numbers, border, watermark, logo.",
+      "generator": "built-in image_gen",
+      "size": [
+        1100,
+        700
+      ],
+      "transparent": false,
+      "asset": "/kids-club/answers/coin-pillow-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-41a0e8a7-a554-4972-b039-64d149fe06ed.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer-card illustration. Input images are STYLE REFERENCES ONLY: image 1 Salomaeh sheep, image 2 friendly fish with coin. Match exactly sweet simple children's picture-book cartoon: thick smooth uniform dark navy outlines, BROAD FLAT COLORS with only a few pale cel-shadow shapes, rounded simplified forms. No texture, gradients, realism or 3D rendering. Primary subject: one rolled-out straw SLEEPING MAT laid on a simple warm sand-colored floor, with ONE soft cream PILLOW at its head. Rolled-out mat is a rectangular woven cream/tan mat with rounded edge and very few broad straw lines, cozy simple pale lavender room background. Show complete mat from slightly above. No modern bedframe. No coin, no people, no faces on objects. Landscape 11:7 with generous safe padding for rounded crop, readable as tiny answer card. No characters, no sheep or fish, no extra objects, no text, numbers, border, watermark, logo.",
+      "generator": "built-in image_gen",
+      "size": [
+        1100,
+        700
+      ],
+      "transparent": false,
+      "asset": "/kids-club/answers/bed-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-9dd1209d-cf77-4817-870d-278001d4a46c.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club answer-card illustration. Input images are STYLE REFERENCES ONLY: image 1 Salomaeh sheep, image 2 friendly fish with coin. Match exactly sweet simple children's picture-book cartoon: thick smooth uniform dark navy outlines, BROAD FLAT COLORS with only a few pale cel-shadow shapes, rounded simplified forms. No texture, gradients, realism or 3D rendering. Primary subject: one small PILE OF GOLD COINS as main large clear object, round gold coins with simple inset oval rim, gleaming yellow and amber. On small pale cream cloth resting in a green meadow with blue sky and one simple cloud. No exact count required. No faces on objects. Landscape 11:7 with generous safe padding for rounded crop, readable as tiny answer card. No characters, no sheep or fish, no extra objects, no text, numbers, border, watermark, logo.",
+      "generator": "built-in image_gen",
+      "size": [
+        1100,
+        700
+      ],
+      "transparent": false,
+      "asset": "/kids-club/answers/coins-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-2414075d-a66a-4a5f-b277-c233af2f58f6.png"
+    },
+    {
+      "prompt": "Use case: style-transfer. Asset type: Biblebluff Kids Club single-object transparent counting sprite. Input images are STYLE REFERENCES ONLY: image 1 Salomaeh sheep, image 2 friendly fish with coin. Match exactly sweet simple children's picture-book cartoon: thick smooth uniform dark navy outlines, BROAD FLAT COLORS with only a few pale cel-shadow shapes, rounded simplified forms. No texture, gradients, realism or 3D rendering. Primary subject: EXACTLY ONE rounded golden bread loaf with three simple broad scored cuts on top. Three-quarter view showing entire loaf, cute round squat shape. No face. ISOLATED ON GENUINELY TRANSPARENT BACKGROUND, no table, no ground, no scenery, no cast shadow outside object. Square asset with whole loaf filling central 80 percent and safe clear margin. It will be repeated programmatically for exact counting, so absolutely one intact loaf only. No other objects, no text, numbers, border, watermark, logo.",
+      "generator": "built-in image_gen",
+      "size": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "asset": "/kids-club/answers/bread-unit-v3.webp",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-57e03741-24ad-4f6f-9a39-3db57c147997.png"
+    },
+    {
+      "id": "basket",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-b305e27d-65a2-4d7b-bf76-a50b7a6fcf3f.png",
+      "dimensions": [
+        512,
+        504
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bytes": 48598,
+      "prompt": "Use case: style-transfer. Asset type: transparent game illustration cutout for Biblebluff Kids Club. Input images are STYLE REFERENCES ONLY: match the same warm cute children's picture-book cartoon, thick smooth dark navy rounded outlines, pastel colors with restrained soft shaded details. Primary request: exactly ONE rounded tan wicker basket full of small leftover bread pieces, curved handle. Isolated whole basket centered square composition, generous clear margin, strongly recognizable at 60 pixels. No face, no characters, no text, no numbers, no logos, no scenery, no ground, no cast shadow outside object. Genuinely transparent background with alpha. Do not copy the sheep or the five breads scene, only its illustration style.",
+      "asset": "/kids-club/answers/basket-unit-v3.webp"
+    },
+    {
+      "id": "milk",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-e31f9e46-df7d-4f7b-bcb0-029be9081d97.png",
+      "dimensions": [
+        512,
+        450
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bytes": 18242,
+      "prompt": "Use case: style-transfer. Asset type: transparent game illustration cutout for Biblebluff Kids Club. Input images are STYLE REFERENCES ONLY. Match their simple cute children's picture-book cartoon: thick smooth uniform dark navy rounded outlines, broad flat pastel color fields and only a few pale cel-shadows. No painted texture, no 3D, no gradients, no fine details. Primary request: exactly ONE small cream-colored milk jug with rounded belly, one curved handle and a small pouring spout, visible white milk surface in its open top. Whole jug centered square, generous clear margin, strongly recognizable tiny. No face, no labels, no characters, no text, no numbers, no logos, no scenery, no ground, no cast shadow outside object. Genuinely transparent background with alpha. Do not copy reference subjects, just their style.",
+      "asset": "/kids-club/answers/milk-unit-v3.webp"
+    },
+    {
+      "id": "fig",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-ef938673-45a8-4a46-878c-5ee4a6658434.png",
+      "dimensions": [
+        512,
+        484
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bytes": 17502,
+      "prompt": "Use case: style-transfer. Asset type: transparent game illustration cutout for Biblebluff Kids Club. Input images are STYLE REFERENCES ONLY. Match their simple cute children's picture-book cartoon: thick smooth uniform dark navy rounded outlines, broad flat pastel color fields and only a few pale cel-shadows. No painted texture, no 3D, no gradients, no fine details. Primary request: exactly ONE ripe purple fig, whole teardrop-shaped fruit with one short green-brown stem pointing up. Whole fig centered square composition, generous clear margin, strongly recognizable tiny. No sliced halves, no leaves, no extra fruits, no face, no labels, no characters, no text, no numbers, no logos, no scenery, no ground, no cast shadow outside object. Genuinely transparent background with alpha. Do not copy reference subjects, just their style.",
+      "asset": "/kids-club/answers/fig-unit-v3.webp"
+    },
+    {
+      "id": "cheese",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-2f80cd2f-68bb-499e-8fe8-9e1aca8cafc2.png",
+      "dimensions": [
+        512,
+        400
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bytes": 21684,
+      "prompt": "Use case: style-transfer. Asset type: transparent game illustration cutout for Biblebluff Kids Club. Input images are STYLE REFERENCES ONLY. Match their simple cute children's picture-book cartoon: thick smooth uniform dark navy rounded outlines, broad flat pastel color fields and only a few pale cel-shadows. No painted texture, no 3D, no gradients, no fine details. Primary request: exactly ONE yellow cheese wedge, triangular round-edged block with a few small round holes and darker golden rind at back. Whole cheese wedge centered square composition, generous clear margin, strongly recognizable tiny. No extra pieces, no face, no labels, no characters, no text, no numbers, no logos, no scenery, no ground, no cast shadow outside object. Genuinely transparent background with alpha. Do not copy reference subjects, just their style.",
+      "asset": "/kids-club/answers/cheese-unit-v3.webp"
+    },
+    {
+      "id": "child",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-bd42bd17-2dea-46b6-9aeb-4a32b504e366.png",
+      "dimensions": [
+        455,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bytes": 29596,
+      "prompt": "Use case: style-transfer. Asset type: transparent game illustration cutout for Biblebluff Kids Club. Input images are STYLE REFERENCES ONLY. Match their simple cute children's picture-book cartoon: thick smooth uniform dark navy rounded outlines, broad flat pastel color fields and only a few pale cel-shadows. Big round head and small rounded body, glossy kind black eyes with white catchlights, rosy cheeks. No painted texture, no 3D, no gradients, no fine details. Primary request: exactly ONE friendly biblical child fullbody, short curly brown hair, muted blue tunic with simple belt, small sandals, both arms resting naturally at sides, simple rounded hands. Happy gentle smile, standing three-quarter front. Whole child centered square composition with clear margin, strongly recognizable tiny. No extra people, no toys, no labels, no text, no numbers, no logos, no scenery, no ground, no cast shadow outside object. Genuinely transparent background with alpha. Do not copy reference subjects, just their style.",
+      "asset": "/kids-club/answers/child-unit-v3.webp"
+    },
+    {
+      "id": "day-night",
+      "generatedSource": "/workspace/scratch/ca99b3992bcf/generated_images/exec-da8d2aec-ea27-4d1c-9687-109e749c05a5.png",
+      "dimensions": [
+        512,
+        481
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bytes": 24156,
+      "prompt": "Use case: style-transfer. Asset type: transparent game illustration cutout for Biblebluff Kids Club calendar. Input images are STYLE REFERENCES ONLY. Match their simple cute children's picture-book cartoon: thick smooth uniform dark navy rounded outlines, broad flat pastel color fields and only a few pale cel-shadows. No painted texture, no 3D, no gradients, no fine details. Primary request: exactly ONE warm yellow sun beside exactly ONE pale golden crescent moon, two simple separate friendly shapes forming a small balanced pair; sun left, crescent right. Sun has rounded triangular rays and no face. Crescent has smooth round curve, no stars. Whole pair centered square composition with clear margin, strongly recognizable tiny. No extra suns, no extra moons, no stars, no faces, no labels, no text, no numbers, no logos, no scenery, no ground, no cast shadow outside objects. Genuinely transparent background with alpha. Do not copy reference subjects, just their style.",
+      "asset": "/kids-club/answers/day-night-unit-v3.webp"
+    }
+  ]
+}

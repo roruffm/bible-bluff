@@ -13,7 +13,7 @@ export const CLUB_COUNT_PICTURES = {
   'friends-12': { kind: 'friends', count: 12 },
 } as const;
 export type ClubCountPicture = keyof typeof CLUB_COUNT_PICTURES;
-export type ClubScenePicture = 'sheep' | 'house' | 'help' | 'friends' | 'bed' | 'children' | 'shepherd' | 'coins' | 'prayer' | 'angel' | 'horse' | 'healed';
+export type ClubScenePicture = 'sheep' | 'house' | 'help' | 'friends' | 'bed' | 'children' | 'shepherd' | 'coins' | 'prayer' | 'angel' | 'horse' | 'healed' | 'calm-sea';
 export type ClubExtraPicture = ClubScenePicture | ClubCountPicture;
 export type ClubPicture = StoryMotif | ClubExtraPicture;
 export interface ClubAnswer { text: string; picture: ClubPicture }
@@ -299,7 +299,7 @@ export const CLUB_STATIONS: readonly ClubStation[] = [
         },
         {
           "text": "Er sprach zu Wind und Wellen",
-          "picture": "boat"
+          "picture": "calm-sea"
         },
         {
           "text": "Er holte Brot",
