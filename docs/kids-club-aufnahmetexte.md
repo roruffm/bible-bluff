@@ -6,7 +6,7 @@ Das Schaf begleitet die Kinder in Rätsel, Puzzle und Malwerkstatt. Seine Texte 
 
 - Eine Aufnahme pro Tabellenzeile, möglichst mit dem angegebenen Dateinamen.
 - MP3 wird bevorzugt; WAV-Dateien können ebenfalls ergänzt werden. Dateien können einzeln oder gesammelt als ZIP gesendet werden.
-- Die 23 Begleitsätze stehen zuerst. Danach folgen die 24 Rätsel mit je vier Aufnahmen.
+- Die 28 Begleitsätze stehen zuerst. Danach folgen die 24 Rätsel mit je vier Aufnahmen.
 - Frage: Ein zusammenhängender Clip mit Geschichte, Frage und drei Antworten. „Bild 1“ bitte als „Bild eins“ sprechen.
 - Hint: Tipp zur Frage. Explanation: Erklärung nach der Lösung. Insight: Zusatz unter „Das Schaf erzählt mehr“.
 - Die Aufnahmen für „Einfach“ werden auch nach dem passenden Puzzle verwendet.
@@ -15,35 +15,40 @@ Das Schaf begleitet die Kinder in Rätsel, Puzzle und Malwerkstatt. Seine Texte 
 - Die optionalen Zeitmarken für Antwort 1, 2 und 3 können bei der späteren Einbindung ergänzt werden.
 - Die Zuordnung wird in src/client/lib/club-audio-files.ts gepflegt. Die bestehenden Clip-IDs bleiben erhalten.
 
-Anzahl: 119 vorbereitete Clips. Es können zunächst auch nur die Begleitsätze ergänzt werden.
+Anzahl: 124 vorbereitete Clips. Es können zunächst auch nur die Begleitsätze ergänzt werden.
 
 ## Aufnahmen
 
 | Dateiname | Verwendung | Sprechtext |
 | --- | --- | --- |
-| club-welcome.mp3 | Begleitung | Hallo! Ich bin dein Bibelschaf. Entdecke mit mir die Geschichten der Bibel! |
-| club-choose-story.mp3 | Begleitung | Welche Geschichte entdecken wir heute? Tippe auf ein Bild! |
-| club-question.mp3 | Begleitung | Schau dir die Bilder an. Welches passt zur Frage? |
-| club-wait.mp3 | Begleitung | Du hast Zeit. Ich warte auf deine Antwort. |
-| club-retry.mp3 | Begleitung | Das macht nichts. Versuch es noch einmal. Du schaffst das! |
-| club-hint.mp3 | Begleitung | Ich helfe dir! Hier kommt dein Tipp. |
-| club-correct.mp3 | Begleitung | Richtig! Das hast du herausgefunden! |
+| club-welcome.mp3 | Begleitung | Hallo! Ich bin dein Bibelschaf. Ich bin neugierig – du auch? Komm mit! |
+| club-choose-story.mp3 | Begleitung | Meine Ohren sind gespitzt! Welche Geschichte entdecken wir heute? |
+| club-question.mp3 | Begleitung | Ich bin ganz Ohr! Welches Bild passt zur Frage? |
+| club-wait.mp3 | Begleitung | Lass dir Zeit. Ich knobele mit dir! |
+| club-retry.mp3 | Begleitung | Huch, das war’s noch nicht. Wir finden es zusammen! |
+| club-hint.mp3 | Begleitung | Wir stecken die Köpfe zusammen. Hier kommt dein Tipp! |
+| club-correct.mp3 | Begleitung | Mähchtig gut! Das hast du herausgefunden! |
 | club-choose-next.mp3 | Begleitung | Welche Geschichte möchtest du als Nächstes entdecken? |
 | club-next.mp3 | Begleitung | Bereit für die nächste Geschichte? Tippe auf Weiter. |
 | club-finish.mp3 | Begleitung | Geschafft! Du hast alle Geschichten entdeckt. Schau dir deine Karten an! |
-| club-puzzle-choose.mp3 | Begleitung | Welches Bild setzen wir zusammen? Wähle dein Lieblingsbild! |
+| club-puzzle-choose.mp3 | Begleitung | Ich liebe Puzzle! Welches Bild setzen wir zusammen? |
 | club-puzzle-intro.mp3 | Begleitung | Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen. |
 | club-puzzle-instructions.mp3 | Begleitung | Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen. Bild ansehen zeigt dir die Vorlage. Mit Hilf mir setze ich ein Teil für dich ein. |
-| club-puzzle-select.mp3 | Begleitung | Prima! Tippe jetzt auf den Platz, an den dein Teil gehört. |
-| club-puzzle-retry.mp3 | Begleitung | Noch nicht ganz. Probiere einen anderen Platz. |
-| club-puzzle-fit.mp3 | Begleitung | Das passt! Ein Stück mehr von deiner Geschichte! |
-| club-puzzle-help.mp3 | Begleitung | Ich habe ein Teil für dich eingesetzt. Jetzt bist du wieder dran! |
+| club-puzzle-select.mp3 | Begleitung | Ich schaue mit! Wo gehört dein Teil hin? Tippe auf seinen Platz. |
+| club-puzzle-retry.mp3 | Begleitung | Huch, das passt noch nicht. Suchen wir einen anderen Platz! |
+| club-puzzle-fit.mp3 | Begleitung | Passt! Wollig gut gemacht! |
+| club-puzzle-help.mp3 | Begleitung | Ein Teil von mir, der nächste Versuch von dir! |
 | club-puzzle-first.mp3 | Begleitung | Wähle zuerst ein Puzzleteil aus. Dann suchst du seinen Platz. |
-| club-puzzle-done.mp3 | Begleitung | Dein Bild ist fertig! Toll, wie du es zusammengesetzt hast! |
+| club-puzzle-done.mp3 | Begleitung | Mähchtig gut! Dein ganzes Bild ist fertig! |
 | club-quiz-help.mp3 | Begleitung | Wähle eine Geschichte oder spiele die Reise der Reihe nach. Schau dir die Frage und die drei Bilder an. Tippe auf das Bild, das passt. Mit Hilf mir bekommst du einen Tipp. Du darfst es immer noch einmal versuchen. |
-| club-paint-choose.mp3 | Begleitung | Welches Bild möchtest du bunt machen? Wähle dein Lieblingsbild! |
+| club-paint-choose.mp3 | Begleitung | Meine Wolle ist hell. Dein Bild darf kunterbunt werden! Welches nimmst du? |
 | club-paint-intro.mp3 | Begleitung | Wähle eine Farbe. Tippe dann auf eine Fläche im Bild. Du darfst alle Farben nehmen! |
-| club-paint-saved.mp3 | Begleitung | Dein Bild ist bereit zum Speichern. Toll, wie bunt es geworden ist! |
+| club-paint-saved.mp3 | Begleitung | So viele schöne Farben! Dein Bild ist bereit zum Speichern. |
+| club-greet-hello.mp3 | Begleitung | Mäh, hallo! Schön, dass du da bist! |
+| club-greet-wool.mp3 | Begleitung | Hihi, das kitzelt bis in die Wolle! |
+| club-greet-curious.mp3 | Begleitung | Meine Ohren sind bereit. Wo führt unser Abenteuer hin? |
+| club-paint-color.mp3 | Begleitung | Oh, die Farbe gefällt mir! Dein Bild wird bunt. |
+| club-paint-color-mix.mp3 | Begleitung | Ein Klecks hier, ein Klecks da. Das ist deine Idee! |
 | quiz-noah-einfach-question.mp3 | Alle an Bord! · Einfach | Gott sagt einem Mann: Baue ein großes Schiff! Deine Familie und viele Tiere sollen darin Platz haben. Wer fuhr mit den Tieren auf der Arche? Bild 1: Noah. Bild 2: Maria. Bild 3: Daniel. Welches Bild passt? Tippe darauf. |
 | quiz-noah-einfach-hint.mp3 | Alle an Bord! · Einfach | Sein Name fängt mit N an. Er baute das Schiff. |
 | quiz-noah-einfach-explanation.mp3 | Alle an Bord! · Einfach | Das war Noah. Sein Schiff heißt Arche. Seine Familie und die Tiere waren darin sicher. |

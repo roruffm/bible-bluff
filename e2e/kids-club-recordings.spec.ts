@@ -5,7 +5,7 @@ test.beforeEach(async({page})=>{await page.emulateMedia({reducedMotion:'reduce'}
 
 async function sheepOnly(page:Page){
   await expect(page.locator('.club-sheep-picture').first()).toBeVisible();
-  await expect(page.locator('.club-sheep-picture').first()).toHaveJSProperty('naturalWidth',720);
+  await expect(page.locator('.club-sheep').first()).toHaveAttribute('data-sheep-ready','true');
   await expect(page.locator('.club-companion-name').first()).toHaveText('Dein Bibelschaf');
   await expect(page.locator('.club .bluff-professor')).toHaveCount(0);
   await expect(page.getByText('Professor',{exact:false})).toHaveCount(0);
@@ -52,4 +52,22 @@ test('the sheep accompanies a complete puzzle and the painting workshop',async({
   await expect(page.locator('canvas[data-paint-ready="true"]')).toBeVisible();
   await sheepOnly(page);
   expect(recordings).toEqual([]);
+});
+
+test('greeting the sheep rotates its replies without changing the saved game',async({page})=>{
+  await page.goto('/kids-club/');
+  await sheepOnly(page);
+  const progress=await page.evaluate(()=>JSON.stringify({...localStorage}));
+  const greet=page.getByRole('button',{name:'Dem Schaf Hallo sagen',exact:true});
+  for(const line of ['Mäh, hallo! Schön, dass du da bist!','Hihi, das kitzelt bis in die Wolle!','Meine Ohren sind bereit. Wo führt unser Abenteuer hin?']){
+    await greet.click();
+    await expect(page.locator('.club-companion-copy')).toHaveText(line);
+    await expect(page.locator('.club-sheep')).toHaveAttribute('data-sheep-mood','playful');
+    await expect(page.locator('.club-sheep')).toHaveAttribute('data-sheep-ready','true');
+  }
+  expect(await page.evaluate(()=>JSON.stringify({...localStorage}))).toBe(progress);
+  await page.getByRole('button',{name:'Bibelrätsel',exact:true}).click();
+  await expect(page.getByText('Meine Ohren sind bereit. Wo führt unser Abenteuer hin?',{exact:true})).toHaveCount(0);
+  // Reduced-motion users retain the greeting and readable feedback with still artwork.
+  expect(await page.locator('.club-sheep-eye').first().evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
 });

@@ -9,7 +9,7 @@ body:has(.club){margin:0;background:#f3f8f6;background-image:none}
 .club :is(h1,h2,h3,p),.club-dialog :is(h2,h3,p){margin:0}
 .club :is(button,a,summary):focus-visible,.club-dialog :is(button,a,summary):focus-visible{outline:4px solid #7756a9;outline-offset:4px}
 .club h1:focus{outline:none}
-.club svg:not(.kids-story-picture),.club-dialog svg:not(.kids-story-picture){width:25px;height:25px;flex-shrink:0}
+.club svg:not(.kids-story-picture):not([data-sheep-art]),.club-dialog svg:not(.kids-story-picture):not([data-sheep-art]){width:25px;height:25px;flex-shrink:0}
 .club-header{max-width:1100px;margin:auto;min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px}
 .club-brand{display:flex;gap:10px;align-items:center;font-size:24px;font-weight:800;line-height:1;letter-spacing:-.5px}
 .club-brand>img{width:48px;height:48px;object-fit:contain}

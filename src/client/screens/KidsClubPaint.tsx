@@ -19,7 +19,8 @@ export function KidsClubPaint({galleryRequest,modePicker,tablet,playAudio,hasAud
   const [ready,setReady]=useState(false),[storageError,setStorageError]=useState(false),[notice,setNotice]=useState('');
   const [dialog,setDialog]=useState<'clear'|'story'|null>(null),[saved,setSaved]=useState(false);
   const heading=useRef<HTMLHeadingElement>(null),pictureSpace=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement|null>(null);
-  const [pictureWidth,setPictureWidth]=useState(0);
+  const [pictureWidth,setPictureWidth]=useState(0),[paintEvent,setPaintEvent]=useState(0);
+  const paintLine=paintEvent%4===0?'paintColorMix':'paintColor';
   const game=state.game,fills=currentPaint(game),station=CLUB_STATIONS.find(s=>s.id===game.story);
   const art=station?PAINT_PAGES[station.id]:null,range=clubPage(CLUB_STATIONS.length,page,tablet.pageSize);
   const painted=Object.values(game.pages).filter(p=>Object.keys(p.fills).length>0).length;
@@ -31,7 +32,7 @@ export function KidsClubPaint({galleryRequest,modePicker,tablet,playAudio,hasAud
     const measure=()=>{const box=space.getBoundingClientRect();setPictureWidth(Math.max(0,Math.floor(Math.min(box.width,box.height*11/7))));};
     measure();const observer=new ResizeObserver(measure);observer.observe(space);return()=>observer.disconnect();
   },[tablet.active,game.story]);
-  function open(story:string){stopVoice();setNotice('');setSaved(false);dispatch({type:'open',story});playAudio([clubLineAudio('paintIntro')]);}
+  function open(story:string){setPaintEvent(0);stopVoice();setNotice('');setSaved(false);dispatch({type:'open',story});playAudio([clubLineAudio('paintIntro')]);}
   function gallery(){stopVoice();setNotice('');setSaved(false);dispatch({type:'gallery'});playAudio([clubLineAudio('paintChoose')]);}
   useLayoutEffect(()=>{if(galleryRequest)gallery();},[galleryRequest]);
   function download(){
@@ -59,9 +60,9 @@ export function KidsClubPaint({galleryRequest,modePicker,tablet,playAudio,hasAud
           <ClubPaintCanvas key={station.id} src={art.src} title={station.title} fills={fills}
             onCanvas={next=>{canvas.current=next;setReady(!!next);}}
             onPreview={(signature,image)=>dispatch({type:'preview',story:station.id,signature,image})}
-            onNotice={setNotice} onColor={area=>{dispatch({type:'color',area,color});setSaved(false);setNotice('');}}/>
+            onNotice={setNotice} onColor={area=>{dispatch({type:'color',area,color});setPaintEvent(n=>n+1);setSaved(false);setNotice('');playAudio([clubLineAudio((paintEvent+1)%4===0?'paintColorMix':'paintColor')]);}}/>
         </div></div>
-        <ClubCompanion state={saved?'paint-done':'paint'} text={saved?CLUB_LINES.paintSaved:CLUB_LINES.paintIntro} speaking={speaking}>
+        <ClubCompanion state={saved?'paint-done':paintEvent?'paint-color':'paint'} text={saved?CLUB_LINES.paintSaved:paintEvent?CLUB_LINES[paintLine]:CLUB_LINES.paintIntro} speaking={speaking} eventKey={station.id+':'+paintEvent}>
           {hasAudio([clubLineAudio('paintIntro')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else playAudio([clubLineAudio('paintIntro')],true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}
         </ClubCompanion>
       </div>

@@ -71,11 +71,11 @@ export function KidsClubPuzzle({galleryRequest,modePicker,playAudio,hasAudio,sto
   useLayoutEffect(()=>{if(galleryRequest)gallery();},[galleryRequest]);
   function start(story:number,level:PuzzleLevel){stopVoice();started.current=true;setGame(g=>updatePuzzle(g,{type:'start',story,level}));setView('play');setChoice(level);setSelected(null);setFeedback('');react('puzzle');}
   function gallery(){stopVoice();setView('gallery');setSelected(null);setFeedback('');setDrag(null);dragRef.current=null;}
-  function select(piece:number){if(board?.placed.includes(piece))return;setSelected(piece);setFeedback('');react('puzzle');}
+  function select(piece:number){if(board?.placed.includes(piece))return;setSelected(piece);setFeedback('');react('puzzle-select');}
   function place(piece:number,slot:number){
     if(!board||board.placed.includes(piece))return;
     if(piece!==slot){setFeedback(CLUB_LINES.puzzleRetry);react('retry');playAudio([clubLineAudio('puzzleRetry')]);return;}
-    started.current=true;setGame(g=>updatePuzzle(g,{type:'place',piece,slot}));setSelected(null);setFeedback(CLUB_LINES.puzzleFit);react('puzzle-done');
+    started.current=true;setGame(g=>updatePuzzle(g,{type:'place',piece,slot}));setSelected(null);setFeedback(CLUB_LINES.puzzleFit);react('puzzle-fit');
     if(board.placed.length+1<count)playAudio([clubLineAudio('puzzleFit')]);
   }
   function help(){started.current=true;setGame(g=>updatePuzzle(g,{type:'help',piece:selected??undefined}));setSelected(null);setFeedback(CLUB_LINES.puzzleHelp);react('puzzle-help');if(board&&board.placed.length+1<count)playAudio([clubLineAudio('puzzleHelp')]);}

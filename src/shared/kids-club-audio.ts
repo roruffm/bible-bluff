@@ -1,31 +1,41 @@
 import { CLUB_STATIONS, type ClubLevel } from './kids-club';
 
 export const CLUB_LINES = {
-  welcome: 'Hallo! Ich bin dein Bibelschaf. Entdecke mit mir die Geschichten der Bibel!',
-  chooseStory: 'Welche Geschichte entdecken wir heute? Tippe auf ein Bild!',
-  question: 'Schau dir die Bilder an. Welches passt zur Frage?',
-  wait: 'Du hast Zeit. Ich warte auf deine Antwort.',
-  retry: 'Das macht nichts. Versuch es noch einmal. Du schaffst das!',
-  hint: 'Ich helfe dir! Hier kommt dein Tipp.',
-  correct: 'Richtig! Das hast du herausgefunden!',
+  welcome: 'Hallo! Ich bin dein Bibelschaf. Ich bin neugierig – du auch? Komm mit!',
+  chooseStory: 'Meine Ohren sind gespitzt! Welche Geschichte entdecken wir heute?',
+  question: 'Ich bin ganz Ohr! Welches Bild passt zur Frage?',
+  wait: 'Lass dir Zeit. Ich knobele mit dir!',
+  retry: 'Huch, das war’s noch nicht. Wir finden es zusammen!',
+  hint: 'Wir stecken die Köpfe zusammen. Hier kommt dein Tipp!',
+  correct: 'Mähchtig gut! Das hast du herausgefunden!',
   chooseNext: 'Welche Geschichte möchtest du als Nächstes entdecken?',
   next: 'Bereit für die nächste Geschichte? Tippe auf Weiter.',
   finish: 'Geschafft! Du hast alle Geschichten entdeckt. Schau dir deine Karten an!',
-  puzzleChoose: 'Welches Bild setzen wir zusammen? Wähle dein Lieblingsbild!',
+  puzzleChoose: 'Ich liebe Puzzle! Welches Bild setzen wir zusammen?',
   puzzleIntro: 'Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen.',
   puzzleInstructions: 'Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen. Bild ansehen zeigt dir die Vorlage. Mit Hilf mir setze ich ein Teil für dich ein.',
-  puzzleSelect: 'Prima! Tippe jetzt auf den Platz, an den dein Teil gehört.',
-  puzzleRetry: 'Noch nicht ganz. Probiere einen anderen Platz.',
-  puzzleFit: 'Das passt! Ein Stück mehr von deiner Geschichte!',
-  puzzleHelp: 'Ich habe ein Teil für dich eingesetzt. Jetzt bist du wieder dran!',
+  puzzleSelect: 'Ich schaue mit! Wo gehört dein Teil hin? Tippe auf seinen Platz.',
+  puzzleRetry: 'Huch, das passt noch nicht. Suchen wir einen anderen Platz!',
+  puzzleFit: 'Passt! Wollig gut gemacht!',
+  puzzleHelp: 'Ein Teil von mir, der nächste Versuch von dir!',
   puzzleFirst: 'Wähle zuerst ein Puzzleteil aus. Dann suchst du seinen Platz.',
-  puzzleDone: 'Dein Bild ist fertig! Toll, wie du es zusammengesetzt hast!',
+  puzzleDone: 'Mähchtig gut! Dein ganzes Bild ist fertig!',
   quizHelp: 'Wähle eine Geschichte oder spiele die Reise der Reihe nach. Schau dir die Frage und die drei Bilder an. Tippe auf das Bild, das passt. Mit Hilf mir bekommst du einen Tipp. Du darfst es immer noch einmal versuchen.',
-  paintChoose: 'Welches Bild möchtest du bunt machen? Wähle dein Lieblingsbild!',
+  paintChoose: 'Meine Wolle ist hell. Dein Bild darf kunterbunt werden! Welches nimmst du?',
   paintIntro: 'Wähle eine Farbe. Tippe dann auf eine Fläche im Bild. Du darfst alle Farben nehmen!',
-  paintSaved: 'Dein Bild ist bereit zum Speichern. Toll, wie bunt es geworden ist!',
+  paintSaved: 'So viele schöne Farben! Dein Bild ist bereit zum Speichern.',
+  greetHello: 'Mäh, hallo! Schön, dass du da bist!',
+  greetWool: 'Hihi, das kitzelt bis in die Wolle!',
+  greetCurious: 'Meine Ohren sind bereit. Wo führt unser Abenteuer hin?',
+  paintColor: 'Oh, die Farbe gefällt mir! Dein Bild wird bunt.',
+  paintColorMix: 'Ein Klecks hier, ein Klecks da. Das ist deine Idee!',
 } as const;
 export type ClubLine = keyof typeof CLUB_LINES;
+/** Greetings rotate only on a deliberate tap; game progress and story text stay unchanged. */
+export function clubGreetingLine(tap:number):ClubLine {
+  const lines=['greetHello','greetWool','greetCurious'] as const;
+  return lines[Number.isFinite(tap)?Math.max(0,Math.floor(tap))%lines.length:0];
+}
 export type QuizAudioPart = 'question'|'hint'|'explanation'|'insight';
 export const clubLineAudio=(line:ClubLine)=>'club-'+line.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
 export const clubQuizAudio=(storyId:string,level:ClubLevel,part:QuizAudioPart)=>'quiz-'+storyId+'-'+(level==='discover'?'einfach':'knifflig')+'-'+part;
