@@ -49,15 +49,10 @@
 @keyframes sheep-ear-greeting{0%,100%{transform:rotate(0)}25%{transform:rotate(8deg)}48%{transform:rotate(-4deg)}72%{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.club-sheep *{animation:none!important;transition:none!important}.club-sheep-eye{transform:none}.club-sheep-lids,.club-sheep-sparks{opacity:0}}
 
-/* Optional wool discoveries sit on the coat, alongside the large greeting target. */
+/* The greeting target stays separate from the illustrated scene. */
 .club-companion-figure{position:relative}
 .club button.club-sheep-greeting{position:absolute;inset:0;z-index:2}
 .club button.club-sheep-greeting:hover:enabled{background:transparent}
-.club .club-wool-item{position:absolute;z-index:3;left:32%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);display:grid;place-items:center;width:clamp(44px,17%,70px);height:auto;aspect-ratio:1;min-width:44px;min-height:44px;margin:0;padding:0;border:2px dashed #76509666;border-radius:20%;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation}
-.club .club-wool-item:hover:enabled{transform:translate(-50%,-50%) rotate(-6deg);background:#fffaf022;box-shadow:none}
-.club .club-wool-item:active:enabled{transform:translate(-50%,-50%) rotate(-8deg) scale(.96);box-shadow:none}
-.club .club-wool-picture{display:block;width:100%;height:100%;overflow:visible}
-.club .club-wool-item.is-found{pointer-events:none;border-color:transparent;opacity:0;animation:sheep-found-prop 1.2s ease-out both}
 .club-sheep-curl{transform-origin:850px 165px;transform:rotate(35deg)}
 :is(.sheep-happy,.sheep-proud,.sheep-playful) .club-sheep-curl{animation:sheep-curl-pop 1.4s ease-out both}
 .sheep-sniff .club-sheep-head-pose{animation:sheep-puzzle-sniff 1.9s ease-in-out both}
@@ -66,15 +61,12 @@
 .sheep-cozy .club-sheep-leg{transform-origin:500px 690px;transform:scaleY(.65)}
 .sheep-cozy .club-sheep-head-pose{animation:sheep-cozy-settle 1.6s ease-out both}
 .sheep-cozy .club-sheep-curl{transform:rotate(55deg)}
-@keyframes sheep-found-prop{0%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}35%{opacity:1;transform:translate(-40%,-115%) rotate(9deg)}75%{opacity:.9;transform:translate(-90%,80%) rotate(-8deg)}100%{opacity:0;transform:translate(-100%,105%) rotate(-8deg)}}
 @keyframes sheep-curl-pop{0%{transform:rotate(35deg)}25%{transform:translateY(-28px) rotate(-17deg)}45%{transform:translateY(-8px) rotate(9deg)}65%{transform:translateY(-20px) rotate(-12deg)}82%{transform:translateY(-10px) rotate(-2deg)}100%{transform:translateY(-16px) rotate(-8deg)}}
 @keyframes sheep-puzzle-sniff{0%,100%{transform:none}30%,55%{transform:translate(24px,32px) rotate(5deg)}40%{transform:translate(18px,25px) rotate(3deg)}72%{transform:translate(20px,29px) rotate(4deg)}}
 @keyframes sheep-piece-wiggle{0%,100%{transform:none}35%{transform:rotate(-5deg)}50%{transform:rotate(3deg)}68%{transform:rotate(-2deg)}}
 @keyframes sheep-cozy-settle{from{transform:none}to{transform:translate(-12px,36px) rotate(-3deg)}}
 @keyframes sheep-cozy-breath{0%,100%{transform:translateY(38px) scale(1)}50%{transform:translateY(40px) scale(1.004,1.008)}}
 @media(prefers-reduced-motion:reduce){
-  .club .club-wool-item{transition:none!important;animation:none!important}
-  .club .club-wool-item.is-found{opacity:0}
   :is(.sheep-happy,.sheep-proud,.sheep-playful) .club-sheep-curl{transform:translateY(-16px) rotate(-8deg)}
   .sheep-cozy .club-sheep-breathe{transform:translateY(38px)}
   .sheep-cozy .club-sheep-head-pose{transform:translate(-12px,36px) rotate(-3deg)}

@@ -1,5 +1,4 @@
 import { useId, useState } from 'preact/hooks';
-import { ClubWoolProp } from './ClubWoolProp';
 
 export type SheepMood='welcome'|'curious'|'gentle'|'happy'|'listening'|'proud'|'playful'|'sniff'|'cozy';
 const HEAD='/kids-club/club-sheep-head-v1.webp';
@@ -61,7 +60,7 @@ export function ClubSheep({mood='gentle',puzzlePiece=false,eventKey=''}:{mood?:S
           </svg>
         </g></g>
       </g>
-      {puzzlePiece&&<svg data-sheep-art class="club-sheep-sniff-piece" x="795" y="490" width="130" height="130" viewBox="-12 -12 124 124"><ClubWoolProp item="puzzle"/></svg>}
+      {puzzlePiece&&<svg data-sheep-art class="club-sheep-sniff-piece" x="795" y="490" width="130" height="130" viewBox="-12 -12 124 124"><path d="M23 18H43C33-3 67-3 57 18H78Q86 18 86 26V43C109 33 109 67 86 57V78Q86 86 78 86H58C68 109 34 109 44 86H23Q15 86 15 78V59C-8 69-8 35 15 45V26Q15 18 23 18Z" fill="#cbb5e8" stroke="#123947" stroke-width="6" stroke-linejoin="round"/><path d="M27 29H37M27 40V60" stroke="#f1e7fc" stroke-width="6" stroke-linecap="round"/></svg>}
       <g class="club-sheep-sparks" fill="#e9b945"><path d="m 858 120 7 20 20 7-20 7-7 20-7-20-20-7 20-7Z"/><path d="m 174 233 6 15 15 6-15 6-6 15-6-15-15-6 15-6Z"/><path d="m 944 304 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/></g>
     </svg>
   </div>;

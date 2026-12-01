@@ -9,7 +9,7 @@ export function KidsClubHome({onChoose,heading,speaking,canListen,onListen,onSay
 }) {
   return <main class="club-main club-home">
     <h1 ref={heading} tabIndex={-1}>Was möchtest du heute machen?</h1>
-    <ClubCompanion woolItem="puzzle" onSay={onSay} state="welcome" text={CLUB_LINES.welcome} speaking={speaking} hero>
+    <ClubCompanion onSay={onSay} state="welcome" text={CLUB_LINES.welcome} speaking={speaking} hero>
       {canListen&&<button class="club-secondary" onClick={onListen}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}
     </ClubCompanion>
     <div class="club-home-choices" aria-label="Deine drei Spiele">

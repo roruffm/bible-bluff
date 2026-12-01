@@ -29,12 +29,6 @@ export const CLUB_LINES = {
   greetCurious: 'Meine Ohren sind bereit. Wo führt unser Abenteuer hin?',
   paintColor: 'Oh, die Farbe gefällt mir! Dein Bild wird bunt.',
   paintColorMix: 'Ein Klecks hier, ein Klecks da. Das ist deine Idee!',
-  woolPuzzleSearch: 'Mähoment mal! Hast du mein Puzzleteil gesehen?',
-  woolLeafSearch: 'Mähoment mal! Wo steckt denn mein Blatt?',
-  woolBrushSearch: 'Mein Pinsel ist weg. Hast du ihn gesehen?',
-  woolPuzzleFound: 'Da ist es ja! Das Puzzleteil steckt in meiner Wolle!',
-  woolLeafFound: 'Hihi! Mein Blatt hat sich in der Wolle versteckt!',
-  woolBrushFound: 'Gefunden! Mein Pinsel steckt mitten in der Wolle!',
 } as const;
 export type ClubLine = keyof typeof CLUB_LINES;
 /** Greetings rotate only on a deliberate tap; game progress and story text stay unchanged. */

@@ -59,44 +59,20 @@ test('greeting the sheep rotates its replies without changing the saved game',as
   await sheepOnly(page);
   const progress=await page.evaluate(()=>JSON.stringify({...localStorage}));
   const greet=page.getByRole('button',{name:'Salomäh Hallo sagen',exact:true});
-  for(const line of ['Mäh, hallo! Schön, dass du da bist!','Mähoment mal! Hast du mein Puzzleteil gesehen?','Meine Ohren sind bereit. Wo führt unser Abenteuer hin?']){
+  for(const line of ['Mäh, hallo! Schön, dass du da bist!','Hihi, das kitzelt bis in die Wolle!','Meine Ohren sind bereit. Wo führt unser Abenteuer hin?']){
     await greet.click();
     await expect(page.locator('.club-companion-copy')).toHaveText(line);
     await expect(page.locator('.club-sheep')).toHaveAttribute('data-sheep-mood','playful');
     await expect(page.locator('.club-sheep')).toHaveAttribute('data-sheep-ready','true');
   }
   expect(await page.evaluate(()=>JSON.stringify({...localStorage}))).toBe(progress);
+  await expect(page.getByRole('button',{name:/in der Wolle finden/})).toHaveCount(0);
   await page.getByRole('button',{name:'Bibelrätsel',exact:true}).click();
   await expect(page.getByText('Meine Ohren sind bereit. Wo führt unser Abenteuer hin?',{exact:true})).toHaveCount(0);
   // Reduced-motion users retain the greeting and readable feedback with still artwork.
   expect(await page.locator('.club-sheep-eye').first().evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
 });
 
-
-test('Salomäh wool discoveries rotate through all three objects without altering progress and reset for a new child',async({page})=>{
-  await page.goto('/kids-club/');
-  await sheepOnly(page);
-  const progress=await page.evaluate(()=>JSON.stringify({...localStorage}));
-  const greet=page.getByRole('button',{name:'Salomäh Hallo sagen',exact:true});
-  for(const [item,label] of [['puzzle','Puzzleteil'],['leaf','Blatt'],['brush','Pinsel']] as const){
-    const prop=page.getByRole('button',{name:'Salomähs '+label+' in der Wolle finden',exact:true});
-    await expect(prop).toBeVisible();
-    const box=(await prop.boundingBox())!;
-    expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);
-    await prop.click();
-    await expect(page.locator('.club-companion')).toHaveAttribute('data-wool-found','true');
-    await expect(page.locator('.club-companion-copy')).toContainText('Wolle');
-    await expect(page.locator('.club-sheep')).toHaveAttribute('data-sheep-mood','happy');
-    expect(await page.evaluate(()=>JSON.stringify({...localStorage}))).toBe(progress);
-    if(item!=='brush')await greet.click();
-  }
-  await page.getByRole('button',{name:'Menü',exact:true}).click();
-  await page.getByRole('button',{name:'Für ein neues Kind starten',exact:true}).click();
-  await page.getByRole('button',{name:'Ja, alles zurücksetzen',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Salomähs Puzzleteil in der Wolle finden',exact:true})).toBeVisible();
-  await expect(page.locator('.club-companion')).toHaveAttribute('data-wool-found','false');
-  await expect(page.locator('.club-companion-copy')).toContainText('Hallo! Ich bin Salomäh');
-});
 
 test('Salomäh sniffs a puzzle piece, relaxes for a story and celebrates the discovery with its own words',async({page})=>{
   await page.goto('/kids-club/?mode=puzzle');
