@@ -14,7 +14,7 @@ export function ClubDialog({title,onClose,children}:{title:string;onClose:()=>vo
 }
 
 
-export function ClubModePicker({mode,onChange}:{mode:ClubMode;onChange:(mode:ClubMode)=>void}) {return <fieldset class="club-mode-picker"><legend>Was möchtest du spielen?</legend><button class={mode==='quiz'?'is-selected':''} aria-pressed={mode==='quiz'} onClick={()=>onChange('quiz')}><Icon name="search"/>Bibelrätsel</button><button class={mode==='puzzle'?'is-selected':''} aria-pressed={mode==='puzzle'} onClick={()=>onChange('puzzle')}><Icon name="puzzle"/>Puzzle</button><button class={mode==='paint'?'is-selected':''} aria-pressed={mode==='paint'} onClick={()=>onChange('paint')}><Icon name="paint"/>Malen</button></fieldset>;}
+export function ClubModePicker({mode,onChange}:{mode:ClubMode;onChange:(mode:ClubMode)=>void}) {return <fieldset class="club-mode-picker"><legend>Was möchtest du spielen?</legend><button data-club-mode="quiz" class={mode==='quiz'?'is-selected':''} aria-pressed={mode==='quiz'} onClick={()=>onChange('quiz')}><Icon name="search"/>Bibelrätsel</button><button data-club-mode="puzzle" class={mode==='puzzle'?'is-selected':''} aria-pressed={mode==='puzzle'} onClick={()=>onChange('puzzle')}><Icon name="puzzle"/>Puzzle</button><button data-club-mode="paint" class={mode==='paint'?'is-selected':''} aria-pressed={mode==='paint'} onClick={()=>onChange('paint')}><Icon name="paint"/>Malen</button></fieldset>;}
 
 export function ClubPageControls({page,pages,start,end,total,label,onPage}:{
   page:number;pages:number;start:number;end:number;total:number;label:string;onPage:(page:number)=>void;

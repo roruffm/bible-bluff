@@ -19,6 +19,7 @@ import './kids-club-tablet.css';
 import './kids-club-paint.css';
 import './kids-club-layout.css';
 import './kids-club-home.css';
+import './kids-club-theme.css';
 
 const SAVE=CLUB_STORAGE.quiz;
 const MODE_SAVE=CLUB_STORAGE.mode;
@@ -108,7 +109,7 @@ export function KidsClubPage() {
   },[]);
 
 
-  return <div class={'club'+(tablet.active?' club-tablet':'')+' club-mode-'+(home?'home':mode)+' club-view-'+(freePlay&&!singleStory?'stories':game.phase)}>
+  return <div data-club-mode={home?undefined:mode} class={'club'+(tablet.active?' club-tablet':'')+' club-mode-'+(home?'home':mode)+' club-view-'+(freePlay&&!singleStory?'stories':game.phase)}>
     <header class="club-header">
       <div class="club-brand"><img src="/logo-mark.svg" alt=""/><span>Biblebluff<span class="club-brand-tag">KIDS <b>CLUB</b></span></span></div>
       <div class="club-header-actions">{speaking&&<button class="club-menu-button club-header-stop" onClick={stopVoice} aria-label="Vorlesen stoppen"><Icon name="stop"/><span class="club-stop-label">Stopp</span></button>}<nav class="club-global-nav" aria-label="Spielnavigation"><button class="club-menu-button" onClick={goHome} aria-current={home?'page':undefined}><Icon name="home"/><span>Start</span></button><button class="club-menu-button" onClick={goToSelection} disabled={home}><Icon name="book"/><span>Zur Auswahl</span></button><button class="club-menu-button" onClick={()=>setModal('help')} aria-haspopup="dialog"><Icon name="help"/><span>Hilfe</span></button><button class="club-menu-button" onClick={()=>setModal('menu')} aria-haspopup="dialog"><Icon name="menu"/><span>Menü</span></button></nav></div>

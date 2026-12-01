@@ -20,19 +20,57 @@
 .club .puzzle-tray>.puzzle-piece,.club .puzzle-tray>.puzzle-piece-done{width:var(--club-piece-width,100%);height:auto;min-height:44px;max-width:100%;aspect-ratio:var(--puzzle-piece-ratio);padding:0;align-self:center;justify-self:center;flex:none;overflow:visible}
 .club .puzzle-tray>.puzzle-piece>.puzzle-crop{width:100%;max-width:100%;height:auto;max-height:none;border-radius:7px}
 
-/* Answer cards fit their pictures. Spare tablet space stays outside the cards. */
-.club-tablet .club-play{justify-content:center}
-.club-tablet.club-view-question.club-mode-quiz>.club-main{max-width:1200px}
-.club-tablet .club-answer-grid{flex:0 1 auto;align-items:stretch;margin:8px 0;min-height:0}
-.club-tablet .club-answer{height:auto;min-height:0;padding:12px 10px 14px;gap:6px;justify-content:center}
-.club-tablet .club-answer-art{flex:none;height:auto;aspect-ratio:242/154;width:100%;max-height:28dvh}
+/* Tablet questions begin at the top; the answers use the remaining play area. */
+.club-tablet.club-view-question.club-mode-quiz>.club-main{max-width:1440px}
+.club-tablet .club-play{justify-content:flex-start;margin:0;gap:14px}
+.club-tablet .club-play>h1{font-size:clamp(28px,2.8vw,38px)}
+.club-tablet .club-play>.club-companion .club-companion-figure{width:112px;flex-basis:112px}
+.club-tablet .club-play>.club-companion .club-companion-copy{font-size:21px}
+.club-tablet .club-answer-grid{flex:1;align-items:stretch;margin:0;min-height:0;gap:16px}
+.club-tablet .club-answer{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;min-height:0;padding:16px 12px;gap:10px;justify-content:stretch}
+.club-tablet .club-answer-art{height:100%;min-height:0;aspect-ratio:auto;width:100%;max-height:none}
 .club-tablet .club-answer-art .kids-story-picture{display:block;height:100%;width:100%}
-.club-tablet .club-answer>b{font-size:20px;line-height:1.2;text-wrap:balance}
+.club-tablet .club-answer>b{font-size:clamp(22px,2vw,28px);line-height:1.2;text-wrap:balance}
+.club-tablet .club-question-actions>.club-secondary{font-size:19px;min-height:48px}
+
+/* The wider puzzle table gives both the board and the loose pieces more room. */
+.club-tablet>.puzzle-main{max-width:1440px;gap:10px}
+.club-tablet .puzzle-main>section[aria-label="Dein Bilderpuzzle"]{gap:12px}
+.club-tablet .puzzle-main section>h1{font-size:clamp(28px,2.8vw,38px)}
+.club-tablet .puzzle-progress{max-width:none;font-size:20px}
+.club-tablet .puzzle-progress>div{height:12px}
+.club-tablet .puzzle-main>section[aria-label="Dein Bilderpuzzle"]>.club-companion .club-companion-copy{font-size:20px}
+.club-tablet .puzzle-board-space,.club-tablet .puzzle-tray-space{align-items:flex-start}
 
 @media(orientation:portrait){
-  .club-tablet .club-answer-grid{grid-template-rows:repeat(3,minmax(0,1fr));flex:1;max-height:540px;margin:0}
-  .club-tablet .club-answer{grid-template-columns:minmax(0,42%) minmax(0,1fr);padding:8px 14px;gap:14px}
-  .club-tablet .club-answer-art{height:100%;aspect-ratio:auto;max-height:160px}
+  .club-tablet .club-answer-grid{grid-template-rows:repeat(3,minmax(0,1fr));max-height:none}
+  .club-tablet .club-answer{grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:10px 14px;gap:16px}
+}
+@media(min-width:1200px) and (min-height:720px) and (orientation:landscape){
+  .club-tablet .club-play{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr);grid-template-rows:auto minmax(0,1fr) auto;gap:20px}
+  .club-tablet .club-play>h1{grid-column:1;grid-row:1;text-align:left;font-size:36px}
+  .club-tablet .club-play>.club-companion{grid-column:1;grid-row:2;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;justify-items:center;min-height:0;height:100%;gap:12px}
+  .club-tablet .club-play>.club-companion .club-companion-figure{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;align-self:stretch}
+  .club-tablet .club-play>.club-companion .bluff-professor{width:140%;height:100%;max-width:none;flex:none}
+  .club-tablet .club-play>.club-companion .club-companion-bubble{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px;gap:8px}
+  .club-tablet .club-play>.club-companion .club-companion-bubble:before{display:none}
+  .club-tablet .club-play>.club-companion .club-companion-actions{margin-top:4px}
+  .club-tablet .club-answer-grid{grid-column:2;grid-row:1/-1;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));height:100%}
+  .club-tablet .club-answer{grid-template-columns:45% minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:16px 18px;gap:18px;text-align:left}
+  .club-tablet .club-answer>b{font-size:28px}
+  .club-tablet .club-question-actions{grid-column:1;grid-row:3;display:grid;grid-template-columns:1fr;gap:10px}
+  .club-tablet .club-question-actions>button{width:100%}
+}
+@media(max-height:700px) and (orientation:landscape){
+  .club-tablet .club-play{gap:8px}
+  .club-tablet .club-play>h1,.club-tablet .puzzle-main section>h1{font-size:28px}
+  .club-tablet .club-play>.club-companion .club-companion-figure{width:76px;flex-basis:76px}
+  .club-tablet .club-play>.club-companion .club-companion-copy,.club-tablet .puzzle-main>section[aria-label="Dein Bilderpuzzle"]>.club-companion .club-companion-copy{font-size:17px}
+  .club-tablet .club-answer{padding:10px;gap:6px}
+  .club-tablet .club-answer>b{font-size:22px}
+  .club-tablet .club-question-actions>.club-secondary{min-height:44px;font-size:17px}
+  .club-tablet>.puzzle-main,.club-tablet .puzzle-main>section[aria-label="Dein Bilderpuzzle"]{gap:6px}
+  .club-tablet .puzzle-progress{font-size:17px}
 }
 @media(max-width:899px){
   .club .club-header{flex-wrap:wrap;gap:4px 10px;padding:5px 16px;min-height:98px;height:auto;max-height:none;flex-basis:98px}

@@ -1,0 +1,49 @@
+/* One palette per activity, shared by its home tile, chooser, play screen and dialogs. */
+[data-club-mode=quiz]{--club-mode-accent:#326c4b;--club-mode-strong:#24583d;--club-mode-surface:#dff2e9;--club-mode-panel:#f2faf4;--club-mode-border:#79aea0;--club-mode-shadow:#afcec3;--club-mode-action:#326c4b;--club-mode-action-ink:#fff}
+[data-club-mode=puzzle]{--club-mode-accent:#765096;--club-mode-strong:#583575;--club-mode-surface:#eee3f6;--club-mode-panel:#f8f2fc;--club-mode-border:#ae93c5;--club-mode-shadow:#cfbce0;--club-mode-action:#765096;--club-mode-action-ink:#fff}
+[data-club-mode=paint]{--club-mode-accent:#946707;--club-mode-strong:#6f4a0d;--club-mode-surface:#fff0bd;--club-mode-panel:#fff9e6;--club-mode-border:#caa13d;--club-mode-shadow:#e4ce8d;--club-mode-action:#ffda69;--club-mode-action-ink:#3d350e}
+
+.club[data-club-mode]{--club-line:var(--club-mode-border);background:radial-gradient(ellipse at 90% 0,var(--club-mode-surface),transparent 65%),var(--club-mode-panel)}
+.club[data-club-mode] :is(h1,h2,.club-story-toolbar>span,.puzzle-toolbar>span){color:var(--club-mode-strong)}
+.club[data-club-mode] :is(button,a,summary):focus-visible,.club.club-mode-paint .paint-paper:focus-within{outline-color:var(--club-mode-strong)}
+.club[data-club-mode] .club-dialog{--club-line:var(--club-mode-border);background:var(--club-mode-panel);border-color:var(--club-mode-border)}
+.club[data-club-mode] :is(.club-menu-button,.club-secondary,.club-icon){border-color:var(--club-mode-border);box-shadow:0 3px 0 var(--club-mode-shadow)}
+.club[data-club-mode] :is(.club-menu-button,.club-secondary,.club-icon):hover:enabled{background:var(--club-mode-surface)}
+.club[data-club-mode] :is(.club-primary,.club-audio){background:var(--club-mode-action);border-color:var(--club-mode-accent);color:var(--club-mode-action-ink)!important;box-shadow:0 5px 0 var(--club-mode-shadow)}
+.club[data-club-mode] :is(.club-primary,.club-audio):hover:enabled{filter:brightness(1.06)}
+.club[data-club-mode] .club-hint-button{background:var(--club-mode-surface);color:var(--club-mode-strong)}
+.club[data-club-mode] .club-companion-bubble{background:var(--club-mode-panel);border-color:var(--club-mode-border);box-shadow:0 4px 0 var(--club-mode-shadow)}
+.club[data-club-mode] .club-companion-bubble:before{background:var(--club-mode-panel);border-color:var(--club-mode-border)}
+.club[data-club-mode] :is(.club-more,.club-hint,.club-story p){background:var(--club-mode-surface);border-color:var(--club-mode-border)}
+.club[data-club-mode] .club-help-list li>svg{background:var(--club-mode-surface);color:var(--club-mode-strong)}
+.club[data-club-mode] :is(.club-progress,.puzzle-progress)>div{background:var(--club-mode-shadow)}
+.club[data-club-mode] :is(.club-progress,.puzzle-progress)>div>span{background:var(--club-mode-accent)}
+.club[data-club-mode] :is(.club-level button,.puzzle-levels button){border-color:var(--club-mode-border)}
+.club[data-club-mode] :is(.club-level,.puzzle-levels) button.is-selected{background:var(--club-mode-surface);border-color:var(--club-mode-accent);box-shadow:0 3px 0 var(--club-mode-shadow)}
+.club[data-club-mode] :is(.club-story-card,.puzzle-picture,.club-answer){background:var(--club-mode-panel);border-color:var(--club-mode-border);box-shadow:0 5px 0 var(--club-mode-shadow)}
+.club[data-club-mode] :is(.club-story-card,.puzzle-picture,.club-answer):hover:enabled{border-color:var(--club-mode-accent)}
+.club[data-club-mode] :is(.club-story-card.is-collected,.puzzle-picture.is-complete,.club-answer.is-speaking){background:var(--club-mode-surface);border-color:var(--club-mode-accent)}
+.club[data-club-mode] .club-answer.is-speaking{box-shadow:0 0 0 4px var(--club-mode-shadow),0 6px 0 var(--club-mode-border)}
+.club[data-club-mode] .club-answer.is-wrong{background:#edf0eb;border-color:#d0d8d1;box-shadow:none}
+.club[data-club-mode] :is(.club-correct-art,.puzzle-finished-image,.paint-paper){border-color:var(--club-mode-border);box-shadow:0 5px 0 var(--club-mode-shadow)}
+
+.club.club-mode-puzzle .puzzle-board{background:var(--club-mode-shadow);border-color:var(--club-mode-accent);box-shadow:0 6px 0 var(--club-mode-shadow)}
+.club.club-mode-puzzle .puzzle-slot{background:var(--club-mode-panel);border-color:var(--club-mode-border)}
+.club.club-mode-puzzle .puzzle-slot-mark{color:var(--club-mode-accent)}
+.club.club-mode-puzzle .puzzle-board.has-selection .puzzle-slot:not(:disabled){background:var(--club-mode-surface);border-color:var(--club-mode-accent)}
+.club.club-mode-puzzle .puzzle-board.has-selection .puzzle-slot:hover:not(:disabled){background:var(--club-mode-shadow)}
+.club.club-mode-puzzle .puzzle-tray{background:var(--club-mode-surface);border-color:var(--club-mode-border)}
+.club.club-mode-puzzle .puzzle-piece{border-color:var(--club-mode-border);box-shadow:0 3px 0 var(--club-mode-shadow)}
+.club.club-mode-puzzle .puzzle-piece.is-selected{background:var(--club-mode-surface);border-color:var(--club-mode-accent);outline-color:var(--club-mode-accent)}
+.club.club-mode-puzzle :is(.puzzle-selected-mark,.puzzle-drag-ghost){border-color:var(--club-mode-accent)}
+.club.club-mode-puzzle .puzzle-selected-mark{background:var(--club-mode-action);color:var(--club-mode-action-ink)}
+.club.club-mode-paint .paint-tools{background:var(--club-mode-surface);border-color:var(--club-mode-border)}
+.club.club-mode-paint .paint-swatch{border-color:var(--club-mode-border);box-shadow:0 3px 0 var(--club-mode-shadow)}
+.club.club-mode-paint .paint-swatch.is-selected{border-color:#fff}
+.club.club-mode-paint .paint-picture>img{border-color:var(--club-mode-border)}
+
+/* Each mode keeps its own identity even when offered inside another mode's menu. */
+.club .club-mode-picker button[data-club-mode]{background:var(--club-mode-panel);border-color:var(--club-mode-border);box-shadow:0 3px 0 var(--club-mode-shadow);color:var(--club-mode-strong)}
+.club .club-mode-picker button[data-club-mode]:hover{background:var(--club-mode-surface)}
+.club .club-mode-picker button[data-club-mode].is-selected{background:var(--club-mode-surface);border-color:var(--club-mode-accent);box-shadow:inset 0 0 0 1px var(--club-mode-accent),0 3px 0 var(--club-mode-shadow)}
+.club[data-club-mode] button:active:enabled{box-shadow:none}
