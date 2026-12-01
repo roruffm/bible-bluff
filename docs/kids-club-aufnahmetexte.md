@@ -6,16 +6,16 @@ Salomäh begleitet die Kinder in Rätsel, Puzzle und Malwerkstatt. Seine Texte s
 
 - Eine Aufnahme pro Tabellenzeile, möglichst mit dem angegebenen Dateinamen.
 - MP3 wird bevorzugt; WAV-Dateien können ebenfalls ergänzt werden. Dateien können einzeln oder gesammelt als ZIP gesendet werden.
-- Die 28 Begleitsätze stehen zuerst. Danach folgen die 24 Rätsel mit je vier Aufnahmen.
+- Die 34 Begleitsätze stehen zuerst. Danach folgen die 24 Rätsel mit je vier Aufnahmen.
 - Frage: Ein zusammenhängender Clip mit Geschichte, Frage und drei Antworten. „Bild 1“ bitte als „Bild eins“ sprechen.
 - Hint: Tipp zur Frage. Explanation: Erklärung nach der Lösung. Insight: Zusatz unter „Salomäh erzählt mehr“.
 - Die Aufnahmen für „Einfach“ werden auch nach dem passenden Puzzle verwendet.
 - Freundlich und ruhig sprechen; nach Frage und Antwortmöglichkeiten jeweils eine kurze Pause lassen.
 - Fehlende Aufnahmen werden übersprungen. Nur tatsächlich vorhandene Aufnahmen erhalten einen Audiobutton.
 - Die optionalen Zeitmarken für Antwort 1, 2 und 3 können bei der späteren Einbindung ergänzt werden.
-- Die Zuordnung wird in src/client/lib/club-audio-files.ts gepflegt. Die bestehenden Clip-IDs bleiben erhalten.
+- Die Zuordnung wird in src/client/lib/club-audio-files.ts gepflegt. Die bestehenden Clip-IDs bleiben erhalten. Die sechs neuen Woll-Sprüche werden beim Suchen und Finden abgespielt, sobald passende Aufnahmen eingetragen sind.
 
-Anzahl: 124 vorbereitete Clips. Es können zunächst auch nur die Begleitsätze ergänzt werden.
+Anzahl: 130 vorbereitete Clips. Es können zunächst auch nur die Begleitsätze ergänzt werden.
 
 ## Aufnahmen
 
@@ -23,18 +23,18 @@ Anzahl: 124 vorbereitete Clips. Es können zunächst auch nur die Begleitsätze 
 | --- | --- | --- |
 | club-welcome.mp3 | Begleitung | Hallo! Ich bin Salomäh, dein Bibelschaf. Komm, wir entdecken die Bibel! |
 | club-choose-story.mp3 | Begleitung | Meine Ohren sind gespitzt! Welche Geschichte entdecken wir heute? |
-| club-question.mp3 | Begleitung | Ich bin ganz Ohr! Welches Bild passt zur Frage? |
-| club-wait.mp3 | Begleitung | Lass dir Zeit. Ich knobele mit dir! |
+| club-question.mp3 | Begleitung | Ohren auf! Welches Bild passt zur Frage? |
+| club-wait.mp3 | Begleitung | Mähoment mal! Ich knobele mit dir. Lass dir Zeit! |
 | club-retry.mp3 | Begleitung | Huch, das war’s noch nicht. Wir finden es zusammen! |
-| club-hint.mp3 | Begleitung | Wir stecken die Köpfe zusammen. Hier kommt dein Tipp! |
-| club-correct.mp3 | Begleitung | Mähchtig gut! Das hast du herausgefunden! |
+| club-hint.mp3 | Begleitung | Ohren auf! Wir schauen zusammen. Hier kommt dein Tipp! |
+| club-correct.mp3 | Begleitung | Das haben wir zusammen rausgefunden! |
 | club-choose-next.mp3 | Begleitung | Welche Geschichte möchtest du als Nächstes entdecken? |
 | club-next.mp3 | Begleitung | Bereit für die nächste Geschichte? Tippe auf Weiter. |
 | club-finish.mp3 | Begleitung | Geschafft! Du hast alle Geschichten entdeckt. Schau dir deine Karten an! |
 | club-puzzle-choose.mp3 | Begleitung | Ich liebe Puzzle! Welches Bild setzen wir zusammen? |
 | club-puzzle-intro.mp3 | Begleitung | Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen. |
 | club-puzzle-instructions.mp3 | Begleitung | Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen. Bild ansehen zeigt dir die Vorlage. Mit Hilf mir setze ich ein Teil für dich ein. |
-| club-puzzle-select.mp3 | Begleitung | Ich schaue mit! Wo gehört dein Teil hin? Tippe auf seinen Platz. |
+| club-puzzle-select.mp3 | Begleitung | Mähoment mal! Wo gehört dein Teil hin? Tippe auf seinen Platz. |
 | club-puzzle-retry.mp3 | Begleitung | Huch, das passt noch nicht. Suchen wir einen anderen Platz! |
 | club-puzzle-fit.mp3 | Begleitung | Passt! Wollig gut gemacht! |
 | club-puzzle-help.mp3 | Begleitung | Ein Teil von mir, der nächste Versuch von dir! |
@@ -49,6 +49,12 @@ Anzahl: 124 vorbereitete Clips. Es können zunächst auch nur die Begleitsätze 
 | club-greet-curious.mp3 | Begleitung | Meine Ohren sind bereit. Wo führt unser Abenteuer hin? |
 | club-paint-color.mp3 | Begleitung | Oh, die Farbe gefällt mir! Dein Bild wird bunt. |
 | club-paint-color-mix.mp3 | Begleitung | Ein Klecks hier, ein Klecks da. Das ist deine Idee! |
+| club-wool-puzzle-search.mp3 | Begleitung | Mähoment mal! Hast du mein Puzzleteil gesehen? |
+| club-wool-leaf-search.mp3 | Begleitung | Mähoment mal! Wo steckt denn mein Blatt? |
+| club-wool-brush-search.mp3 | Begleitung | Mein Pinsel ist weg. Hast du ihn gesehen? |
+| club-wool-puzzle-found.mp3 | Begleitung | Da ist es ja! Das Puzzleteil steckt in meiner Wolle! |
+| club-wool-leaf-found.mp3 | Begleitung | Hihi! Mein Blatt hat sich in der Wolle versteckt! |
+| club-wool-brush-found.mp3 | Begleitung | Gefunden! Mein Pinsel steckt mitten in der Wolle! |
 | quiz-noah-einfach-question.mp3 | Alle an Bord! · Einfach | Gott sagt einem Mann: Baue ein großes Schiff! Deine Familie und viele Tiere sollen darin Platz haben. Wer fuhr mit den Tieren auf der Arche? Bild 1: Noah. Bild 2: Maria. Bild 3: Daniel. Welches Bild passt? Tippe darauf. |
 | quiz-noah-einfach-hint.mp3 | Alle an Bord! · Einfach | Sein Name fängt mit N an. Er baute das Schiff. |
 | quiz-noah-einfach-explanation.mp3 | Alle an Bord! · Einfach | Das war Noah. Sein Schiff heißt Arche. Seine Familie und die Tiere waren darin sicher. |

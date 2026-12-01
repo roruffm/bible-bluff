@@ -2,14 +2,14 @@ import type { RefObject } from 'preact';
 import { ClubCompanion } from '../components/ClubCompanion';
 import { ClubPuzzlePicture } from '../components/ClubPuzzlePicture';
 import { Icon, type ClubMode } from '../components/KidsClubUi';
-import { CLUB_LINES } from '../../shared/kids-club-audio';
+import { CLUB_LINES, type ClubLine } from '../../shared/kids-club-audio';
 
-export function KidsClubHome({onChoose,heading,speaking,canListen,onListen}:{
-  onChoose:(mode:ClubMode)=>void;heading:RefObject<HTMLHeadingElement>;speaking:boolean;canListen:boolean;onListen:()=>void;
+export function KidsClubHome({onChoose,heading,speaking,canListen,onListen,onSay}:{
+  onChoose:(mode:ClubMode)=>void;heading:RefObject<HTMLHeadingElement>;speaking:boolean;canListen:boolean;onListen:()=>void;onSay:(line:ClubLine)=>void;
 }) {
   return <main class="club-main club-home">
     <h1 ref={heading} tabIndex={-1}>Was möchtest du heute machen?</h1>
-    <ClubCompanion state="welcome" text={CLUB_LINES.welcome} speaking={speaking} hero>
+    <ClubCompanion woolItem="puzzle" onSay={onSay} state="welcome" text={CLUB_LINES.welcome} speaking={speaking} hero>
       {canListen&&<button class="club-secondary" onClick={onListen}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}
     </ClubCompanion>
     <div class="club-home-choices" aria-label="Deine drei Spiele">

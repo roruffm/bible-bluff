@@ -28,7 +28,7 @@ export function KidsClubPage() {
   const storyRange=clubPage(CLUB_STATIONS.length,storyPage,tablet.pageSize);
   const [mode,setMode]=useState<ClubMode>(()=>{try{const requested=new URLSearchParams(window.location.search).get('mode');if(requested==='puzzle'||requested==='quiz'||requested==='paint')return requested;const saved=localStorage.getItem(MODE_SAVE);return saved==='puzzle'||saved==='paint'?saved:'quiz';}catch{return 'quiz';}});
   const [home,setHome]=useState(()=>{try{return !['quiz','puzzle','paint'].includes(new URLSearchParams(window.location.search).get('mode')??'');}catch{return true;}});
-  const [galleryRequest,setGalleryRequest]=useState(0);
+  const [galleryRequest,setGalleryRequest]=useState(0),[childRound,setChildRound]=useState(0);
   const [journey,setJourney]=useState(()=>{try{return readClubGame(localStorage.getItem(SAVE)) || freshClubGame();}catch{return freshClubGame();}});
   const [stories,setStories]=useState(()=>{try{return readClubStories(localStorage.getItem(CLUB_STORAGE.stories))||freshClubStories();}catch{return freshClubStories();}});
   const [sound,setSound]=useState(true), [started,setStarted]=useState(false);
@@ -66,7 +66,7 @@ export function KidsClubPage() {
     stopVoice();setResetError('');
     let reset=false;try{reset=resetClubProgress(localStorage,crypto.randomUUID());}catch{}
     if(!reset){setResetError('Das Zurücksetzen hat nicht vollständig geklappt. Bitte versuche es noch einmal.');return;}
-    setJourney(freshClubGame());setStories(freshClubStories());setMode('quiz');setHome(true);setGalleryRequest(0);setPendingLevel('discover');setSound(true);setStarted(false);setAudioError('');setStorageError(false);setModal(null);
+    setChildRound(n=>n+1);setJourney(freshClubGame());setStories(freshClubStories());setMode('quiz');setHome(true);setGalleryRequest(0);setPendingLevel('discover');setSound(true);setStarted(false);setAudioError('');setStorageError(false);setModal(null);
     try{const url=new URL(window.location.href);url.searchParams.delete('mode');window.history.replaceState(null,'',url);}catch{}
     window.scrollTo({top:0,behavior:'instant'});
     requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));
@@ -113,13 +113,13 @@ export function KidsClubPage() {
       <div class="club-brand"><img src="/logo-mark.svg" alt=""/><span>Biblebluff<span class="club-brand-tag">KIDS <b>CLUB</b></span></span></div>
       <div class="club-header-actions">{speaking&&<button class="club-menu-button club-header-stop" onClick={stopVoice} aria-label="Vorlesen stoppen"><Icon name="stop"/><span class="club-stop-label">Stopp</span></button>}<nav class="club-global-nav" aria-label="Spielnavigation"><button class="club-menu-button" onClick={goHome} aria-current={home?'page':undefined}><Icon name="home"/><span>Start</span></button><button class="club-menu-button" onClick={goToSelection} disabled={home}><Icon name="book"/><span>Zur Auswahl</span></button><button class="club-menu-button" onClick={()=>setModal('help')} aria-haspopup="dialog"><Icon name="help"/><span>Hilfe</span></button><button class="club-menu-button" onClick={()=>setModal('menu')} aria-haspopup="dialog"><Icon name="menu"/><span>Menü</span></button></nav></div>
     </header>
-    {home&&<KidsClubHome onChoose={changeMode} heading={heading} speaking={speaking} canListen={audio.available([clubLineAudio('welcome')])} onListen={()=>speaking?stopVoice():sayLine('welcome',true)}/>}
+    {home&&<KidsClubHome key={childRound} onSay={line=>sayLine(line)} onChoose={changeMode} heading={heading} speaking={speaking} canListen={audio.available([clubLineAudio('welcome')])} onListen={()=>speaking?stopVoice():sayLine('welcome',true)}/>}
     {!home&&mode==='quiz'&&<main class="club-main">
       {!freePlay&&game.phase!=='finished'&&<div class="club-progress"><span>Geschichte {game.step+1} von {stationCount}</span><div role="progressbar" aria-label="Gesammelte Karten" aria-valuenow={collectedCount} aria-valuemin={0} aria-valuemax={stationCount}><span style={{width:(collectedCount/stationCount*100)+'%'}}/></div></div>}
 
       {freePlay&&!singleStory&&<section class="club-story-gallery" aria-label="Geschichte wählen">
         <div class="club-gallery-top"><div class="club-gallery-heading"><ClubModePicker mode={mode} onChange={changeMode}/><h1 ref={heading} tabIndex={-1}>Welche Geschichte wählst du?</h1></div>
-        <ClubCompanion state="choose" text={CLUB_LINES.chooseStory} speaking={speaking} hero>{audio.available([clubLineAudio('chooseStory')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else sayLine('chooseStory',true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion></div>
+        <ClubCompanion woolItem="leaf" onSay={line=>sayLine(line)} state="choose" text={CLUB_LINES.chooseStory} speaking={speaking} hero>{audio.available([clubLineAudio('chooseStory')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else sayLine('chooseStory',true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion></div>
         <div class="club-gallery-options">
         <fieldset class="club-level club-story-levels"><legend>Wie möchtest du rätseln?</legend>{(['discover','detective'] as const).map(level=><button key={level} class={stories.level===level?'is-selected':''} aria-pressed={stories.level===level} onClick={()=>changeLevel(level)}><Icon name={level==='discover'?'search':'star'}/><b>{level==='discover'?'Einfach':'Knifflig'}</b></button>)}</fieldset>
         <button class="club-secondary club-journey-link" onClick={continueJourney}><Icon name="home"/>{journey.step===0&&journey.phase==='map'?'Alle Geschichten der Reihe nach':'Zurück zu meiner Reise'}</button>
@@ -133,7 +133,7 @@ export function KidsClubPage() {
       {!freePlay&&game.phase==='map'&&<section class="club-welcome" aria-label="Dein Abenteuer">
         <ClubModePicker mode={mode} onChange={changeMode}/><h1 ref={heading} tabIndex={-1}>{game.step===0?'Hallo, Bibelentdecker!':'Dein Abenteuer geht weiter!'}</h1>
         <p class="club-welcome-intro">Wir entdecken die Bibel. Du tippst auf ein Bild.</p>
-        <div class="club-welcome-scene"><ClubCompanion state="welcome" text={CLUB_LINES.welcome} speaking={speaking} hero>{audio.available([clubLineAudio('welcome')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else sayLine('welcome',true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion><div class="club-next-story"><ClubStoryPicture storyId={station.id}/><h2>{station.title}</h2></div></div>
+        <div class="club-welcome-scene"><ClubCompanion woolItem="leaf" onSay={line=>sayLine(line)} state="welcome" text={CLUB_LINES.welcome} speaking={speaking} hero>{audio.available([clubLineAudio('welcome')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else sayLine('welcome',true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion><div class="club-next-story"><ClubStoryPicture storyId={station.id}/><h2>{station.title}</h2></div></div>
         <div class="club-welcome-actions">
         <button class="club-primary club-start" onClick={()=>act({type:'start'})}><Icon name="play"/>{game.step===0?'Los geht’s!':'Weiterspielen'}</button>
         <button class="club-secondary club-choose-story" onClick={chooseStories}><Icon name="book"/>Geschichte wählen</button>
@@ -168,7 +168,7 @@ export function KidsClubPage() {
         {audio.available([clubQuizAudio(station.id,game.level,'explanation')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else audio.play([clubQuizAudio(station.id,game.level,'explanation')],true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Noch mal hören'}</button>}
       </section>}
 
-      {!freePlay&&game.phase==='finished'&&<section class="club-finish"><div class="club-finish-sparks" aria-hidden="true">✦ ★ ✦</div><h1 ref={heading} tabIndex={-1}>Geschafft!</h1><ClubCompanion state="finish" text={CLUB_LINES.finish} speaking={speaking} hero/><p>Du hast alle {stationCount} Karten gesammelt!</p><div class="club-finish-cards">{CLUB_STATIONS.map(s=><div key={s.id}><ClubStoryPicture storyId={s.id}/></div>)}</div><button class="club-primary" onClick={()=>setModal('album')}><Icon name="book"/>Meine Karten</button><button class="club-secondary" onClick={chooseStories}><Icon name="book"/>Geschichte wählen</button><button class="club-secondary" onClick={()=>{setPendingLevel(game.level);setModal('restart');}}><Icon name="play"/>Nochmal spielen</button></section>}
+      {!freePlay&&game.phase==='finished'&&<section class="club-finish"><div class="club-finish-sparks" aria-hidden="true">✦ ★ ✦</div><h1 ref={heading} tabIndex={-1}>Geschafft!</h1><ClubCompanion woolItem="leaf" onSay={line=>sayLine(line)} state="finish" text={CLUB_LINES.finish} speaking={speaking} hero/><p>Du hast alle {stationCount} Karten gesammelt!</p><div class="club-finish-cards">{CLUB_STATIONS.map(s=><div key={s.id}><ClubStoryPicture storyId={s.id}/></div>)}</div><button class="club-primary" onClick={()=>setModal('album')}><Icon name="book"/>Meine Karten</button><button class="club-secondary" onClick={chooseStories}><Icon name="book"/>Geschichte wählen</button><button class="club-secondary" onClick={()=>{setPendingLevel(game.level);setModal('restart');}}><Icon name="play"/>Nochmal spielen</button></section>}
       {audioError&&<p class="club-notice" role="status">{audioError}</p>}
       {storageError&&<p class="club-notice" role="status">Dein Spielstand kann gerade nicht gespeichert werden. Lass die Seite geöffnet.</p>}
     </main>}

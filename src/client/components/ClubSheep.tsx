@@ -1,6 +1,7 @@
 import { useId, useState } from 'preact/hooks';
+import { ClubWoolProp } from './ClubWoolProp';
 
-export type SheepMood='welcome'|'curious'|'gentle'|'happy'|'listening'|'proud'|'playful';
+export type SheepMood='welcome'|'curious'|'gentle'|'happy'|'listening'|'proud'|'playful'|'sniff'|'cozy';
 const HEAD='/kids-club/club-sheep-head-v1.webp';
 const BODY='/kids-club/club-sheep-torso-v1.webp';
 const LEFT_EAR='M 543 567 L 557 646 Q 525 821 416 926 Q 284 1012 190 931 Q 139 836 224 748 Z';
@@ -51,6 +52,7 @@ export function ClubSheep({mood='gentle',puzzlePiece=false,eventKey=''}:{mood?:S
             <ellipse cx="720.6" cy="674.8" rx="94" ry="89" fill={'url(#'+id+'-pink-left)'}/>
             <ellipse cx="1057.3" cy="592.4" rx="78" ry="89" fill={'url(#'+id+'-pink-right)'}/>
             <image href={HEAD} width="1535" height="1024" mask={'url(#'+id+'-face)'} onLoad={markHead} onError={fail}/>
+            <g class="club-sheep-curl" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M840 163C814 127 835 77 875 82C925 87 927 142 892 145C863 148 853 115 874 108C889 103 900 117 893 124" stroke="#123947" stroke-width="28"/><path d="M840 163C814 127 835 77 875 82C925 87 927 142 892 145C863 148 853 115 874 108C889 103 900 117 893 124" stroke="#fff1db" stroke-width="17"/></g>
             <g class="club-sheep-ear club-sheep-ear-left"><image href={HEAD} width="1535" height="1024" clip-path={'url(#'+id+'-ear-left)'}/></g>
             <g class="club-sheep-ear club-sheep-ear-right"><image href={HEAD} width="1535" height="1024" clip-path={'url(#'+id+'-ear-right)'}/></g>
             <g class="club-sheep-eye club-sheep-eye-left"><image href={HEAD} width="1535" height="1024" clip-path={'url(#'+id+'-eye-left)'}/></g>
@@ -59,8 +61,8 @@ export function ClubSheep({mood='gentle',puzzlePiece=false,eventKey=''}:{mood?:S
           </svg>
         </g></g>
       </g>
+      {puzzlePiece&&<svg data-sheep-art class="club-sheep-sniff-piece" x="795" y="490" width="130" height="130" viewBox="-12 -12 124 124"><ClubWoolProp item="puzzle"/></svg>}
       <g class="club-sheep-sparks" fill="#e9b945"><path d="m 858 120 7 20 20 7-20 7-7 20-7-20-20-7 20-7Z"/><path d="m 174 233 6 15 15 6-15 6-6 15-6-15-15-6 15-6Z"/><path d="m 944 304 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/></g>
     </svg>
-    {puzzlePiece&&<span class="club-sheep-piece" aria-hidden="true">✦</span>}
   </div>;
 }
