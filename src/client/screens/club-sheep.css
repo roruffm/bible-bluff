@@ -71,3 +71,62 @@
   .sheep-cozy .club-sheep-breathe{transform:translateY(38px)}
   .sheep-cozy .club-sheep-head-pose{transform:translate(-12px,36px) rotate(-3deg)}
 }
+
+/* Situation-specific reactions play once; quiet idle motion continues afterwards. */
+.club-companion .club-sheep .club-sheep-picture{animation:none}
+.motion-1 .club-sheep-head-idle{animation:sheep-look-around 13.1s ease-in-out infinite}
+.motion-2 .club-sheep-head-idle{animation:sheep-soft-nod 11.7s ease-in-out infinite}
+.gesture-hello .club-sheep-hop{animation:sheep-arrival-steps 2s ease-in-out both}
+.gesture-hello .club-sheep-hoof-pose{animation:sheep-hoof-step .8s ease-in-out 2}
+.gesture-hello .is-far .club-sheep-hoof-pose{animation-delay:.15s}
+.gesture-hello .club-sheep-head-pose{animation:sheep-wave-head 2s ease-in-out both}
+.gesture-wave .club-sheep-hop{animation:sheep-friendly-lean 2.2s ease-in-out both}
+.gesture-wave .club-sheep-hoof-pose.is-fore{animation:sheep-hoof-wave 2.2s ease-in-out both}
+.gesture-wave .club-sheep-head-pose{animation:sheep-wave-head 2.2s ease-in-out both}
+.gesture-wave .club-sheep-ear-right{animation:sheep-ear-greeting 1.8s ease-in-out both}
+.gesture-giggle .club-sheep-hop{animation:sheep-giggle 2.1s ease-in-out both}
+.gesture-giggle .club-sheep-head-pose{animation:sheep-giggle-head 2.1s ease-in-out both}
+.gesture-giggle .club-sheep-eye{animation:sheep-happy-eyes 2.1s ease-in-out both,sheep-blink 7.3s 2.1s ease-in-out infinite}
+.gesture-peek .club-sheep-head-pose{animation:sheep-peek 2.8s ease-in-out both}
+.gesture-think .club-sheep-head-pose{animation:sheep-think 2.8s ease-in-out both}
+.gesture-think .club-sheep-ear-left{animation:sheep-ear-listen 2.8s ease-in-out both}
+.gesture-encourage .club-sheep-head-pose{animation:sheep-encourage 2.4s ease-in-out both}
+.gesture-encourage .club-sheep-hop{animation:sheep-friendly-lean 2.4s ease-in-out both}
+.gesture-listen .club-sheep-head-pose{animation:sheep-listen-close 2.2s ease-in-out both}
+.gesture-listen .club-sheep-ear-left{animation:sheep-ear-listen 2.2s ease-in-out both}
+.gesture-nod .club-sheep-head-pose{animation:sheep-confident-nod 1.5s ease-in-out both}
+.gesture-paint .club-sheep-head-pose{animation:sheep-admire-picture 2.4s ease-in-out both}
+.gesture-celebrate.motion-0 .club-sheep-hop{animation:sheep-joy 1.8s ease-in-out both}
+.gesture-celebrate.motion-1 .club-sheep-hop{animation:sheep-double-hop 1.9s ease-in-out both}
+.gesture-celebrate.motion-2 .club-sheep-hop{animation:sheep-celebration-wiggle 2s ease-in-out both}
+.gesture-dance .club-sheep-hop{animation:sheep-dance 2.8s ease-in-out both}
+.gesture-dance .club-sheep-hoof-pose{animation:sheep-hoof-step .7s ease-in-out 4}
+.gesture-dance .is-far .club-sheep-hoof-pose{animation-delay:.16s}
+.gesture-dance .club-sheep-head-pose{animation:sheep-dance-head 2.8s ease-in-out both}
+:is(.gesture-celebrate,.gesture-dance) .club-sheep-sparks{animation:sheep-sparks 2.1s ease-out both}
+@keyframes sheep-look-around{0%,24%,60%,100%{transform:none}30%,38%{transform:rotate(-2.2deg) translateX(-3px)}67%,74%{transform:rotate(1.7deg) translateX(3px)}}
+@keyframes sheep-soft-nod{0%,36%,64%,100%{transform:none}42%{transform:rotate(1.8deg) translateY(3px)}49%,56%{transform:rotate(-1.2deg) translateY(-2px)}}
+@keyframes sheep-arrival-steps{0%{transform:translateX(-22px) rotate(-1.5deg)}22%{transform:translate(-12px,-6px) rotate(1deg)}45%{transform:translate(-2px,2px) rotate(-1deg)}65%{transform:translate(5px,-5px) rotate(.7deg)}82%{transform:translate(2px,1px)}100%{transform:none}}
+@keyframes sheep-hoof-step{0%,100%{transform:none}32%{transform:rotate(7deg)}68%{transform:rotate(-6deg)}}
+@keyframes sheep-friendly-lean{0%,100%{transform:none}28%,65%{transform:translateX(7px) rotate(1deg)}82%{transform:translateX(-2px)}}
+@keyframes sheep-hoof-wave{0%,100%{transform:none}24%{transform:rotate(-34deg)}40%{transform:rotate(-21deg)}57%{transform:rotate(-39deg)}72%{transform:rotate(-24deg)}86%{transform:rotate(-10deg)}}
+@keyframes sheep-wave-head{0%,100%{transform:none}30%,56%{transform:rotate(-4deg) translateY(-4px)}77%{transform:rotate(2deg)}}
+@keyframes sheep-giggle{0%,100%{transform:none}22%{transform:translateY(3px) rotate(-1deg) scale(1.01,.99)}34%{transform:translateY(-5px) rotate(1.5deg)}47%{transform:translateY(2px) rotate(-1.6deg)}60%{transform:translateY(-4px) rotate(1.2deg)}76%{transform:translateY(1px) rotate(-.6deg)}}
+@keyframes sheep-giggle-head{0%,100%{transform:none}26%{transform:rotate(-4deg) translateY(-3px)}43%{transform:rotate(3deg)}60%{transform:rotate(-3deg) translateY(-2px)}78%{transform:rotate(1deg)}}
+@keyframes sheep-happy-eyes{0%,18%,86%,100%{transform:scaleY(1)}32%,64%{transform:scaleY(.62)}46%,74%{transform:scaleY(.85)}}
+@keyframes sheep-peek{0%,100%{transform:none}23%,34%{transform:rotate(-6deg) translate(-5px,-3px)}58%,70%{transform:rotate(4deg) translate(5px,1px)}86%{transform:rotate(-1deg)}}
+@keyframes sheep-think{0%,100%{transform:none}26%,43%{transform:rotate(-7deg) translateY(-4px)}65%{transform:rotate(3deg) translateY(2px)}83%{transform:rotate(-3deg)}}
+@keyframes sheep-ear-listen{0%,100%{transform:rotate(0)}24%,59%{transform:rotate(-7deg)}77%{transform:rotate(2deg)}}
+@keyframes sheep-encourage{0%,100%{transform:none}24%{transform:rotate(-4deg) translate(6px,1px)}44%{transform:rotate(3deg) translate(6px,5px)}62%{transform:rotate(-2deg) translate(4px,-2px)}82%{transform:rotate(1deg)}}
+@keyframes sheep-listen-close{0%,100%{transform:none}32%,62%{transform:rotate(-5deg) translate(8px,-6px)}80%{transform:rotate(1deg)}}
+@keyframes sheep-confident-nod{0%,100%{transform:none}28%{transform:translateY(-6px) rotate(-2deg)}52%{transform:translateY(7px) rotate(3deg)}75%{transform:translateY(-2px) rotate(-1deg)}}
+@keyframes sheep-admire-picture{0%,100%{transform:none}28%,45%{transform:translate(7px,15px) rotate(5deg)}66%{transform:translate(-3px,-4px) rotate(-5deg)}84%{transform:rotate(1deg)}}
+@keyframes sheep-double-hop{0%,100%{transform:none}13%{transform:translateY(7px) scale(1.02,.98)}31%{transform:translateY(-31px) rotate(-2deg)}47%{transform:translateY(4px) scale(1.02,.98)}66%{transform:translateY(-19px) rotate(1.5deg)}83%{transform:translateY(2px)}}
+@keyframes sheep-celebration-wiggle{0%,100%{transform:none}17%{transform:rotate(-3deg) translateY(3px)}35%{transform:rotate(3deg) translateY(-12px)}53%{transform:rotate(-2.5deg) translateY(2px)}71%{transform:rotate(1.5deg) translateY(-7px)}87%{transform:rotate(-.5deg)}}
+@keyframes sheep-dance{0%,100%{transform:none}15%{transform:translate(-10px,-5px) rotate(-2deg)}30%{transform:translate(-6px,2px) rotate(1deg) scale(1.015,.985)}47%{transform:translate(12px,-11px) rotate(2deg)}63%{transform:translate(5px,2px) rotate(-1deg)}79%{transform:translate(0,-23px) rotate(-1deg)}91%{transform:translateY(3px) scale(1.015,.985)}}
+@keyframes sheep-dance-head{0%,100%{transform:none}22%{transform:rotate(3deg)}46%{transform:rotate(-4deg)}67%{transform:rotate(2deg)}83%{transform:rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.club-sheep *{animation:none!important;transition:none!important}}
+/* Give celebration movements room to read on the tablet result screens. */
+@media(min-width:900px){
+  .club-tablet :is(.club-result-scene,.puzzle-success) .club-companion.is-hero .club-companion-figure{width:clamp(128px,16vw,210px);flex-basis:clamp(128px,16vw,210px)}
+}

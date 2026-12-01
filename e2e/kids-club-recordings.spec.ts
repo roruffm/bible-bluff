@@ -59,10 +59,11 @@ test('greeting the sheep rotates its replies without changing the saved game',as
   await sheepOnly(page);
   const progress=await page.evaluate(()=>JSON.stringify({...localStorage}));
   const greet=page.getByRole('button',{name:'Salomäh Hallo sagen',exact:true});
-  for(const line of ['Mäh, hallo! Schön, dass du da bist!','Hihi, das kitzelt bis in die Wolle!','Meine Ohren sind bereit. Wo führt unser Abenteuer hin?']){
+  for(const [line,gesture] of [['Mäh, hallo! Schön, dass du da bist!','wave'],['Hihi, das kitzelt bis in die Wolle!','giggle'],['Meine Ohren sind bereit. Wo führt unser Abenteuer hin?','peek']]){
     await greet.click();
     await expect(page.locator('.club-companion-copy')).toHaveText(line);
     await expect(page.locator('.club-sheep')).toHaveAttribute('data-sheep-mood','playful');
+    await expect(page.locator('.club-sheep')).toHaveAttribute('data-sheep-gesture',gesture);
     await expect(page.locator('.club-sheep')).toHaveAttribute('data-sheep-ready','true');
   }
   expect(await page.evaluate(()=>JSON.stringify({...localStorage}))).toBe(progress);
