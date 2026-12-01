@@ -41,7 +41,7 @@ for(const viewport of viewports)test('Kids Club tablet '+viewport.width+'×'+vie
   await page.getByRole('button',{name:'Bild 2: Maria',exact:true}).click();
   await fits(page);
   await page.getByRole('button',{name:'Hilf mir!',exact:true}).click();
-  await expect(page.getByRole('dialog',{name:'Professor hilft dir'})).toBeVisible();
+  await expect(page.getByRole('dialog',{name:'Das Schaf hilft dir'})).toBeVisible();
   await page.getByRole('button',{name:'Weiter rätseln',exact:true}).click();
   await page.getByRole('button',{name:'Geschichte lesen',exact:true}).click();
   await expect(page.getByRole('dialog',{name:'Alle an Bord!'})).toBeVisible();
@@ -50,8 +50,8 @@ for(const viewport of viewports)test('Kids Club tablet '+viewport.width+'×'+vie
   await page.getByRole('button',{name:'Bild 1: Noah',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Noah',exact:true})).toBeVisible();
   await fits(page);
-  await page.getByRole('button',{name:'Professor erzählt mehr',exact:true}).click();
-  await expect(page.getByRole('dialog',{name:'Professor erzählt mehr'})).toBeVisible();
+  await page.getByRole('button',{name:'Das Schaf erzählt mehr',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Das Schaf erzählt mehr'})).toBeVisible();
   await page.getByRole('button',{name:'Weiterspielen',exact:true}).click();
   await page.getByRole('button',{name:'Menü',exact:true}).click();
   await page.getByRole('button',{name:'Geschichte wählen',exact:true}).click();
@@ -86,8 +86,8 @@ for(const viewport of viewports)test('Kids Club tablet '+viewport.width+'×'+vie
   for(let i=0;i<12;i++)await page.getByRole('button',{name:'Hilf mir!',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Dein Bild ist fertig!',exact:true})).toBeVisible();
   await fits(page);
-  await page.getByRole('button',{name:'Professor erzählt mehr',exact:true}).click();
-  await expect(page.getByRole('dialog',{name:'Professor erzählt mehr'})).toBeVisible();
+  await page.getByRole('button',{name:'Das Schaf erzählt mehr',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Das Schaf erzählt mehr'})).toBeVisible();
   await page.getByRole('button',{name:'Weiterspielen',exact:true}).click();
   await fits(page);
 });

@@ -1,40 +1,27 @@
-# Professor Bluff · Aufnahmetexte für den Kids Club
+# Dein Bibelschaf · Aufnahmetexte für den Kids Club
 
-Alle Texte sind vorbereitet. Sechs vom Nutzer gelieferte Aufnahmen sind eingebunden. Für die übrigen Texte bleibt der Kids Club stumm; es gibt keine automatische Gerätestimme und es wurden keine Audios erzeugt.
-
-## Bereits eingebundene Aufnahmen
-
-| Nummer aus der Sprechtextliste | Gelieferte Datei | Eingebundene Datei |
-| --- | --- | --- |
-| 1 | 1 Bluff.mp3 | club-welcome.mp3 |
-| 2 | 2 Bluff.mp3 | club-choose-story.mp3 |
-| 7 | 7 Bluff.mp3 | club-correct.mp3 |
-| 8 | 8 Bluff.mp3 | club-choose-next.mp3 |
-| 12 | 12 Bluff.mp3 | club-puzzle-intro.mp3 |
-| 19 | 19 Bluff.mp3 | club-puzzle-done.mp3 |
-
-Die kurze Puzzle-Anleitung wird verwendet, solange die ausführliche Aufnahme fehlt. Die fertige Puzzle-Aufnahme kann über den Audiobutton erneut abgespielt werden, solange die Geschichte noch nicht vertont ist. Laufende Aufnahmen lassen sich über „Stopp“ beenden.
+Das Schaf begleitet die Kinder in Rätsel, Puzzle und Malwerkstatt. Seine Texte sind vollständig vorbereitet. Die bisherigen Professor-Aufnahmen sind im Kids Club deaktiviert. Bis neue Aufnahmen für das Schaf geliefert werden, bleiben die Sprechblasen lesbar und die Sprachausgabe stumm. Es wurden keine neuen Stimmen erzeugt.
 
 ## So können die Aufnahmen ergänzt werden
 
-- Eine Aufnahme pro Tabellenzeile. Bitte möglichst den angegebenen Dateinamen verwenden.
-- MP3 wird bevorzugt. WAV-Dateien können ebenfalls zur Ergänzung geschickt werden.
-- Die Dateien können einzeln oder gesammelt als ZIP gesendet werden.
-- Die 23 Begleitsätze stehen zuerst (die drei neuen Malwerkstatt-Sätze folgen nach den bisherigen 20). Danach folgen die 24 Rätsel mit je vier Aufnahmen.
-- Frage: Ein zusammenhängender Clip mit kurzer Geschichte, Frage und allen drei Antworten. „Bild 1“ bitte als „Bild eins“ sprechen.
-- Hint: Tipp zur Frage. Explanation: Erklärung nach der Lösung. Insight: Zusatz unter „Professor erzählt mehr“.
+- Eine Aufnahme pro Tabellenzeile, möglichst mit dem angegebenen Dateinamen.
+- MP3 wird bevorzugt; WAV-Dateien können ebenfalls ergänzt werden. Dateien können einzeln oder gesammelt als ZIP gesendet werden.
+- Die 23 Begleitsätze stehen zuerst. Danach folgen die 24 Rätsel mit je vier Aufnahmen.
+- Frage: Ein zusammenhängender Clip mit Geschichte, Frage und drei Antworten. „Bild 1“ bitte als „Bild eins“ sprechen.
+- Hint: Tipp zur Frage. Explanation: Erklärung nach der Lösung. Insight: Zusatz unter „Das Schaf erzählt mehr“.
 - Die Aufnahmen für „Einfach“ werden auch nach dem passenden Puzzle verwendet.
-- Normales, freundliches Sprechtempo. Nach Frage und Antwortmöglichkeiten jeweils eine kurze Pause.
-- Alle Texte bleiben lesbar. Fehlende Aufnahmen werden übersprungen und erzeugen keine Fehlermeldung.
-- Die optionalen Zeitmarken für Antwort 1, 2 und 3 können bei der späteren Einbindung ergänzt werden; das Kind muss dafür nichts einstellen.
+- Freundlich und ruhig sprechen; nach Frage und Antwortmöglichkeiten jeweils eine kurze Pause lassen.
+- Fehlende Aufnahmen werden übersprungen. Nur tatsächlich vorhandene Aufnahmen erhalten einen Audiobutton.
+- Die optionalen Zeitmarken für Antwort 1, 2 und 3 können bei der späteren Einbindung ergänzt werden.
+- Die Zuordnung wird in src/client/lib/club-audio-files.ts gepflegt. Die bestehenden Clip-IDs bleiben erhalten.
 
-Anzahl: 119 vorbereitete Clips, davon 23 Begleitsätze und 96 Rätsel-Clips. Es können zunächst auch nur die Begleitsätze ergänzt werden.
+Anzahl: 119 vorbereitete Clips. Es können zunächst auch nur die Begleitsätze ergänzt werden.
 
 ## Aufnahmen
 
 | Dateiname | Verwendung | Sprechtext |
 | --- | --- | --- |
-| club-welcome.mp3 | Begleitung | Hallo! Ich bin Professor Bluff. Entdecke mit mir die Geschichten der Bibel! |
+| club-welcome.mp3 | Begleitung | Hallo! Ich bin dein Bibelschaf. Entdecke mit mir die Geschichten der Bibel! |
 | club-choose-story.mp3 | Begleitung | Welche Geschichte entdecken wir heute? Tippe auf ein Bild! |
 | club-question.mp3 | Begleitung | Schau dir die Bilder an. Welches passt zur Frage? |
 | club-wait.mp3 | Begleitung | Du hast Zeit. Ich warte auf deine Antwort. |
@@ -153,17 +140,3 @@ Anzahl: 119 vorbereitete Clips, davon 23 Begleitsätze und 96 Rätsel-Clips. Es 
 | quiz-kinder-knifflig-hint.mp3 | Kinder sind willkommen · Knifflig | Jesus zeigt ihnen, dass sie ihm wichtig sind. |
 | quiz-kinder-knifflig-explanation.mp3 | Kinder sind willkommen · Knifflig | Jesus nahm die Kinder in die Arme und segnete sie. Er legte ihnen die Hände auf. |
 | quiz-kinder-knifflig-insight.mp3 | Kinder sind willkommen · Knifflig | Segnen heißt: Einem Menschen Gottes Gutes zusprechen. Die Kinder mussten dafür nichts leisten. |
-
-## Einbindung für die Weiterentwicklung
-
-Die Kennungen und Texte stehen in `src/shared/kids-club-audio.ts`. Gelieferte Dateien werden unter `src/client/public/kids-club/audio/` abgelegt und in `src/client/lib/club-audio-files.ts` zugeordnet. Beispiel:
-
-```ts
-'club-welcome': { src:'/kids-club/audio/club-welcome.mp3' },
-'quiz-noah-einfach-question': {
-  src:'/kids-club/audio/quiz-noah-einfach-question.mp3',
-  answerStarts:[12.5,16.2,20.1],
-},
-```
-
-Zeitmarken sind optional. Sprechbewegungen beginnen bei tatsächlicher Audio-Wiedergabe und enden bei Stopp, Seitenwechsel oder Ende der Aufnahme.

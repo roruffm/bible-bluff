@@ -23,13 +23,14 @@ for(const size of sizes)test('Kids Club layout '+size.width+'×'+size.height+': 
   if(size.width===1363){
     const figure=(await page.locator('.club-home .club-companion-figure').boundingBox())!;
     const bubble=(await page.locator('.club-home .club-companion-bubble').boundingBox())!;
-    expect(figure.width,'the selected professor is larger than the 230px prototype').toBeGreaterThan(300);
+    expect(figure.width,'the companion uses the available column').toBeGreaterThan(300);
     expect(figure.height).toBeGreaterThan(300);
     expect(figure.y+figure.height,'figure and text do not overlap').toBeLessThanOrEqual(bubble.y);
-    const professor=(await page.locator('.club-home .bluff-performer').boundingBox())!;
-    expect(professor.height,'the drawing itself uses the extra space').toBeGreaterThan(360);
-    expect(professor.y).toBeGreaterThanOrEqual(figure.y);
-    expect(professor.y+professor.height).toBeLessThanOrEqual(bubble.y);
+    const sheep=(await page.locator('.club-home .club-sheep-picture').boundingBox())!;
+    expect(sheep.width,'the sheep uses the extra space').toBeGreaterThan(300);
+    expect(sheep.height).toBeGreaterThan(300);
+    expect(sheep.y).toBeGreaterThanOrEqual(figure.y);
+    expect(sheep.y+sheep.height).toBeLessThanOrEqual(bubble.y);
   }
   const colors=await page.locator('.club-home-card').evaluateAll(cards=>cards.map(card=>getComputedStyle(card).backgroundColor));
   expect(new Set(colors).size).toBe(3);

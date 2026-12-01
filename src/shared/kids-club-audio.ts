@@ -1,7 +1,7 @@
 import { CLUB_STATIONS, type ClubLevel } from './kids-club';
 
 export const CLUB_LINES = {
-  welcome: 'Hallo! Ich bin Professor Bluff. Entdecke mit mir die Geschichten der Bibel!',
+  welcome: 'Hallo! Ich bin dein Bibelschaf. Entdecke mit mir die Geschichten der Bibel!',
   chooseStory: 'Welche Geschichte entdecken wir heute? Tippe auf ein Bild!',
   question: 'Schau dir die Bilder an. Welches passt zur Frage?',
   wait: 'Du hast Zeit. Ich warte auf deine Antwort.',

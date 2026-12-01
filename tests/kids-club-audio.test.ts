@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { CLUB_STATIONS } from '../src/shared/kids-club';
 import { CLUB_AUDIO_CUES, CLUB_LINES, clubLineAudio, clubQuizAudio } from '../src/shared/kids-club-audio';
 import { ClubAudioPlayer, type ClubAudioState, type ClubClip } from '../src/client/lib/club-audio-player';
+import { CLUB_AUDIO_FILES } from '../src/client/lib/club-audio-files';
 
 function clip():ClubClip {
   return {play:vi.fn().mockResolvedValue(undefined),pause:vi.fn(),currentTime:0,preload:'none',onplaying:null,onended:null,onerror:null,ontimeupdate:null};
@@ -11,6 +12,15 @@ function fire(audio:ClubClip,name:'onplaying'|'onended'|'onerror'|'ontimeupdate'
   handler?.call(audio,new Event(name.slice(2)));
 }
 describe('prepared Kids Club recordings',()=>{
+  it('does not play the former Professor recordings through the default sheep manifest',()=>{
+    expect(CLUB_AUDIO_FILES).toEqual({});
+    expect(CLUB_LINES.welcome).toContain('dein Bibelschaf');
+    const create=vi.fn(()=>clip());
+    const player=new ClubAudioPlayer(vi.fn(),vi.fn(),undefined,create);
+    player.play(['club-welcome','club-choose-story','club-correct','club-choose-next','club-puzzle-intro','club-puzzle-done']);
+    expect(player.any).toBe(false);
+    expect(create).not.toHaveBeenCalled();
+  });
   it('provides a unique filename and exact script for every companion line and question in both levels',()=>{
     expect(new Set(CLUB_AUDIO_CUES.map(c=>c.id)).size).toBe(CLUB_AUDIO_CUES.length);
     expect(new Set(CLUB_AUDIO_CUES.map(c=>c.file)).size).toBe(CLUB_AUDIO_CUES.length);
