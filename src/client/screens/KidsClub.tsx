@@ -18,6 +18,7 @@ import { clubPage, useClubTablet } from '../lib/use-club-tablet';
 import './kids-club-tablet.css';
 import './kids-club-paint.css';
 import './kids-club-layout.css';
+import './kids-club-home.css';
 
 const SAVE=CLUB_STORAGE.quiz;
 const MODE_SAVE=CLUB_STORAGE.mode;

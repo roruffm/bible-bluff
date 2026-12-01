@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 test.use({isMobile:false,hasTouch:true});
 test.setTimeout(45_000);
 test.beforeEach(async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});});
-const sizes=[{width:1024,height:768},{width:1280,height:800},{width:768,height:1024},{width:600,height:800},{width:960,height:540},{width:1024,height:600}];
+const sizes=[{width:1363,height:936},{width:1024,height:768},{width:1280,height:800},{width:768,height:1024},{width:600,height:800},{width:960,height:540},{width:1024,height:600}];
 async function fits(page:Page){
   await expect.poll(()=>page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
   expect(await page.locator('.club-header button,.club-main button').evaluateAll(elements=>elements.filter(el=>{
@@ -20,6 +20,17 @@ for(const size of sizes)test('Kids Club layout '+size.width+'×'+size.height+': 
   await page.goto('/kids-club/');
   await expect(page.locator('.club-home-card')).toHaveCount(3);
   await fits(page);
+  if(size.width===1363){
+    const figure=(await page.locator('.club-home .club-companion-figure').boundingBox())!;
+    const bubble=(await page.locator('.club-home .club-companion-bubble').boundingBox())!;
+    expect(figure.width,'the selected professor is larger than the 230px prototype').toBeGreaterThan(300);
+    expect(figure.height).toBeGreaterThan(300);
+    expect(figure.y+figure.height,'figure and text do not overlap').toBeLessThanOrEqual(bubble.y);
+    const professor=(await page.locator('.club-home .bluff-performer').boundingBox())!;
+    expect(professor.height,'the drawing itself uses the extra space').toBeGreaterThan(360);
+    expect(professor.y).toBeGreaterThanOrEqual(figure.y);
+    expect(professor.y+professor.height).toBeLessThanOrEqual(bubble.y);
+  }
   const nav=await navigation(page);
   await page.getByRole('button',{name:'Bibelrätsel',exact:true}).click();
   await page.getByRole('button',{name:'Los geht’s!',exact:true}).click();
