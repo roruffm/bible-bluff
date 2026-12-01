@@ -1,6 +1,6 @@
-# Dein Bibelschaf · Aufnahmetexte für den Kids Club
+# Salomäh · Aufnahmetexte für den Kids Club
 
-Das Schaf begleitet die Kinder in Rätsel, Puzzle und Malwerkstatt. Seine Texte sind vollständig vorbereitet. Die bisherigen Professor-Aufnahmen sind im Kids Club deaktiviert. Bis neue Aufnahmen für das Schaf geliefert werden, bleiben die Sprechblasen lesbar und die Sprachausgabe stumm. Es wurden keine neuen Stimmen erzeugt.
+Salomäh begleitet die Kinder in Rätsel, Puzzle und Malwerkstatt. Seine Texte sind vollständig vorbereitet. Die bisherigen Professor-Aufnahmen sind im Kids Club deaktiviert. Bis neue Aufnahmen für das Schaf geliefert werden, bleiben die Sprechblasen lesbar und die Sprachausgabe stumm. Es wurden keine neuen Stimmen erzeugt.
 
 ## So können die Aufnahmen ergänzt werden
 
@@ -8,7 +8,7 @@ Das Schaf begleitet die Kinder in Rätsel, Puzzle und Malwerkstatt. Seine Texte 
 - MP3 wird bevorzugt; WAV-Dateien können ebenfalls ergänzt werden. Dateien können einzeln oder gesammelt als ZIP gesendet werden.
 - Die 28 Begleitsätze stehen zuerst. Danach folgen die 24 Rätsel mit je vier Aufnahmen.
 - Frage: Ein zusammenhängender Clip mit Geschichte, Frage und drei Antworten. „Bild 1“ bitte als „Bild eins“ sprechen.
-- Hint: Tipp zur Frage. Explanation: Erklärung nach der Lösung. Insight: Zusatz unter „Das Schaf erzählt mehr“.
+- Hint: Tipp zur Frage. Explanation: Erklärung nach der Lösung. Insight: Zusatz unter „Salomäh erzählt mehr“.
 - Die Aufnahmen für „Einfach“ werden auch nach dem passenden Puzzle verwendet.
 - Freundlich und ruhig sprechen; nach Frage und Antwortmöglichkeiten jeweils eine kurze Pause lassen.
 - Fehlende Aufnahmen werden übersprungen. Nur tatsächlich vorhandene Aufnahmen erhalten einen Audiobutton.
@@ -21,7 +21,7 @@ Anzahl: 124 vorbereitete Clips. Es können zunächst auch nur die Begleitsätze 
 
 | Dateiname | Verwendung | Sprechtext |
 | --- | --- | --- |
-| club-welcome.mp3 | Begleitung | Hallo! Ich bin dein Bibelschaf. Ich bin neugierig – du auch? Komm mit! |
+| club-welcome.mp3 | Begleitung | Hallo! Ich bin Salomäh, dein Bibelschaf. Komm, wir entdecken die Bibel! |
 | club-choose-story.mp3 | Begleitung | Meine Ohren sind gespitzt! Welche Geschichte entdecken wir heute? |
 | club-question.mp3 | Begleitung | Ich bin ganz Ohr! Welches Bild passt zur Frage? |
 | club-wait.mp3 | Begleitung | Lass dir Zeit. Ich knobele mit dir! |

@@ -6,7 +6,7 @@ test.beforeEach(async({page})=>{await page.emulateMedia({reducedMotion:'reduce'}
 async function sheepOnly(page:Page){
   await expect(page.locator('.club-sheep-picture').first()).toBeVisible();
   await expect(page.locator('.club-sheep').first()).toHaveAttribute('data-sheep-ready','true');
-  await expect(page.locator('.club-companion-name').first()).toHaveText('Dein Bibelschaf');
+  await expect(page.locator('.club-companion-name').first()).toHaveText('Salomäh');
   await expect(page.locator('.club .bluff-professor')).toHaveCount(0);
   await expect(page.getByText('Professor',{exact:false})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Anhören',exact:true})).toHaveCount(0);
@@ -18,18 +18,18 @@ test('the sheep guides quiz and help without requesting the former Professor rec
   page.on('request',request=>{if(request.url().includes('/kids-club/audio/'))recordings.push(request.url());});
   await page.goto('/kids-club/');
   await sheepOnly(page);
-  await expect(page.getByText('Hallo! Ich bin dein Bibelschaf.',{exact:false})).toBeVisible();
+  await expect(page.getByText('Hallo! Ich bin Salomäh, dein Bibelschaf.',{exact:false})).toBeVisible();
   await page.getByRole('button',{name:'Bibelrätsel',exact:true}).click();
   await sheepOnly(page);
   await page.getByRole('button',{name:'Los geht’s!',exact:true}).click();
   await sheepOnly(page);
   await page.getByRole('button',{name:'Hilf mir!',exact:true}).click();
-  await expect(page.getByRole('dialog',{name:'Das Schaf hilft dir',exact:true})).toBeVisible();
+  await expect(page.getByRole('dialog',{name:'Salomäh hilft dir',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Weiter rätseln',exact:true}).click();
   await page.getByRole('button',{name:'Bild 1: Noah',exact:true}).click();
   await sheepOnly(page);
-  await page.getByRole('button',{name:'Das Schaf erzählt mehr',exact:true}).click();
-  await expect(page.getByRole('dialog',{name:'Das Schaf erzählt mehr',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Salomäh erzählt mehr',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Salomäh erzählt mehr',exact:true})).toBeVisible();
   // The extra explanation stays text-only, as requested, without a second mascot.
   await expect(page.getByRole('dialog').locator('.club-companion-figure')).toHaveCount(0);
   expect(recordings).toEqual([]);
@@ -58,7 +58,7 @@ test('greeting the sheep rotates its replies without changing the saved game',as
   await page.goto('/kids-club/');
   await sheepOnly(page);
   const progress=await page.evaluate(()=>JSON.stringify({...localStorage}));
-  const greet=page.getByRole('button',{name:'Dem Schaf Hallo sagen',exact:true});
+  const greet=page.getByRole('button',{name:'Salomäh Hallo sagen',exact:true});
   for(const line of ['Mäh, hallo! Schön, dass du da bist!','Hihi, das kitzelt bis in die Wolle!','Meine Ohren sind bereit. Wo führt unser Abenteuer hin?']){
     await greet.click();
     await expect(page.locator('.club-companion-copy')).toHaveText(line);

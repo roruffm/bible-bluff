@@ -28,7 +28,7 @@ export function ClubCompanion({state,text,speaking=false,eventKey='',hero=false,
   const mood=greetingText?'playful':speaking?'listening':MOODS[state];
   const figure=<ClubSheep eventKey={state+':'+eventKey+':'+greeting} mood={mood} puzzlePiece={puzzlePiece}/>;
   return <div class={'club-companion companion-'+state+(hero?' is-hero':'')+(speaking?' is-speaking':'')+(!showFigure?' is-text-only':'')} data-companion-state={state}>
-    {showFigure&&<div class="club-companion-figure">{canGreet?<button class="club-sheep-greeting" type="button" aria-label="Dem Schaf Hallo sagen" disabled={speaking} onClick={greet}>{figure}<span aria-hidden="true">Sag Hallo!</span></button>:<div class="club-sheep-portrait" aria-hidden="true">{figure}</div>}</div>}
-    <div class="club-companion-bubble"><span class="club-companion-name">Dein Bibelschaf</span><p class="club-companion-copy" aria-live={live||canGreet?'polite':undefined}>{greetingText||text}</p>{children&&<div class="club-companion-actions">{children}</div>}</div>
+    {showFigure&&<div class="club-companion-figure">{canGreet?<button class="club-sheep-greeting" type="button" aria-label="Salomäh Hallo sagen" disabled={speaking} onClick={greet}>{figure}<span aria-hidden="true">Sag Hallo!</span></button>:<div class="club-sheep-portrait" aria-hidden="true">{figure}</div>}</div>}
+    <div class="club-companion-bubble"><span class="club-companion-name">Salomäh</span><p class="club-companion-copy" aria-live={live||canGreet?'polite':undefined}>{greetingText||text}</p>{children&&<div class="club-companion-actions">{children}</div>}</div>
   </div>;
 }

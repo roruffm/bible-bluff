@@ -1,7 +1,7 @@
 import { CLUB_STATIONS, type ClubLevel } from './kids-club';
 
 export const CLUB_LINES = {
-  welcome: 'Hallo! Ich bin dein Bibelschaf. Ich bin neugierig – du auch? Komm mit!',
+  welcome: 'Hallo! Ich bin Salomäh, dein Bibelschaf. Komm, wir entdecken die Bibel!',
   chooseStory: 'Meine Ohren sind gespitzt! Welche Geschichte entdecken wir heute?',
   question: 'Ich bin ganz Ohr! Welches Bild passt zur Frage?',
   wait: 'Lass dir Zeit. Ich knobele mit dir!',
