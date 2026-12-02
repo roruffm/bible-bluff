@@ -11,8 +11,8 @@ async function openPicture(page:Page,title:string){
   await expect(page.locator('.paint-gallery')).toBeVisible();
   const previous=page.getByRole('button',{name:'Vorige Seite',exact:true});
   while(await previous.count()&&await previous.isEnabled())await previous.click();
-  for(let i=0;i<4;i++){
-    const picture=page.getByRole('button',{name:title});
+  for(let i=0;i<CLUB_STATIONS.length;i++){
+    const picture=page.getByRole('button',{name:title,exact:true});
     if(await picture.count()){await picture.click();break;}
     await page.getByRole('button',{name:'Nächste Seite',exact:true}).click();
   }
@@ -80,9 +80,9 @@ for(const viewport of [{width:1024,height:768},{width:1280,height:800},{width:76
   await page.setViewportSize(viewport);
   await page.goto('/kids-club/?mode=paint');
   const titles:string[]=[];
-  for(let i=0;i<4;i++){
+  for(let i=0;i<CLUB_STATIONS.length;i++){
     await fits(page);
-    titles.push(...await page.locator('.paint-picture>b').allTextContents());
+    titles.push(...await page.locator('.paint-picture').evaluateAll(elements=>elements.map(el=>el.getAttribute('aria-label')!)));
     const next=page.getByRole('button',{name:'Nächste Seite',exact:true});
     if(!await next.count()||await next.isDisabled())break;
     await next.click();
@@ -114,7 +114,7 @@ test('painting: all twelve source pictures load; reset for a new child clears pa
   await page.getByRole('button',{name:'Ja, alles zurücksetzen',exact:true}).click();
   expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!).pages,CLUB_STORAGE.paint)).toEqual({});
   await page.getByRole('button',{name:'Malwerkstatt',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Welches Bild malst du aus?',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Salomähs Malbuch',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Puzzle',exact:true}).click();
   await expect(page.locator('.puzzle-picture').first()).toBeVisible();
   await page.getByRole('button',{name:'Bibelrätsel',exact:true}).click();

@@ -6,9 +6,11 @@ import { PAINT_COLORS, currentPaint, freshPaintGame, freshPaintSession, readPain
 import { CLUB_LINES, clubLineAudio } from '../../shared/kids-club-audio';
 import { ClubDialog, ClubPageControls, Icon } from '../components/KidsClubUi';
 import { ClubCompanion } from '../components/ClubCompanion';
-import { ClubPaintCanvas } from '../components/ClubPaintCanvas';
+import { ClubPaintCanvas, ClubPaintPreview } from '../components/ClubPaintCanvas';
 import { PAINT_PAGES } from '../lib/club-paint-pages';
 import { clubPage, type ClubTabletLayout } from '../lib/use-club-tablet';
+import { useClubMapLayout } from '../lib/use-club-map-layout';
+import { CLUB_MAP_PLACES } from '../../shared/kids-club-map';
 
 export function KidsClubPaint({autoStart,galleryRequest,modePicker,tablet,playAudio,hasAudio,stopVoice,speaking}:{
   autoStart:boolean;galleryRequest:number;modePicker:ComponentChildren;tablet:ClubTabletLayout;playAudio:(ids:readonly string[],force?:boolean)=>void;
@@ -16,14 +18,16 @@ export function KidsClubPaint({autoStart,galleryRequest,modePicker,tablet,playAu
 }) {
   const [state,dispatch]=useReducer(updatePaint,undefined,()=>{try{return freshPaintSession(readPaintGame(localStorage.getItem(CLUB_STORAGE.paint))??freshPaintGame());}catch{return freshPaintSession(freshPaintGame());}});
   const started=useRef(autoStart);
-  const [page,setPage]=useState(0),[color,setColor]=useState<string>(PAINT_COLORS[6].value);
+  const layout=useClubMapLayout(),bookPageSize=layout.device==='phone'&&layout.orientation==='portrait'?1:2;
+  const [pageOffset,setPageOffset]=useState(()=>Math.max(0,CLUB_STATIONS.findIndex(s=>s.id===state.game.story))),[color,setColor]=useState<string>(PAINT_COLORS[6].value);
+  const [pageDirection,setPageDirection]=useState('forward');
   const [ready,setReady]=useState(false),[storageError,setStorageError]=useState(false),[notice,setNotice]=useState('');
   const [dialog,setDialog]=useState<'clear'|'story'|null>(null),[saved,setSaved]=useState(false);
   const heading=useRef<HTMLHeadingElement>(null),pictureSpace=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement|null>(null);
   const [pictureWidth,setPictureWidth]=useState(0),[paintEvent,setPaintEvent]=useState(0);
   const paintLine=paintEvent%4===0?'paintColorMix':'paintColor';
   const game=state.game,fills=currentPaint(game),station=CLUB_STATIONS.find(s=>s.id===game.story);
-  const art=station?PAINT_PAGES[station.id]:null,range=clubPage(CLUB_STATIONS.length,page,tablet.pageSize);
+  const art=station?PAINT_PAGES[station.id]:null,range=clubPage(CLUB_STATIONS.length,Math.floor(pageOffset/bookPageSize),bookPageSize);
   const painted=Object.values(game.pages).filter(p=>Object.keys(p.fills).length>0).length;
   useLayoutEffect(()=>{try{localStorage.setItem(CLUB_STORAGE.paint,JSON.stringify(game));setStorageError(false);}catch{setStorageError(true);}},[game]);
   useEffect(()=>{
@@ -37,7 +41,8 @@ export function KidsClubPaint({autoStart,galleryRequest,modePicker,tablet,playAu
     const measure=()=>{const box=space.getBoundingClientRect();setPictureWidth(Math.max(0,Math.floor(Math.min(box.width,box.height*11/7))));};
     measure();const observer=new ResizeObserver(measure);observer.observe(space);return()=>observer.disconnect();
   },[tablet.active,game.story]);
-  function open(story:string){started.current=true;setPaintEvent(0);stopVoice();setNotice('');setSaved(false);dispatch({type:'open',story});}
+  function open(story:string){setPageOffset(Math.max(0,CLUB_STATIONS.findIndex(s=>s.id===story)));started.current=true;setPaintEvent(0);stopVoice();setNotice('');setSaved(false);dispatch({type:'open',story});}
+  function turnPage(offset:number){stopVoice();setPageDirection(offset<pageOffset?'backward':'forward');setPageOffset(offset);}
   function gallery(){started.current=true;stopVoice();setNotice('');setSaved(false);dispatch({type:'gallery'});}
   useLayoutEffect(()=>{if(galleryRequest)gallery();},[galleryRequest]);
   function download(){
@@ -48,13 +53,18 @@ export function KidsClubPaint({autoStart,galleryRequest,modePicker,tablet,playAu
     }catch{setNotice('Dein Bild konnte gerade nicht gespeichert werden. Versuche es noch einmal.');}
   }
   const storageNotice=storageError&&<p class="club-notice" role="status">Deine Farben können gerade nicht auf diesem Gerät gemerkt werden. Lass die Seite geöffnet.</p>;
-  if(!station||!art)return <main class="club-main paint-gallery">
-    <div class="club-gallery-top"><div class="club-gallery-heading">{modePicker}<h1 ref={heading} tabIndex={-1}>Welches Bild malst du aus?</h1></div><ClubCompanion onSay={line=>playAudio([clubLineAudio(line)])} state="choose" text={CLUB_LINES.paintChoose} speaking={speaking} hero>{hasAudio([clubLineAudio('paintChoose')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else playAudio([clubLineAudio('paintChoose')],true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion></div>
-    <p class="paint-collection"><Icon name="paint"/>{painted} von {CLUB_STATIONS.length} Bildern bunt gemacht</p>
-    <div class="puzzle-picture-grid paint-picture-grid" style={tablet.active?{gridTemplateRows:'repeat('+Math.ceil((range.end-range.start)/tablet.columns)+', minmax(0, 1fr))'}:undefined}>
-      {CLUB_STATIONS.slice(range.start,range.end).map(s=><button key={s.id} class="puzzle-picture paint-picture" onClick={()=>open(s.id)}><img src={game.pages[s.id]?.preview??PAINT_PAGES[s.id].src} alt="" width="1100" height="700"/><b>{s.title}</b>{Object.keys(game.pages[s.id]?.fills??{}).length>0&&<span class="puzzle-picture-state"><Icon name="paint"/>Weitermalen</span>}</button>)}
-    </div>
-    {tablet.active&&<ClubPageControls {...range} total={CLUB_STATIONS.length} label="Ausmalbilder" onPage={setPage}/>}{storageNotice}
+  if(!station||!art)return <main class="club-main paint-gallery club-workshop-gallery" data-workshop-device={layout.device} data-workshop-orientation={layout.orientation}>
+    <header class="club-workshop-heading"><div><h1 ref={heading} tabIndex={-1}>Salomähs Malbuch</h1><p>Welches Bild möchtest du ausmalen?</p></div>{modePicker}</header>
+    <div class="club-workshop-stage"><aside class="club-workshop-companion"><ClubCompanion onSay={line=>playAudio([clubLineAudio(line)])} state="choose" text={CLUB_LINES.paintChoose} speaking={speaking} hero>{hasAudio([clubLineAudio('paintChoose')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else playAudio([clubLineAudio('paintChoose')],true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion><p class="paint-collection"><Icon name="paint"/>{painted} von {CLUB_STATIONS.length} Bildern bunt gemacht</p></aside>
+    <section class={'club-book-area'+(bookPageSize===1?' is-single-page':'')} aria-label="Dein Malbuch">
+      <div class="club-book-shell"><div class={'club-book-spread turn-'+pageDirection} key={range.start}>
+      {CLUB_STATIONS.slice(range.start,range.end).map((s,index)=>{const colored=Object.keys(game.pages[s.id]?.fills??{}).length>0;return <button key={s.id} class="puzzle-picture paint-picture club-book-page" onClick={()=>open(s.id)} aria-label={s.title} data-workshop-story={s.id}>
+        <span class={'club-book-status'+(colored?' is-painted':'')}>{colored?'Schon angefangen':'Neue Vorlage'}</span><ClubPaintPreview src={PAINT_PAGES[s.id].src} fills={game.pages[s.id]?.fills} preview={game.pages[s.id]?.preview}/><b>{CLUB_MAP_PLACES[s.id].name}</b><span class="club-book-action"><Icon name="paint"/>{colored?'Weitermalen':'Dieses Bild ausmalen'}</span><span class="club-book-number" aria-hidden="true">{range.start+index+1}</span>
+      </button>;})}
+      </div></div>
+      <nav class="club-book-tabs" aria-label="Register im Malbuch">{CLUB_STATIONS.filter((_,index)=>index%2===0).map((s,index)=><button key={s.id} aria-label={'Seiten '+(index*2+1)+' und '+(index*2+2)+': '+CLUB_MAP_PLACES[s.id].name} aria-current={Math.floor(range.start/2)===index?'page':undefined} title={CLUB_MAP_PLACES[s.id].name} onClick={()=>turnPage(index*2)}><img src={PAINT_PAGES[s.id].src} alt=""/><span>{index*2+1}</span></button>)}</nav>
+    </section></div>
+    <ClubPageControls {...range} total={CLUB_STATIONS.length} label="Malbuchseiten" onPage={page=>turnPage(page*bookPageSize)}/>{storageNotice}
   </main>;
 
   return <main class="club-main paint-main">

@@ -1,0 +1,234 @@
+/* The two galleries share navigation and progress, but keep their own storybook setting. */
+.club:has(>.club-workshop-gallery){height:100dvh;min-height:0;display:flex;flex-direction:column}
+.club:has(>.club-workshop-gallery)>.club-footer{display:none}
+.club .club-workshop-gallery{flex:1;min-height:0;width:100%;max-width:1680px;margin:0 auto;padding:10px 24px 18px;display:flex;flex-direction:column;gap:14px}
+.club .club-workshop-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;flex:none}
+.club .club-workshop-heading h1{font-size:clamp(28px,3vw,42px);line-height:1.15;letter-spacing:-.7px;margin:0;text-align:left}
+.club .club-workshop-heading p{font-size:19px;line-height:1.3;margin:5px 0 0;color:#3e6657}
+.club .club-workshop-heading>.club-mode-picker{flex:0 0 420px;max-width:none;width:420px;margin:0}
+.club .club-workshop-heading .club-mode-picker legend{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+.club .club-workshop-stage{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;flex:1;min-height:0}
+.club .club-workshop-companion{min-width:0;align-self:center;display:flex;flex-direction:column;gap:14px}
+.club .club-workshop-companion .club-companion{display:flex;flex-direction:column;gap:12px;width:100%;max-width:none;margin:0;text-align:center}
+.club .club-workshop-companion .club-companion-figure{width:180px;flex:0 0 auto;height:165px;align-self:center}
+.club .club-workshop-companion .club-companion-bubble{order:-1;display:block;width:100%;padding:14px;border:2px solid #91b6a1;background:#fffef6;border-radius:24px}
+.club .club-workshop-companion .club-companion-bubble:before{top:calc(100% - 7px);left:calc(50% - 7px);transform:rotate(225deg)}
+.club .club-workshop-companion .club-companion-copy{font-size:18px;line-height:1.4}
+.club .club-workshop-companion .club-companion-actions{margin-top:8px;display:flex;justify-content:center;flex-direction:row}
+.club .club-workshop-companion .club-companion-actions>button{min-height:44px;font-size:16px;padding:7px 12px;width:auto}
+.club .club-workshop-instruction{font-size:19px;line-height:1.3;font-weight:800;text-align:center;color:#385c4c;margin:0}
+.club .club-workshop-gallery>.club-page-controls{flex:none;min-height:44px;width:100%;margin:0}
+.club .club-workshop-gallery .club-page-controls .club-secondary{border-color:#665085;background:#e6d6fb;color:#2e2942;box-shadow:0 3px 0 #b5a0d0}
+.club .club-workshop-gallery .club-page-controls .club-secondary:disabled{opacity:.5}
+.club .club-cabinet-area{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;padding-bottom:12px}
+.club .club-workshop-options{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:none}
+.club .club-workshop-options>.puzzle-levels{flex:1;min-width:0;max-width:410px;margin:0;padding:0;gap:8px}
+.club .club-workshop-options .puzzle-levels legend{font-size:15px;line-height:1.2;margin-bottom:5px}
+.club .club-workshop-options .puzzle-levels button{min-height:48px;padding:5px 9px;font-size:18px;line-height:1.1;gap:2px}
+.club .club-workshop-options .puzzle-levels button>span{font-size:14px}
+.club .club-workshop-options>.puzzle-resume{flex:0 1 175px;min-width:0;margin:0;padding:8px 10px;min-height:48px;font-size:16px;line-height:1.2}
+.club .club-workshop-options>.puzzle-resume>span{font-size:14px}
+.club .club-workshop-options>.puzzle-collection{flex:0 1 160px;min-width:0;margin:0!important;font-size:15px!important;line-height:1.3;gap:5px}
+/* The cabinet, its feet and shelves are scenery; raised boxes are the controls. */
+.club .club-cabinet{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;background:#d99845;border:4px solid #263948;border-radius:38px 38px 16px 16px;box-shadow:0 6px 0 #9c6a37,inset 12px 0 0 #efaf52,inset -12px 0 0 #b67936}
+.club-cabinet:before,.club-cabinet:after{content:'';position:absolute;top:100%;width:26px;height:17px;border:3px solid #263948;background:#d99845;border-radius:0 0 8px 8px;z-index:-1;pointer-events:none}
+.club-cabinet:before{left:18px}.club-cabinet:after{right:18px}
+.club .club-cabinet-crown{height:46px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(#ffce78,#efad4b);border-bottom:3px solid #8e602f;border-radius:34px 34px 8px 8px;box-shadow:inset 0 5px 0 #ffe1a0}
+.club .club-cabinet-crown>svg{width:34px!important;height:34px!important;fill:#d7baf1;color:#263948;stroke-width:2}
+.club .club-cabinet-shelves{display:grid;flex:1;min-height:0;width:100%;margin:0;padding:12px 22px 18px;grid-template-columns:repeat(var(--shelf-columns),minmax(0,1fr));grid-template-rows:repeat(var(--shelf-rows),minmax(0,1fr));gap:26px 26px}
+.club-cabinet-slot{position:relative;display:flex;align-items:end;justify-content:center;min-height:0;min-width:0;padding:0 3px 4px;isolation:isolate}
+.club-cabinet-slot:after{content:'';position:absolute;bottom:-13px;left:-17px;right:-17px;height:16px;background:linear-gradient(#ffc86d,#e6a14a);border-top:3px solid #263948;border-bottom:3px solid #8e602f;box-shadow:0 5px 0 #995f2e55;z-index:3;pointer-events:none}
+.club .club-workshop-gallery .club-puzzle-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;max-height:340px;padding:6px 7px 25px;gap:4px;border:3px solid #263948;border-radius:20px;background:#d7c3ef;color:#1c3e34;box-shadow:6px 4px 0 #826699;transform:rotate(-.6deg);transition:transform .18s,box-shadow .18s;overflow:visible}
+.club .club-workshop-gallery .club-cabinet-slot:nth-child(even) .club-puzzle-box{transform:rotate(.7deg);background:#e5d7f6}
+.club .club-workshop-gallery .club-puzzle-box:hover:enabled{transform:translateY(-5px) rotate(0);border-color:#263948;box-shadow:6px 8px 0 #826699}
+.club .club-workshop-gallery .club-puzzle-box:focus-visible{outline:4px solid #fff4ae;outline-offset:4px}
+.club .club-workshop-gallery .club-puzzle-box>.kids-story-picture{display:block;flex:1;min-height:0;width:100%;height:100%;max-height:100%}
+.club .club-workshop-gallery .club-puzzle-box>b{flex:none;width:100%;font-size:clamp(17px,1.7vw,24px);line-height:1.15;min-height:2.3em;display:flex;align-items:center;justify-content:center;text-wrap:balance;padding:0 3px}
+.club .club-box-open{position:absolute;left:calc(50% - 30px);bottom:-12px;width:60px;height:39px;display:flex;align-items:center;justify-content:center;background:#ffdc53;border:3px solid #263948;border-radius:13px;box-shadow:0 3px 0 #a37722;z-index:4}
+.club .club-box-open>svg{width:26px!important;height:26px!important;fill:#f4eaff;color:#263948}
+.club .club-workshop-gallery .club-box-sticker{position:absolute;top:4px;left:-8px;display:flex;flex:none;gap:4px;padding:5px 8px;border:2px solid white;border-radius:13px;background:#368344;color:white;font-size:14px;font-weight:800;line-height:1.1;transform:rotate(-5deg);box-shadow:0 1px 0 #214d38;z-index:4}
+.club .club-workshop-gallery .club-box-sticker.is-progress{background:#fff0aa;color:#5a491a;box-shadow:0 1px 0 #aa873b}
+.club .club-workshop-gallery .club-puzzle-box.is-opening{z-index:5;animation:club-box-open .38s ease-out both;pointer-events:none}
+/* White pages display the real local artwork, including the child's saved colors. */
+.club .club-book-area{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:0;min-width:0;min-height:0;padding:7px 0 12px;perspective:1500px}
+.club .club-book-shell{position:relative;min-width:0;min-height:0;border:4px solid #243b49;border-radius:32px;background:#4da89e;padding:9px 10px 13px;box-shadow:0 6px 0 #30665f}
+.club-book-shell:before{content:'';position:absolute;inset:10px 11px 6px;border:2px solid #c0ad89;border-radius:22px;background:#f8f3e8;box-shadow:0 3px 0 #e0d1b3;pointer-events:none}
+.club .club-book-spread{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;min-height:0;height:100%;border-radius:24px;background:white;transform-origin:center;animation:club-book-forward .32s ease-out both;isolation:isolate}
+.club-book-spread:after{content:'';position:absolute;inset:0 auto 0 calc(50% - 12px);width:24px;background:linear-gradient(90deg,transparent,#9b806124 46%,#a68a6866 50%,#b49d8024 55%,transparent);pointer-events:none;z-index:2}
+.club .club-book-spread.turn-backward{animation-name:club-book-backward}
+.club .club-workshop-gallery .club-book-page{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:18px 22px 32px;border:0;border-radius:22px;background:#fff;color:#214532;box-shadow:none;transform:none;transition:box-shadow .15s}
+.club .club-workshop-gallery .club-book-page:hover:enabled{background:#fffef8;box-shadow:inset 0 0 0 3px #f4d15b;transform:none}
+.club .club-workshop-gallery .club-book-page:focus-visible{outline:4px solid #8862aa;outline-offset:-5px}
+.club .club-workshop-gallery .club-book-page>img{display:block;flex:1;min-height:0;width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain;aspect-ratio:auto;background:white;border:0;border-radius:12px}
+.club .club-workshop-gallery .club-book-page>b{flex:none;font-size:clamp(18px,2vw,27px);line-height:1.2;text-wrap:balance}
+.club .club-book-status{align-self:start;flex:none;font-size:14px;line-height:1.2;font-weight:800;background:#eadcf8;color:#65418b;padding:5px 10px;border-radius:14px}
+.club .club-book-status.is-painted{background:#dcefdc;color:#386141}
+.club .club-book-action{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffdc53;border:3px solid #263948;border-radius:18px;box-shadow:0 3px 0 #c39c2a;width:100%;max-width:360px;min-height:48px;font-size:18px;font-weight:800;line-height:1.15;padding:6px 12px}
+.club .club-book-action>svg{width:22px!important;height:22px!important;flex:none}
+.club-book-number{position:absolute;bottom:8px;left:0;right:0;font-size:14px;color:#8b826f}
+.club .club-book-tabs{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;z-index:3;margin-left:-3px}
+.club .club-book-tabs>button{position:relative;min-width:44px;width:54px;height:51px;min-height:44px;margin:0;padding:4px 9px 4px 6px;border:2px solid #263948;border-left:0;border-radius:0 12px 12px 0;background:#e1c8f2;box-shadow:0 2px 0 #ac91bb;transform:none}
+.club .club-book-tabs>button:nth-child(odd){background:#ffe17a}
+.club .club-book-tabs>button[aria-current=page]{width:60px;background:#b9dfcd;box-shadow:0 0 0 3px #fff,0 0 0 5px #527e70}
+.club .club-book-tabs>button>img{width:100%;height:100%;object-fit:contain;border-radius:5px}
+.club .club-book-tabs>button>span{position:absolute;right:1px;bottom:0;font-size:12px;font-weight:800;color:#243b49;background:#fff8df;border-radius:6px;padding:1px 3px}
+.club .club-workshop-companion .paint-collection{display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;line-height:1.3;text-align:center;margin:0;color:#42634e}
+@keyframes club-box-open{0%{transform:rotate(0)}45%{transform:translateY(-15px) scale(1.055) rotate(-2deg);box-shadow:9px 12px 0 #826699}100%{transform:translateY(-22px) scale(1.09) rotate(-3deg);opacity:.2}}
+@keyframes club-book-forward{from{transform:rotateY(-7deg);opacity:.45}to{transform:none;opacity:1}}
+@keyframes club-book-backward{from{transform:rotateY(7deg);opacity:.45}to{transform:none;opacity:1}}
+@media(max-width:1199px){
+  .club .club-workshop-gallery{padding:7px 18px 14px;gap:10px}
+  .club .club-workshop-heading{gap:16px}
+  .club .club-workshop-heading h1{font-size:30px}
+  .club .club-workshop-heading p{font-size:17px}
+  .club .club-workshop-heading>.club-mode-picker{width:340px;flex-basis:340px}
+  .club .club-workshop-stage{grid-template-columns:150px minmax(0,1fr);gap:15px}
+  .club .club-workshop-companion .club-companion-figure{width:125px;height:115px}
+  .club .club-workshop-companion .club-companion-bubble{padding:10px}
+  .club .club-workshop-companion .club-companion-copy{font-size:16px}
+  .club .club-workshop-instruction{font-size:16px}
+  .club .club-cabinet-shelves{gap:22px 20px;padding:10px 17px 18px}
+  .club .club-workshop-options{gap:10px}
+  .club .club-workshop-options>.puzzle-collection{flex-basis:110px;font-size:14px!important}
+  .club .club-workshop-options>.puzzle-resume{flex-basis:145px}
+  .club .club-workshop-gallery .club-book-page{padding:12px 15px 28px;gap:7px}
+  .club .club-book-action{font-size:17px;padding:6px;min-height:44px;gap:5px}
+  .club .club-workshop-gallery .club-puzzle-box>b{font-size:18px}
+}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-stage{display:flex;flex-direction:column;gap:10px}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-companion{flex:none;width:100%;display:flex;flex-direction:row;align-items:center;gap:12px}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-companion .club-companion{flex:1;flex-direction:row;max-width:660px;margin:0 auto;text-align:left;gap:10px}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-figure{flex:0 0 90px;width:90px;height:83px}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-bubble{order:0;padding:9px 12px}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-bubble:before{left:-8px;top:calc(50% - 8px);transform:rotate(45deg)}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-instruction{display:none}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-cabinet-area,.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-book-area{flex:1;min-height:0}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-companion .paint-collection{max-width:160px;font-size:14px}
+@media(max-width:599px){
+  .club .club-workshop-gallery{padding:6px 12px max(10px,env(safe-area-inset-bottom));gap:8px}
+  .club .club-workshop-heading{justify-content:center}
+  .club .club-workshop-heading>div{text-align:center}
+  .club .club-workshop-heading h1{font-size:26px;text-align:center}
+  .club .club-workshop-heading p{font-size:16px;margin-top:3px}
+  .club .club-workshop-heading>.club-mode-picker{display:none}
+  .club .club-workshop-companion .club-companion-name{font-size:13px;margin-bottom:2px}
+  .club .club-workshop-companion .club-companion-copy{font-size:15px;line-height:1.3}
+  .club .club-workshop-companion .club-companion-actions{margin-top:4px;justify-content:start}
+  .club .club-workshop-companion .club-companion-actions>button{min-height:44px;font-size:15px;padding:6px 9px}
+  .club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-figure{flex-basis:78px;width:78px;height:72px}
+  .club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-companion .paint-collection{display:none}
+  .club .club-workshop-options{flex-wrap:wrap;gap:7px}
+  .club .club-workshop-options>.puzzle-levels{flex:1 0 100%;max-width:none}
+  .club .club-workshop-options .puzzle-levels legend{font-size:14px;margin-bottom:4px}
+  .club .club-workshop-options .puzzle-levels button{min-height:44px;padding:5px;font-size:17px}
+  .club .club-workshop-options .puzzle-levels button>span{display:none}
+  .club .club-workshop-options>.puzzle-collection{flex:1 1 100%;font-size:14px!important;line-height:1.2}
+  .club .club-workshop-options>.puzzle-resume{flex:1 0 100%;display:flex;flex-wrap:nowrap;align-items:center;gap:7px;min-height:44px}
+  .club .club-workshop-options>.puzzle-resume>span{width:auto;font-size:14px}
+  .club .club-cabinet-area{gap:8px}
+  .club .club-cabinet-crown{height:38px}
+  .club .club-cabinet-crown>svg{width:28px!important;height:28px!important}
+  .club .club-cabinet-shelves{padding:10px 13px 18px;gap:18px}
+  .club .club-workshop-gallery .club-puzzle-box{padding:3px 3px 26px;border-radius:16px}
+  .club .club-workshop-gallery .club-puzzle-box>b{font-size:17px}
+  .club .club-workshop-gallery .club-box-sticker{font-size:13px;padding:4px 6px}
+  .club .club-book-area{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 44px;gap:8px;padding:0 0 4px}
+  .club .club-book-shell{padding:5px 5px 8px;border-radius:24px}
+  .club .club-book-spread{grid-template-columns:1fr;border-radius:18px}
+  .club .club-book-spread:after{display:none}
+  .club .club-workshop-gallery .club-book-page{padding:10px 12px 25px;gap:7px;border-radius:17px}
+  .club .club-book-tabs{flex-direction:row;justify-content:space-between;gap:3px;margin:0}
+  .club .club-book-tabs>button,.club .club-book-tabs>button[aria-current=page]{width:44px;height:44px;min-width:44px;padding:4px;border:2px solid #263948;border-radius:10px}
+  .club .club-book-action{font-size:17px}
+  .club .club-workshop-gallery>.club-page-controls{gap:6px}
+  .club .club-workshop-gallery .club-page-controls>span{font-size:14px;white-space:nowrap}
+  .club .club-workshop-gallery .club-page-controls .club-secondary{padding:7px 9px;font-size:16px;gap:4px}
+}
+@media(max-height:700px) and (min-width:600px){
+  .club .club-workshop-heading>.club-mode-picker{display:none}
+  .club .club-workshop-heading h1{font-size:26px}
+  .club .club-workshop-heading p{font-size:16px}
+  .club .club-workshop-stage{grid-template-columns:130px minmax(0,1fr);gap:12px}
+  .club .club-workshop-companion .club-companion-figure{width:95px;height:87px}
+  .club .club-workshop-companion .club-companion-copy{font-size:15px;line-height:1.25}
+  .club .club-workshop-companion .club-companion-name{display:none}
+  .club .club-workshop-instruction{display:none}
+  .club .club-workshop-options .puzzle-levels legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .club .club-workshop-options .puzzle-levels button>span{display:none}
+  .club .club-cabinet-crown{height:30px}
+  .club .club-cabinet-crown>svg{width:24px!important;height:24px!important}
+  .club .club-workshop-gallery .club-puzzle-box>b{font-size:16px}
+  .club .club-book-area{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 44px;gap:7px;padding:0}
+  .club .club-book-tabs{flex-direction:row;justify-content:center;gap:8px;margin:0}
+  .club .club-book-tabs>button,.club .club-book-tabs>button[aria-current=page]{width:44px;height:44px;min-width:44px;padding:4px;border:2px solid #263948;border-radius:9px}
+  .club .club-workshop-gallery .club-book-page{padding:7px 10px 24px;gap:4px}
+  .club .club-book-status{font-size:13px;padding:3px 6px}
+  .club .club-workshop-gallery .club-book-page>b{font-size:17px}
+  .club .club-book-action{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.club-cabinet *, .club-book-area *{animation:none!important;transition:none!important}}
+
+/* Give the character and illustrated box covers the same prominence as the approved drafts. */
+.club .club-workshop-gallery{--workshop-sheep-width:180px}
+.club .club-workshop-gallery .club-workshop-companion .club-companion.is-hero .club-companion-figure{width:var(--workshop-sheep-width);height:calc(var(--workshop-sheep-width) * .9167);flex:0 0 auto;padding-bottom:36px;box-sizing:content-box}
+.club .club-workshop-gallery .club-workshop-companion .club-companion.is-hero .club-sheep-portrait{width:100%;height:100%}
+.club .club-workshop-gallery .club-puzzle-box>.club-box-cover{flex:1;min-height:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;border:2px solid #263948;border-radius:12px;background:#d9eef6}
+.club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-stage{grid-template-areas:'companion cabinet' 'options cabinet';grid-template-rows:minmax(0,1fr) auto;gap:14px 24px;padding-bottom:12px}
+.club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-companion{grid-area:companion}
+.club .puzzle-gallery[data-workshop-orientation=landscape] .club-cabinet-area{display:contents}
+.club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options{grid-area:options;flex-wrap:wrap;gap:10px}
+.club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options>.puzzle-levels{flex:1 0 100%;gap:5px}
+.club .puzzle-gallery[data-workshop-orientation=landscape] .puzzle-levels button{font-size:16px;padding:5px 3px}
+.club .puzzle-gallery[data-workshop-orientation=landscape] .puzzle-levels button>span{display:none}
+.club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options>.puzzle-collection,.club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options>.puzzle-resume{flex:1 0 100%}
+.club .puzzle-gallery[data-workshop-orientation=landscape] .club-cabinet{grid-area:cabinet}
+@media(max-width:1199px){.club .club-workshop-gallery{--workshop-sheep-width:125px}}
+.club .club-workshop-gallery[data-workshop-orientation=portrait]{--workshop-sheep-width:90px}
+@media(max-width:599px){.club .club-workshop-gallery{--workshop-sheep-width:78px}}
+@media(max-height:700px) and (min-width:600px){
+  .club .club-workshop-gallery{--workshop-sheep-width:90px}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-stage{grid-template-areas:'companion options' 'companion cabinet';grid-template-columns:130px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 12px}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options{flex-wrap:nowrap}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options>.puzzle-levels{flex:1 1 270px;max-width:380px}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options>.puzzle-collection{flex:0 1 140px}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options>.puzzle-resume{flex:0 1 160px}
+}
+.club .club-workshop-gallery .club-book-art{position:relative;display:block;flex:1;min-height:0;width:100%;height:100%;overflow:hidden;border-radius:12px;background:white}
+.club .club-workshop-gallery .club-book-art>img,.club .club-workshop-gallery .club-book-art>canvas{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;background:white}
+.club .club-workshop-gallery .club-book-art>canvas{position:absolute;inset:0}
+.club .club-workshop-gallery .club-book-art>canvas[hidden]{display:none}
+.club .club-workshop-gallery .club-puzzle-box{padding-bottom:44px}
+.club .club-workshop-gallery .club-puzzle-box>b{min-height:1.3em;font-size:clamp(17px,1.5vw,22px)}
+.club .club-workshop-gallery .club-box-open{bottom:0}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-heading{flex-direction:column-reverse;gap:8px;align-items:center;text-align:center}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-heading h1{text-align:center}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-heading>.club-mode-picker{flex:0 0 auto;width:100%;max-width:500px}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-companion .club-companion.is-hero .club-companion-figure{padding-bottom:0}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-workshop-companion .club-sheep-greeting{display:none}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-bubble{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-name,.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-copy{grid-column:1}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-actions{grid-column:2;grid-row:1 / span 2;margin:0}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-actions>button{width:44px;height:44px;font-size:0;padding:9px;gap:0}
+.club .club-workshop-gallery[data-workshop-orientation=portrait] .club-companion-actions>button>svg{width:22px!important;height:22px!important}
+@media(max-height:500px) and (min-width:600px){
+  .club .club-workshop-heading p{display:none}
+  .club .club-workshop-companion .club-companion-bubble{display:none}
+  .club .club-book-area{grid-template-rows:minmax(0,1fr)}
+  .club .club-book-tabs{display:none}
+  .club .club-book-status,.club .club-book-number{display:none}
+  .club .club-workshop-gallery .club-book-page{padding:7px;gap:4px}
+  .club .club-cabinet-crown{height:20px}
+  .club .club-cabinet-crown>svg{width:18px!important;height:18px!important}
+  .club .club-cabinet-shelves{padding-top:6px;gap:16px}
+  .club .club-workshop-gallery .club-puzzle-box>b{font-size:16px}
+}
+@media(max-height:500px) and (min-width:600px){
+  .club .puzzle-gallery.club-workshop-gallery{position:relative}
+  .club .puzzle-gallery .club-workshop-heading{min-height:44px;width:40%;justify-content:start}
+  .club .puzzle-gallery .club-workshop-heading h1{font-size:22px}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-stage{grid-template-areas:'companion cabinet';grid-template-rows:minmax(0,1fr)}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options{position:absolute;top:7px;right:18px;width:55%;height:44px;gap:8px}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options>.puzzle-collection{flex:0 1 105px;font-size:13px!important}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .club-workshop-options>.puzzle-resume{display:none}
+  .club .puzzle-gallery[data-workshop-orientation=landscape] .puzzle-levels button{min-height:44px}
+}

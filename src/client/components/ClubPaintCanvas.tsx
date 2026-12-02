@@ -24,6 +24,22 @@ function loadPicture(src:string):Promise<Picture> {
   if(pictures.size>2)pictures.delete(pictures.keys().next().value!);
   return promise;
 }
+/** Book pages render saved areas sharply without adding another editable canvas. */
+export function ClubPaintPreview({src,fills,preview}:{src:string;fills?:PaintFills;preview?:string}){
+  const canvas=useRef<HTMLCanvasElement>(null),[ready,setReady]=useState(false);
+  const colored=!!fills&&Object.keys(fills).length>0;
+  useEffect(()=>{
+    let active=true;setReady(false);
+    if(colored)loadPicture(src).then(picture=>{
+      if(!active||!canvas.current)return;
+      const context=canvas.current.getContext('2d');if(!context)return;
+      const data=renderPaint(picture.source,picture.regions,fills!);
+      context.putImageData(new ImageData(new Uint8ClampedArray(data),1100,700),0,0);setReady(true);
+    }).catch(()=>{/* The stored preview remains visible if loading fails. */});
+    return()=>{active=false;};
+  },[src,fills]);
+  return <span class="club-book-art"><img src={colored&&preview?preview:src} alt="" width="1100" height="700"/>{colored&&<canvas ref={canvas} width="1100" height="700" aria-hidden="true" hidden={!ready}/>}</span>;
+}
 export function ClubPaintCanvas({src,title,fills,onColor,onCanvas,onPreview,onNotice}:{
   src:string;title:string;fills:PaintFills;onColor:(area:number)=>void;
   onCanvas:(canvas:HTMLCanvasElement|null)=>void;onPreview:(signature:string,image:string)=>void;onNotice:(message:string)=>void;
