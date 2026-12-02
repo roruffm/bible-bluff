@@ -20,6 +20,13 @@ Navigation passen ohne Seitenscrollen in die Bildschirmhöhe. Beim Drehen bleibt
 aktuelle Geschichtenabschnitt erhalten. Freie Auswahl und die Reise der Reihe nach
 behalten ihre getrennten Spielstände und beide Schwierigkeitsstufen.
 
+Salomäh reagiert direkt auf Berührungen – in den Spielansichten und auf der Karte:
+Sie schaut zur berührten Stelle, niest, schüttelt ihre Wolle oder macht einen Satz.
+Die zufällige Reihenfolge berücksichtigt alle vier Reaktionen ohne direkte Wiederholung.
+Die vierbeinige Körperhaltung bleibt erhalten. Die Reaktionen ändern weder Spielstand
+noch Audio; „Sag Hallo!“ ist weiterhin eine eigene Aktion. Bei reduzierter Bewegung
+bleiben ein sanfter Blick und eine sichtbare Rückmeldung statt Sprüngen und Schütteln.
+
 ## BibleBluff Kids – Die große Bluff-Jagd
 
 Über das Kids-Logo oben links auf der Startseite oder direkt unter `/kids` erreichbar.

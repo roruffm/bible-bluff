@@ -43,7 +43,7 @@ export function ClubCompanion({state,text,speaking=false,eventKey='',hero=false,
   const copy=line?CLUB_LINES[line]:lead&&text!==lead?lead+' '+text:text;
   return <div class={'club-companion companion-'+state+(hero?' is-hero':'')+(speaking?' is-speaking':'')+(!showFigure?' is-text-only':'')} data-companion-state={state}>
     {showFigure&&<div class="club-companion-figure">
-      <div class="club-sheep-portrait" aria-hidden="true"><ClubSheep eventKey={state+':'+eventKey+':'+event} mood={mood} gesture={gesture} puzzlePiece={puzzlePiece||state==='puzzle-select'}/></div>
+      <div class="club-sheep-portrait"><ClubSheep eventKey={state+':'+eventKey+':'+event} mood={mood} gesture={gesture} puzzlePiece={puzzlePiece||state==='puzzle-select'}/></div>
       {canGreet&&<button class="club-sheep-greeting" type="button" aria-label="Salomäh Hallo sagen" disabled={speaking} onClick={greet}><span aria-hidden="true">Sag Hallo!</span></button>}
     </div>}
     <div class="club-companion-bubble"><span class="club-companion-name">Salomäh</span><p class="club-companion-copy" aria-live={live||canGreet?'polite':undefined}>{copy}</p>{children&&<div class="club-companion-actions">{children}</div>}</div>
