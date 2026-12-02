@@ -85,8 +85,8 @@ export function ClubAdventureMap({start,end,columns,device,orientation,stars,cur
         </button>
       </div>;
     })}
-    <div class={'club-map-traveller'+(travelling!==null?' is-hopping':'')} style={{left:sheepX+'%',top:sheepY+'%'}} aria-hidden="true" data-map-travelling={travelling!==null}>
-      <div class="club-map-hop" key={travelling}><ClubSheep mood={travelling!==null?'happy':'curious'} gesture={travelling!==null?'celebrate':'peek'} eventKey={position}/></div>
+    <div class={'club-map-traveller'+(travelling!==null?' is-hopping':'')} style={{left:sheepX+'%',top:sheepY+'%'}} data-map-travelling={travelling!==null}>
+      <div class="club-map-hop" key={travelling}><ClubSheep mood={travelling!==null?'happy':'curious'} gesture={travelling!==null?'celebrate':'peek'} eventKey={position} interactive={travelling===null}/></div>
       <span class="club-map-sheep-name">Salomäh</span>
     </div>
     <span class="club-map-sr" role="status">{travelling!==null?'Salomäh hüpft zu „'+CLUB_MAP_PLACES[CLUB_STATIONS[travelling].id].name+'“.':''}</span>
