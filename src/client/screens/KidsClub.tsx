@@ -26,7 +26,7 @@ const MODE_SAVE=CLUB_STORAGE.mode;
 type ClubModal = 'menu'|'album'|'help'|'restart'|'reset-all'|'hint'|'story'|'insight'|null;
 export function KidsClubPage() {
   const tablet=useClubTablet(),[storyPage,setStoryPage]=useState(0);
-  const mapPageSize=tablet.active?tablet.pageSize:tablet.columns===2?4:12;
+  const mapPageSize=tablet.active?tablet.pageSize:tablet.columns===2?4:6;
   const storyRange=clubPage(CLUB_STATIONS.length,storyPage,mapPageSize);
   const [mode,setMode]=useState<ClubMode>(()=>{try{const requested=new URLSearchParams(window.location.search).get('mode');if(requested==='puzzle'||requested==='quiz'||requested==='paint')return requested;const saved=localStorage.getItem(MODE_SAVE);return saved==='puzzle'||saved==='paint'?saved:'quiz';}catch{return 'quiz';}});
   const [home,setHome]=useState(()=>{try{return !['quiz','puzzle','paint'].includes(new URLSearchParams(window.location.search).get('mode')??'');}catch{return true;}});
@@ -122,7 +122,7 @@ export function KidsClubPage() {
 
       {(freePlay&&!singleStory||!freePlay&&game.phase==='map')&&<section class="club-story-gallery club-adventure-selection" aria-label="Geschichte wählen">
         <div class="club-gallery-top"><div class="club-gallery-heading"><ClubModePicker mode={mode} onChange={changeMode}/><h1 ref={heading} tabIndex={-1}>{freePlay?'Welche Geschichte wählst du?':'Deine Abenteuerkarte'}</h1></div>
-          <ClubCompanion state="choose" text="Wohin geht’s heute? Tippe auf einen Ort. Ich hüpfe mit!" hero/>
+          <ClubCompanion state="choose" text="Tippe auf ein gelbes Schild. Ich komme mit!" hero/>
         </div>
         <div class="club-gallery-options">
           <fieldset class="club-level club-story-levels"><legend>Wie möchtest du rätseln?</legend>{(['discover','detective'] as const).map(level=><button key={level} class={currentLevel===level?'is-selected':''} aria-pressed={currentLevel===level} onClick={()=>changeLevel(level)}><Icon name={level==='discover'?'search':'star'}/><b>{level==='discover'?'Einfach':'Knifflig'}</b></button>)}</fieldset>

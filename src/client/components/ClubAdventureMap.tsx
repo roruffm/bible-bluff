@@ -1,12 +1,35 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { CLUB_STATIONS } from '../../shared/kids-club';
-import { CLUB_MAP_PLACES, clubMapLayout } from '../../shared/kids-club-map';
-import { ClubPuzzlePicture } from './ClubPuzzlePicture';
+import { CLUB_MAP_PLACES, clubMapLayout, clubMapSprite, type ClubMapNode, type ClubMapLand } from '../../shared/kids-club-map';
 import { ClubSheep } from './ClubSheep';
 import { Icon, Stars } from './KidsClubUi';
 import '../screens/club-adventure-map.css';
 
-/** Illustrated story selection. The short hop is cancelled when leaving the map. */
+/** Scenery is softer than the outlined story figures and gold play signs. */
+function PlaceScenery({node,land,rows}:{node:ClubMapNode;land:ClubMapLand;rows:number}){
+  const scale=rows>2?.66:rows===1?.85:1;
+  return <g transform={`translate(${node.x*10} ${node.y*7}) scale(${scale})`} stroke-linejoin="round" stroke-linecap="round">
+    {land==='water'?<><ellipse cx="0" cy="60" rx="173" ry="70" fill="#add9eb"/><g fill="none" stroke="#e9f8fa" stroke-width="6"><path d="M-157 73q17 8 34 0m-9 24q17 8 34 0M73 80q18 8 36 0m8-31q17 8 34 0"/></g></>
+    :land==='cave'?<>
+      <path d="M-206 120Q-194 22-152-46Q-126-113-77-120Q-46-178 5-153Q73-183 111-120Q175-86 204 120Z" fill="#e6cab2" stroke="#a99b8d" stroke-width="5"/>
+      <path d="M-182 52Q-133-18-71-9Q-41-91 29-78Q71-24 137-34L183 82M-115-99l12 61m146-114 24 49m-214 40 43 23" fill="none" stroke="#bbab99" stroke-width="4"/>
+      <path d="M-112 120V25Q-105-91-9-98Q93-99 110 25V120Z" fill="#6e6a76" stroke="#a99b8d" stroke-width="5"/>
+      <path d="M-178 120q23-47 51 0m247 0q25-52 53 0" fill="#b5cea4" stroke="#92ad89" stroke-width="3"/>
+    </>:land==='tree'?<>
+      <path d="M-26 128-18-67H24L38 128Z" fill="#c79e7c" stroke="#a68e7e" stroke-width="5"/>
+      <path d="M-165-8Q-190-79-118-99Q-117-171-44-146Q0-204 48-148Q129-169 141-99Q211-66 169-7Q104 27 61-1Q1 35-58 2Q-115 30-165-8Z" fill="#b7d59b" stroke="#95b78d" stroke-width="5"/>
+      <path d="M-63 40 16 66 90 19" fill="none" stroke="#c79e7c" stroke-width="15"/>
+    </>:land==='stable'?<>
+      <path d="M-155 108V-81H155v189" fill="#eee1bb" stroke="#b5a58b" stroke-width="6"/><path d="m-184-73 184-102 184 102Z" fill="#d5b392" stroke="#b5a58b" stroke-width="6"/>
+      <path d="M-119-62v168M119-62v168M-150-81l119 99m181-99L31 18" fill="none" stroke="#c3aa82" stroke-width="13"/>
+      <path d="m0-128 8 18 19 3-14 14 3 19-16-9-16 9 3-19-14-14 19-3Z" fill="#f1d77d" stroke="#c3ad76" stroke-width="3"/>
+    </>:land==='village'?<>
+      <path d="M-166 120V-114h332v234Z" fill="#e8d5b1" stroke="#b3a28c" stroke-width="5"/><path d="M-185-111h370v30h-370Z" fill="#cfb38e" stroke="#b3a28c" stroke-width="4"/>
+      <path d="M-120 120V23q0-60 54-60t54 60v97" fill="#bda78e"/><rect x="55" y="-35" width="64" height="59" rx="7" fill="#aecddb" stroke="#b3a28c" stroke-width="4"/>
+    </>:<><ellipse cx="0" cy="86" rx="153" ry="34" fill="#b7d7a2"/><path d="M-145 105q-32-53-48-2m319 0q25-59 49-7" fill="#c8dcb3" stroke="#9db891" stroke-width="4"/></>}
+  </g>;
+}
+
 export function ClubAdventureMap({start,end,columns,stars,current=0,onChoose,onTravel}:{
   start:number;end:number;columns:number;stars:readonly number[];current?:number;onChoose:(story:number)=>void;onTravel:()=>void;
 }){
@@ -18,59 +41,53 @@ export function ClubAdventureMap({start,end,columns,stars,current=0,onChoose,onT
     return()=>{clearTimeout(timer.current);pending.current=false;};
   },[start,end,columns,current]);
   const nodes=clubMapLayout(start,end,columns),rows=Math.max(1,Math.ceil(nodes.length/columns));
-  const location=nodes.find(node=>node.index===position)??nodes[0];
+  const location=nodes.find(node=>node.index===position)??nodes[0],wide=columns===3&&nodes.length===6;
+  const hasWater=nodes.some(node=>CLUB_MAP_PLACES[CLUB_STATIONS[node.index].id].land==='water');
   const route=nodes.map((node,i)=>{
-    if(!i)return `M ${node.x*10} ${node.y*10}`;
-    const previous=nodes[i-1];
-    return `C ${previous.x*10} ${(previous.y+8)*10}, ${node.x*10} ${(node.y+8)*10}, ${node.x*10} ${node.y*10}`;
+    const x=node.signX*10,y=Math.min(94,node.signY-4)*7;
+    if(!i)return `M ${x} ${y}`;
+    const p=nodes[i-1];return `C ${p.signX*10} ${(p.signY-12)*7} ${x} ${(node.signY-12)*7} ${x} ${y}`;
   }).join(' ');
   function visit(index:number){
     if(pending.current)return;
-    pending.current=true;
-    onTravel();
+    pending.current=true;onTravel();
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){choose.current(index);return;}
     setPosition(index);setTravelling(index);
-    timer.current=setTimeout(()=>{pending.current=false;choose.current(index);},950);
+    timer.current=setTimeout(()=>{pending.current=false;choose.current(index);},1050);
   }
   if(!location)return null;
-  return <div class={'club-map'+(travelling!==null?' is-travelling':'')} style={{'--map-columns':columns,'--map-rows':rows}} aria-label="Abenteuerkarte">
-    <svg class="club-map-landscape" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="club-map-ground" x2="0" y2="1"><stop stop-color="#e1f1d0"/><stop offset="1" stop-color="#c6e4b7"/></linearGradient>
-        <linearGradient id="club-map-water" x2="1" y2="1"><stop stop-color="#8fd2db"/><stop offset="1" stop-color="#62b6c8"/></linearGradient>
-        <g id="club-map-tree"><path d="M0 4v38" stroke="#99714c" stroke-width="8" stroke-linecap="round"/><path d="M-23 6Q-37-15-16-29Q-17-55 7-47Q30-52 28-29Q51-5 25 10Z" fill="#74a77e" stroke="#588870" stroke-width="3"/><path d="M-10-28q-8 9-4 18" fill="none" stroke="#a1c690" stroke-width="5" stroke-linecap="round"/></g>
-      </defs>
-      <rect width="1000" height="800" rx="34" fill="url(#club-map-ground)"/>
-      <path d="M0 95Q170-15 350 82T710 75T1000 56V0H0Z" fill="#d3e6cf"/>
-      <path d="m28 91 89-79 84 80 67-55 89 73" fill="#b1cebd" stroke="#9dbcae" stroke-width="3" stroke-linejoin="round"/>
-      <path d="m88 39 29-27 30 29-21-5-12 8-11-8Z" fill="#f7faf0"/>
-      <path d="M0 210Q160 135 277 213T575 218T1000 175V401Q774 299 569 354T166 347T0 400Z" fill="#cfe7bc"/>
-      <path d="M1000 230Q862 311 939 429T872 609T1000 800" fill="none" stroke="#bee3d7" stroke-width="120"/>
-      <path d="M1000 230Q862 311 939 429T872 609T1000 800" fill="none" stroke="url(#club-map-water)" stroke-width="91"/>
-      <path d="m938 366 25-2m-42 14 29-2m-15 192 22-4m-48 18 27-4" stroke="#d7f0e9" stroke-width="5" stroke-linecap="round"/>
-      <path d="M0 686Q210 557 413 674T777 690T1000 733V800H0Z" fill="#acd09f" opacity=".55"/>
-      <g opacity=".9"><use href="#club-map-tree" x="46" y="170"/><use href="#club-map-tree" x="956" y="169"/><use href="#club-map-tree" x="52" y="506"/><use href="#club-map-tree" x="85" y="536"/><use href="#club-map-tree" x="811" y="751"/><use href="#club-map-tree" x="773" y="768"/></g>
-      <g fill="#f5cb73" stroke="#73866b" stroke-width="2"><path d="M413 58V27l22-12 23 12v31Z"/><path d="m407 29 28-20 29 20" fill="#d99a7c"/><path d="M426 58V41q9-9 18 0v17" fill="#b28a60"/></g>
-      <g fill="#f9f8e9" opacity=".9"><path d="M676 44q-16-19 2-28 2-22 21-12 18-10 23 9 23 0 20 20Z"/><path d="M870 74q-14-17 2-25 2-19 19-10 16-9 20 8 20 0 18 17Z"/></g>
-      <g stroke="#6e9a73" stroke-width="3" stroke-linecap="round"><path d="m36 694 4-9 4 9m700-567 4-9 4 9m-45 588 4-9 4 9m-510 44 4-9 4 9"/></g>
-      <g fill="#f7e6a0"><circle cx="68" cy="724" r="5"/><circle cx="80" cy="717" r="4"/><circle cx="836" cy="106" r="5"/><circle cx="849" cy="112" r="4"/><circle cx="694" cy="738" r="5"/></g>
+  const sheepX=travelling===null?(wide?37:columns===3?34:50):location.signX+(location.signX>50?-10:10);
+  const sheepY=travelling===null?(wide?71:rows>=3?38:rows===2?58:60):Math.min(88,location.signY-12);
+  return <div class={'club-map'+(wide?' is-wide-world':'')+(travelling!==null?' is-travelling':'')} style={{'--map-columns':columns,'--map-rows':rows}} aria-label="Abenteuerkarte">
+    <svg class="club-map-landscape" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="1000" height="700" fill="#d8e9c2"/><path d="M0 0h1000v117Q776 47 574 121T0 85Z" fill="#c6e7ee"/>
+      <path d="M0 76Q132-12 256 73T525 79T789 57T1000 93V163Q773 95 566 174T0 143Z" fill="#bdd5b2" stroke="#a6c4a0" stroke-width="3"/>
+      <path d="M0 211Q112 104 239 174T472 194T755 144T1000 184V343Q809 248 611 302T259 323T0 357Z" fill="#cce1b6"/>
+      <path d="M0 130Q89 136 151 215Q213 255 273 284Q379 307 306 393Q273 469 365 506Q526 536 626 545Q782 509 1000 563V700H0Z" fill={hasWater?'#add9eb':'#d0e3b8'} stroke={hasWater?'#a2cbd8':'#bfd5ac'} stroke-width="4"/>
+      <path d={route} fill="none" stroke="#cfbd92" stroke-width="43" stroke-linecap="round"/><path d={route} fill="none" stroke="#f8e9bd" stroke-width="36" stroke-linecap="round"/>
+      <g fill="#f6fbf2" stroke="#afcbd0" stroke-width="3"><path d="M70 53q-18-23 5-30 6-29 31-15 24-13 30 12 26 0 26 25Z"/><path d="M819 43q-13-19 6-24 7-22 26-9 20-9 25 12 20 0 19 21Z"/></g>
+      {hasWater&&<g fill="none" stroke="#d5edf3" stroke-width="5" stroke-linecap="round"><path d="M27 358q14 6 28 0m-19 28q14 6 28 0M75 558q19 8 38 0m352 63q19 8 38 0m303 24q19 8 38 0"/></g>}
+      <g fill="#bdcdbb" stroke="#a8b8aa" stroke-width="3"><path d="M346 592q-22-52-46 0Zm334 12q-23-54-47 0ZM49 168q-17-35-32 0Z"/></g>
+      <g fill="#f2e5ad"><circle cx="466" cy="103" r="5"/><circle cx="478" cy="108" r="4"/><circle cx="908" cy="481" r="5"/></g>
+      {nodes.map(node=><PlaceScenery key={node.index} node={node} land={CLUB_MAP_PLACES[CLUB_STATIONS[node.index].id].land} rows={rows}/>)}
     </svg>
-    <span class="club-map-caption" aria-hidden="true">Eine Welt voller Geschichten</span>
-    <svg class="club-map-trail" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d={route} fill="none" stroke="#b59d70" stroke-width="25" stroke-linecap="round"/><path d={route} fill="none" stroke="#f7e5b7" stroke-width="19" stroke-linecap="round"/><path d={route} fill="none" stroke="#caaf7c" stroke-width="2" stroke-dasharray="3 9"/></svg>
     {nodes.map(node=>{
-      const story=CLUB_STATIONS[node.index],place=CLUB_MAP_PLACES[story.id],earned=stars[node.index]??0;
-      return <button key={story.id} type="button" class={'club-story-card club-map-place land-'+place.land+(earned?' is-collected':'')+(location.index===node.index?' is-current':'')}
-        style={{left:node.x+'%',top:node.y+'%'}} data-map-story={story.id} onClick={()=>visit(node.index)}
-        aria-label={story.title} aria-describedby={'club-map-status-'+story.id} aria-current={location.index===node.index?'location':undefined} aria-disabled={travelling!==null}>
-        <span class="club-map-place-art"><ClubPuzzlePicture storyId={story.id}/></span>
-        <span class="club-map-place-name">{place.name}</span><b>{story.title}</b>
-        <span id={'club-map-status-'+story.id} class="club-map-place-status">{earned?<><Icon name="check"/><span class="club-map-discovered">Entdeckt</span><Stars count={earned}/></>:<span>Hier entdecken</span>}</span>
-      </button>;
+      const story=CLUB_STATIONS[node.index],place=CLUB_MAP_PLACES[story.id],earned=stars[node.index]??0,sprite=clubMapSprite(node.index),selected=travelling===node.index;
+      return <div class={'club-map-stop'+(selected?' is-selected':'')} key={story.id} data-map-stop={story.id}>
+        <div class="club-map-scene" style={{left:node.x+'%',top:node.y+'%'}} aria-hidden="true"><div class="club-map-scene-art" style={{backgroundImage:`url(${sprite.src})`,backgroundPosition:`${sprite.column*50}% ${sprite.row*100}%`}}/></div>
+        <button type="button" class={'club-story-card club-map-place'+(earned?' is-collected':'')+(selected?' is-selected':'')}
+          style={{left:node.signX+'%',top:`min(${node.signY}%, calc(100% - 48px))`}} data-map-story={story.id} onClick={()=>visit(node.index)}
+          aria-label={story.title} aria-describedby={'club-map-status-'+story.id} aria-disabled={travelling!==null}>
+          <span class="club-map-play" aria-hidden="true"><Icon name="play"/></span><b>{place.name}</b>
+          {earned>0&&<span class="club-map-completed" aria-hidden="true"><Icon name="check"/></span>}
+          <span id={'club-map-status-'+story.id} class="club-map-place-status">{earned?<><span class="club-map-sr">Bereits entdeckt. Erneut spielen. </span><Stars count={earned}/></>:<span class="club-map-sr">Geschichte spielen</span>}</span>
+        </button>
+      </div>;
     })}
-    <div class={'club-map-traveller'+(travelling!==null?' is-hopping':'')} style={{left:location.x+'%',top:(location.y-27/rows)+'%'}} aria-hidden="true" data-map-travelling={travelling!==null}>
+    <div class={'club-map-traveller'+(travelling!==null?' is-hopping':'')} style={{left:sheepX+'%',top:sheepY+'%'}} aria-hidden="true" data-map-travelling={travelling!==null}>
       <div class="club-map-hop" key={travelling}><ClubSheep mood={travelling!==null?'happy':'curious'} gesture={travelling!==null?'celebrate':'peek'} eventKey={position}/></div>
       <span class="club-map-sheep-name">Salomäh</span>
     </div>
-    <span class="club-map-live" role="status">{travelling!==null?'Salomäh hüpft zu „'+CLUB_MAP_PLACES[CLUB_STATIONS[travelling].id].name+'“.':''}</span>
+    <span class="club-map-sr" role="status">{travelling!==null?'Salomäh hüpft zu „'+CLUB_MAP_PLACES[CLUB_STATIONS[travelling].id].name+'“.':''}</span>
   </div>;
 }
