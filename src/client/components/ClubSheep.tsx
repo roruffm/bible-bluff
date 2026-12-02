@@ -11,9 +11,8 @@ const RIGHT_EAR='M 1104 407 L 1180 396 Q 1282 477 1385 581 Q 1455 711 1352 755 Q
 
 /** Plump pink legs, gently splayed toes and rounded hooves follow the story card.
  * The splay lives in the drawing so the existing hip animations stay independent. */
-function Leg({x,far=false,fore=false,step='a'}:{x:number;far?:boolean;fore?:boolean;step?:'a'|'b'}){
-  const half=far?28:34,left=x-half,right=x+half,floor=far?716:734;
-  const splay=far?(step==='a'?4:-4):(fore?12:-9);
+function Leg({x,floor,splay,far=false,fore=false,step='a'}:{x:number;floor:number;splay:number;far?:boolean;fore?:boolean;step?:'a'|'b'}){
+  const half=far?28:34,left=x-half,right=x+half;
   const toeLeft=left+splay,toeRight=right+splay;
   const pink=far?'#dcb4b6':'#efc8c5',hoof=far?'#876f7a':'#a1838c';
   const outline=`M ${left} 580 Q ${x} 572 ${right} 580
@@ -72,35 +71,43 @@ export function ClubSheep({mood='gentle',gesture,puzzlePiece=false,eventKey='',i
     data-sheep-mood={mood} data-sheep-gesture={gesture} data-sheep-variant={variant} data-sheep-pose="all-fours" data-sheep-ready={ready} data-sheep-touch={touch?.reaction}>
     <span class="club-sheep-shadow"/>
     {!ready&&<img class="club-sheep-fallback" src="/kids-club/club-sheep-v1.webp" width="720" height="660" alt="" decoding="async"/>}
-    <svg data-sheep-art class="club-sheep-picture" width="720" height="660" viewBox="-80 -205 1200 985" aria-hidden="true" focusable="false">
+    {/* The higher head needs room above and beside the figure at the peak of a leap. */}
+    <svg data-sheep-art class="club-sheep-picture" width="720" height="660" viewBox="-180 -550 1550 1380" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id={id+'-ear-left'}><path d={LEFT_EAR}/></clipPath>
         <clipPath id={id+'-ear-right'}><path d={RIGHT_EAR}/></clipPath>
         <clipPath id={id+'-eye-left'}><ellipse cx="720.6" cy="674.8" rx="93.2" ry="87.8"/></clipPath>
         <clipPath id={id+'-eye-right'}><ellipse cx="1057.3" cy="592.4" rx="77" ry="87.8"/></clipPath>
+        <clipPath id={id+'-curl'}><ellipse cx="870" cy="280" rx="135" ry="105"/></clipPath>
         <radialGradient id={id+'-pink-left'}><stop stop-color="#f3ced7"/><stop offset="1" stop-color="#f0c4d2"/></radialGradient>
         <radialGradient id={id+'-pink-right'}><stop stop-color="#f2c9d4"/><stop offset="1" stop-color="#efbfd0"/></radialGradient>
         <mask id={id+'-face'} maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
           <rect width="1536" height="1024" fill="white"/>
           <path d={LEFT_EAR} fill="black"/><path d={RIGHT_EAR} fill="black"/>
           <ellipse cx="720.6" cy="674.8" rx="92" ry="87" fill="black"/><ellipse cx="1057.3" cy="592.4" rx="76" ry="87" fill="black"/>
+          <ellipse cx="870" cy="280" rx="135" ry="105" fill="black"/>
         </mask>
         <filter id={id+'-ground-blur'}><feGaussianBlur stdDeviation="8"/></filter>
         <filter id={id+'-clean-alpha'}><feComponentTransfer><feFuncA type="linear" slope="1.34" intercept="-.3"/></feComponentTransfer></filter>
       </defs>
       <g class="club-sheep-stage" key={performanceKey}>
-      <ellipse class="club-sheep-ground-shadow" cx="490" cy="740" rx="240" ry="17" fill="#153e4b" opacity=".14" filter={'url(#'+id+'-ground-blur)'}/>
+      <ellipse class="club-sheep-ground-shadow" cx="480" cy="750" rx="240" ry="23" fill="#153e4b" opacity=".14" filter={'url(#'+id+'-ground-blur)'}/>
       <g class="club-sheep-hop">
         <g class="club-sheep-quadruped">
-        <Leg x={305} far step="a"/><Leg x={625} far step="b"/><Leg x={392} step="b"/><Leg x={700} fore step="a"/>
+        {/* Far feet sit behind the nearer pair, as in the three-quarter story card. */}
+        <Leg x={380} floor={705} splay={10} far step="a"/>
+        <Leg x={662} floor={730} splay={18} far step="b"/>
+        <Leg x={285} floor={730} splay={-23} step="b"/>
+        <Leg x={535} floor={748} splay={10} fore step="a"/>
         <g transform="translate(0 20)">
-        <g class="club-sheep-breathe"><svg data-sheep-art x="102.5" y="197" width="665" height="442" viewBox="226 171 1020 678" overflow="visible"><image href={BODY} width="1536" height="1024" filter={'url(#'+id+'-clean-alpha)'} onLoad={markBody} onError={fail}/></svg></g>
+        <g class="club-sheep-breathe"><svg data-sheep-art x="150" y="225" width="620" height="412" viewBox="226 171 1020 678" overflow="visible"><image href={BODY} width="1536" height="1024" filter={'url(#'+id+'-clean-alpha)'} onLoad={markBody} onError={fail}/></svg></g>
         <g class="club-sheep-touch-gaze"><g class="club-sheep-head-pose"><g class="club-sheep-head-idle">
-          <svg data-sheep-art x="436" y="147" width="530" height="389" viewBox="185 64 1227 901" overflow="visible">
+          <svg data-sheep-art x="395" y="-5" width="575" height="422" viewBox="185 64 1227 901" overflow="visible">
             <ellipse cx="720.6" cy="674.8" rx="94" ry="89" fill={'url(#'+id+'-pink-left)'}/>
             <ellipse cx="1057.3" cy="592.4" rx="78" ry="89" fill={'url(#'+id+'-pink-right)'}/>
+            <ellipse cx="870" cy="280" rx="136" ry="106" fill="#fff5e6"/>
             <image href={HEAD} width="1535" height="1024" mask={'url(#'+id+'-face)'} onLoad={markHead} onError={fail}/>
-            <g class="club-sheep-curl" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M840 163C814 127 835 77 875 82C925 87 927 142 892 145C863 148 853 115 874 108C889 103 900 117 893 124" stroke="#123947" stroke-width="28"/><path d="M840 163C814 127 835 77 875 82C925 87 927 142 892 145C863 148 853 115 874 108C889 103 900 117 893 124" stroke="#fff1db" stroke-width="17"/></g>
+            <g clip-path={'url(#'+id+'-curl)'}><g class="club-sheep-curl"><image href={HEAD} width="1535" height="1024"/></g></g>
             <g class="club-sheep-ear club-sheep-ear-left"><image href={HEAD} width="1535" height="1024" clip-path={'url(#'+id+'-ear-left)'}/></g>
             <g class="club-sheep-ear club-sheep-ear-right"><image href={HEAD} width="1535" height="1024" clip-path={'url(#'+id+'-ear-right)'}/></g>
             <g class="club-sheep-eye club-sheep-eye-left"><image href={HEAD} width="1535" height="1024" clip-path={'url(#'+id+'-eye-left)'}/></g>
@@ -112,10 +119,10 @@ export function ClubSheep({mood='gentle',gesture,puzzlePiece=false,eventKey='',i
         </g>
         </g>
       </g>
-      {puzzlePiece&&<svg data-sheep-art class="club-sheep-sniff-piece" x="795" y="490" width="130" height="130" viewBox="-12 -12 124 124"><path d="M23 18H43C33-3 67-3 57 18H78Q86 18 86 26V43C109 33 109 67 86 57V78Q86 86 78 86H58C68 109 34 109 44 86H23Q15 86 15 78V59C-8 69-8 35 15 45V26Q15 18 23 18Z" fill="#cbb5e8" stroke="#123947" stroke-width="6" stroke-linejoin="round"/><path d="M27 29H37M27 40V60" stroke="#f1e7fc" stroke-width="6" stroke-linecap="round"/></svg>}
+      {puzzlePiece&&<svg data-sheep-art class="club-sheep-sniff-piece" x="782" y="360" width="130" height="130" viewBox="-12 -12 124 124"><path d="M23 18H43C33-3 67-3 57 18H78Q86 18 86 26V43C109 33 109 67 86 57V78Q86 86 78 86H58C68 109 34 109 44 86H23Q15 86 15 78V59C-8 69-8 35 15 45V26Q15 18 23 18Z" fill="#cbb5e8" stroke="#123947" stroke-width="6" stroke-linejoin="round"/><path d="M27 29H37M27 40V60" stroke="#f1e7fc" stroke-width="6" stroke-linecap="round"/></svg>}
       <g class="club-sheep-sparks" fill="#e9b945"><path d="m 858 120 7 20 20 7-20 7-7 20-7-20-20-7 20-7Z"/><path d="m 174 233 6 15 15 6-15 6-6 15-6-15-15-6 15-6Z"/><path d="m 944 304 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path d="m 345 112 6 16 16 6-16 6-6 16-6-16-16-6 16-6Z" fill="#b59cda"/><path d="m 137 445 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#83b9aa"/></g>
-      <g class="club-sheep-dust" fill="#fff1db"><ellipse cx="306" cy="707" rx="25" ry="10"/><ellipse cx="718" cy="707" rx="28" ry="11"/></g>
-      <g class="club-sheep-sneeze-puff" fill="#f5faf3" stroke="#9ab4ac" stroke-width="3"><circle cx="929" cy="451" r="11"/><circle cx="969" cy="432" r="17"/><circle cx="1007" cy="459" r="13"/></g>
+      <g class="club-sheep-dust" fill="#fff1db"><ellipse cx="262" cy="738" rx="25" ry="10"/><ellipse cx="545" cy="756" rx="28" ry="11"/></g>
+      <g class="club-sheep-sneeze-puff" fill="#f5faf3" stroke="#9ab4ac" stroke-width="3"><circle cx="917" cy="321" r="11"/><circle cx="957" cy="302" r="17"/><circle cx="995" cy="329" r="13"/></g>
       <path class="club-sheep-heart" d="M275 260C247 224 220 269 275 301C330 269 303 224 275 260Z" fill="#eda5b7" stroke="#123947" stroke-width="5"/>
       </g>
     </svg>

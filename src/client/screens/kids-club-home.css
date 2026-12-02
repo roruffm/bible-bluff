@@ -78,6 +78,8 @@
   .club-home>h1{grid-column:1;grid-row:1;font-size:28px}
   .club .club-home>.club-companion{grid-column:1;grid-row:2;display:flex;flex-direction:row;align-items:center;gap:10px;height:auto;padding:10px 8px}
   .club:not(.club-tablet) .club-home>.club-companion .club-companion-figure{width:112px;height:150px;min-height:0;flex:0 0 112px}
+  /* Leave the lower part of the figure clear for the greeting, below all four hooves. */
+  .club .club-home>.club-companion .club-sheep-portrait{align-items:flex-start}
   .club .club-home>.club-companion .club-companion-bubble{width:auto;flex:1;padding:10px 8px;gap:6px}
   .club .club-home>.club-companion .club-companion-copy{font-size:17px}
   .club .club-home>.club-companion .club-companion-name{font-size:14px}
