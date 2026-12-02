@@ -122,7 +122,7 @@ export function KidsClubPage() {
 
       {(freePlay&&!singleStory||!freePlay&&game.phase==='map')&&<section class="club-story-gallery club-adventure-selection" aria-label="Geschichte wählen">
         <div class="club-gallery-top"><div class="club-gallery-heading"><ClubModePicker mode={mode} onChange={changeMode}/><h1 ref={heading} tabIndex={-1}>{freePlay?'Welche Geschichte wählst du?':'Deine Abenteuerkarte'}</h1></div>
-          <ClubCompanion state="choose" text="Tippe auf ein gelbes Schild. Ich komme mit!" hero/>
+          <ClubCompanion state="choose" text="Tippe auf ein gelbes Schild. Ich komme mit!" showFigure={false} hero/>
         </div>
         <div class="club-gallery-options">
           <fieldset class="club-level club-story-levels"><legend>Wie möchtest du rätseln?</legend>{(['discover','detective'] as const).map(level=><button key={level} class={currentLevel===level?'is-selected':''} aria-pressed={currentLevel===level} onClick={()=>changeLevel(level)}><Icon name={level==='discover'?'search':'star'}/><b>{level==='discover'?'Einfach':'Knifflig'}</b></button>)}</fieldset>
