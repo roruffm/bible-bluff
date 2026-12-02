@@ -13,7 +13,7 @@ export const CLUB_AUDIO_FILES:Readonly<Record<string,ClubAudioFile>> = {
   'club-greet-hello':{src:'/kids-club/audio/salomaeh/club-greet-hello-v1.mp3'},
   'club-question':{src:'/kids-club/audio/salomaeh/club-question-v1.mp3'},
   'club-choose-story':{src:'/kids-club/audio/salomaeh/club-choose-story-v1.mp3'},
-  'club-puzzle-choose':{src:'/kids-club/audio/salomaeh/club-puzzle-choose-v1.mp3'},
+  'club-puzzle-choose':{src:'/kids-club/audio/salomaeh/club-puzzle-choose-v2.mp3'},
   'club-paint-choose':{src:'/kids-club/audio/salomaeh/club-paint-choose-v2.mp3'},
   'club-paint-intro':{src:'/kids-club/audio/salomaeh/club-paint-intro-v1.mp3'},
   'club-puzzle-intro':{src:'/kids-club/audio/salomaeh/club-puzzle-intro-v1.mp3'},
