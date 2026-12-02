@@ -8,7 +8,7 @@
 .club-sheep-stage{transform-origin:500px 690px;transform:scale(1.3)}
 .club-sheep:not(.has-puppet) .club-sheep-stage *{animation-play-state:paused!important}
 .club-sheep-hop{transform-origin:500px 690px}
-.club-sheep-ground-shadow{transform-origin:490px 704px}
+.club-sheep-ground-shadow{transform-origin:490px 740px}
 .club-sheep-breathe{transform-origin:435px 575px;animation:sheep-breath 6.4s ease-in-out infinite}
 .club-sheep-head-pose,.club-sheep-head-idle{transform-origin:660px 468px}
 .club-sheep-head-idle{animation:sheep-idle 12.7s ease-in-out infinite}
