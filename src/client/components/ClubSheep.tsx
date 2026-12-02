@@ -9,14 +9,26 @@ const BODY='/kids-club/club-sheep-torso-v1.webp';
 const LEFT_EAR='M 543 567 L 557 646 Q 525 821 416 926 Q 284 1012 190 931 Q 139 836 224 748 Z';
 const RIGHT_EAR='M 1104 407 L 1180 396 Q 1282 477 1385 581 Q 1455 711 1352 755 Q 1241 784 1194 666 Z';
 
-/** Short cream legs and small rounded grey hooves match the sheep story card. */
+/** Plump pink legs, gently splayed toes and rounded hooves follow the story card.
+ * The splay lives in the drawing so the existing hip animations stay independent. */
 function Leg({x,far=false,fore=false,step='a'}:{x:number;far?:boolean;fore?:boolean;step?:'a'|'b'}){
-  const half=far?22:26,left=x-half,right=x+half,floor=far?684:696;
-  const cream=far?'#ede3ce':'#fff5df',hoof=far?'#918b9f':'#ada5b9';
-  return <g class={'club-sheep-leg'+(far?' is-far':'')} stroke="#123947" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+  const half=far?28:34,left=x-half,right=x+half,floor=far?716:734;
+  const splay=far?(step==='a'?4:-4):(fore?12:-9);
+  const toeLeft=left+splay,toeRight=right+splay;
+  const pink=far?'#dcb4b6':'#efc8c5',hoof=far?'#876f7a':'#a1838c';
+  const outline=`M ${left} 580 Q ${x} 572 ${right} 580
+    C ${right-3} 616 ${toeRight-3} ${floor-43} ${toeRight} ${floor-24}
+    Q ${toeRight+3} ${floor-3} ${x+splay+12} ${floor}
+    Q ${x+splay} ${floor+3} ${x+splay-12} ${floor}
+    Q ${toeLeft-3} ${floor-3} ${toeLeft} ${floor-24}
+    C ${toeLeft+2} ${floor-43} ${left+2} 616 ${left} 580 Z`;
+  return <g class={'club-sheep-leg'+(far?' is-far':'')} stroke="#123947" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
     <g class={'club-sheep-hoof-pose step-'+step+(fore?' is-fore':'')} style={{transformOrigin:`${x}px 594px`}}>
-    <path d={`M ${left} 582 Q ${x} 574 ${right} 582 L ${right-2} ${floor-16} Q ${right-2} ${floor} ${x+8} ${floor} H ${x-8} Q ${left+2} ${floor} ${left+2} ${floor-16} Z`} fill={cream}/>
-    <path d={`M ${left+2} ${floor-25} Q ${x} ${floor-18} ${right-2} ${floor-25} V ${floor-16} Q ${right-2} ${floor} ${x+8} ${floor} H ${x-8} Q ${left+2} ${floor} ${left+2} ${floor-16} Z`} fill={hoof}/>
+      <path d={outline} fill={pink}/>
+      <path d={`M ${toeLeft+1} ${floor-35} Q ${x+splay} ${floor-25} ${toeRight-1} ${floor-35}
+        L ${toeRight} ${floor-24} Q ${toeRight+3} ${floor-3} ${x+splay+12} ${floor}
+        Q ${x+splay} ${floor+3} ${x+splay-12} ${floor}
+        Q ${toeLeft-3} ${floor-3} ${toeLeft} ${floor-24} Z`} fill={hoof}/>
     </g>
   </g>;
 }
@@ -77,10 +89,10 @@ export function ClubSheep({mood='gentle',gesture,puzzlePiece=false,eventKey='',i
         <filter id={id+'-clean-alpha'}><feComponentTransfer><feFuncA type="linear" slope="1.34" intercept="-.3"/></feComponentTransfer></filter>
       </defs>
       <g class="club-sheep-stage" key={performanceKey}>
-      <ellipse class="club-sheep-ground-shadow" cx="490" cy="704" rx="240" ry="17" fill="#153e4b" opacity=".14" filter={'url(#'+id+'-ground-blur)'}/>
+      <ellipse class="club-sheep-ground-shadow" cx="490" cy="740" rx="240" ry="17" fill="#153e4b" opacity=".14" filter={'url(#'+id+'-ground-blur)'}/>
       <g class="club-sheep-hop">
         <g class="club-sheep-quadruped">
-        <Leg x={310} far step="a"/><Leg x={625} far step="b"/><Leg x={378} step="b"/><Leg x={700} fore step="a"/>
+        <Leg x={305} far step="a"/><Leg x={625} far step="b"/><Leg x={392} step="b"/><Leg x={700} fore step="a"/>
         <g transform="translate(0 20)">
         <g class="club-sheep-breathe"><svg data-sheep-art x="102.5" y="197" width="665" height="442" viewBox="226 171 1020 678" overflow="visible"><image href={BODY} width="1536" height="1024" filter={'url(#'+id+'-clean-alpha)'} onLoad={markBody} onError={fail}/></svg></g>
         <g class="club-sheep-touch-gaze"><g class="club-sheep-head-pose"><g class="club-sheep-head-idle">
