@@ -8,9 +8,9 @@
 .club-sheep-stage{transform-origin:500px 690px;transform:scale(1.3)}
 .club-sheep:not(.has-puppet) .club-sheep-stage *{animation-play-state:paused!important}
 .club-sheep-hop{transform-origin:500px 690px}
-.club-sheep-ground-shadow{transform-origin:490px 740px}
+.club-sheep-ground-shadow{transform-origin:480px 750px}
 .club-sheep-breathe{transform-origin:435px 575px;animation:sheep-breath 6.4s ease-in-out infinite}
-.club-sheep-head-pose,.club-sheep-head-idle{transform-origin:660px 468px}
+.club-sheep-head-pose,.club-sheep-head-idle{transform-origin:645px 360px}
 .club-sheep-head-idle{animation:sheep-idle 12.7s ease-in-out infinite}
 :is(.motion-1,.motion-4) .club-sheep-head-idle{animation-name:sheep-look-around;animation-duration:14.1s}
 .motion-2 .club-sheep-head-idle{animation-name:sheep-soft-nod;animation-duration:13.3s}
@@ -21,11 +21,11 @@
 .club-sheep-eye{animation:sheep-blink 7.3s ease-in-out infinite}
 .club-sheep-lids{opacity:0;animation:sheep-lids 7.3s ease-in-out infinite}
 .club-sheep-wink-lid,.club-sheep-sparks,.club-sheep-dust,.club-sheep-heart{opacity:0;pointer-events:none}
-.club-sheep-curl{transform-origin:850px 165px;transform:rotate(35deg)}
+.club-sheep-curl{transform-origin:870px 280px;transform:rotate(0deg)}
 .club-sheep-sparks path{transform-box:fill-box;transform-origin:center}
-.club-sheep-dust{transform-origin:510px 708px}
+.club-sheep-dust{transform-origin:480px 750px}
 .club-sheep-heart{transform-origin:275px 270px}
-.club-sheep-sniff-piece{transform-origin:860px 550px;animation:sheep-piece-wiggle 2.8s ease-in-out both}
+.club-sheep-sniff-piece{transform-origin:847px 420px;animation:sheep-piece-wiggle 2.8s ease-in-out both}
 
 /* Distinct one-shot performances. Nothing bounces continuously while a child reads. */
 .gesture-hello .club-sheep-hop{animation:sheep-arrival 3s cubic-bezier(.3,.02,.28,1) both}
@@ -95,7 +95,7 @@
 .sheep-cozy .club-sheep-breathe{animation:sheep-cozy-breath 6.4s ease-in-out infinite}
 .sheep-cozy .club-sheep-leg{transform-origin:500px 690px;transform:scaleY(.65)}
 .sheep-cozy .club-sheep-head-pose{animation:sheep-cozy-settle 1.6s ease-out both}
-.sheep-cozy .club-sheep-curl{transform:rotate(55deg)}
+.sheep-cozy .club-sheep-curl{transform:rotate(0deg)}
 .club-companion.is-speaking .club-sheep-head-idle{animation:sheep-speaking-nod 2.4s ease-in-out infinite}
 
 /* A separate hit area keeps greeting taps reliable while the artwork moves. */
@@ -161,7 +161,7 @@
 @keyframes sheep-star-pop{0%{transform:scale(.3) rotate(-30deg)}42%{transform:scale(1.5) rotate(12deg)}75%{transform:scale(.9) rotate(-8deg)}100%{transform:scale(1.1)}}
 @keyframes sheep-landing-puff{0%{opacity:0;transform:scaleX(.4)}18%{opacity:.7}100%{opacity:0;transform:translateY(-13px) scale(1.55,1.15)}}
 @keyframes sheep-heart-float{0%,100%{opacity:0;transform:translateY(10px) scale(.6)}25%,60%{opacity:1;transform:translateY(-18px) scale(1.05)}85%{opacity:.4;transform:translateY(-40px) scale(.9)}}
-@keyframes sheep-curl-pop{0%{transform:rotate(35deg)}23%{transform:translateY(-37px) rotate(-23deg)}43%{transform:translateY(-9px) rotate(15deg)}64%{transform:translateY(-26px) rotate(-17deg)}82%{transform:translateY(-11px) rotate(1deg)}100%{transform:translateY(-16px) rotate(-8deg)}}
+@keyframes sheep-curl-pop{0%,100%{transform:rotate(0deg)}23%{transform:rotate(-9deg)}43%{transform:rotate(6deg)}64%{transform:rotate(-5deg)}82%{transform:rotate(2deg)}}
 @keyframes sheep-cozy-settle{from{transform:none}to{transform:translate(-12px,36px) rotate(-3deg)}}
 @keyframes sheep-cozy-breath{0%,100%{transform:translateY(38px) scale(1)}50%{transform:translateY(40px) scale(1.004,1.008)}}
 @keyframes sheep-speaking-nod{0%,100%{transform:none}28%{transform:translateY(3px) rotate(1deg)}60%{transform:translateY(-3px) rotate(-1.3deg)}80%{transform:rotate(.5deg)}}
@@ -239,7 +239,7 @@
   .club-sheep *{animation:none!important;transition:none!important}
   .club-sheep-eye{transform:none}
   .club-sheep-lids,.club-sheep-wink-lid,.club-sheep-sparks,.club-sheep-dust,.club-sheep-heart{opacity:0}
-  :is(.sheep-happy,.sheep-proud,.sheep-playful) .club-sheep-curl{transform:translateY(-16px) rotate(-8deg)}
+  :is(.sheep-happy,.sheep-proud,.sheep-playful) .club-sheep-curl{transform:rotate(0deg)}
   .sheep-cozy .club-sheep-breathe{transform:translateY(38px)}
   .sheep-cozy .club-sheep-head-pose{transform:translate(-12px,36px) rotate(-3deg)}
 }
@@ -249,8 +249,8 @@
 .club .club-sheep>button.club-sheep-touch:hover,.club .club-sheep>button.club-sheep-touch:active{background:transparent;box-shadow:none;transform:none}
 .club .club-sheep>button.club-sheep-touch:focus-visible{outline:3px solid #7756a9;outline-offset:3px}
 .club-sheep-touch-status{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
-.club-sheep-sneeze-puff{opacity:0;pointer-events:none;transform-origin:925px 450px}
-.club-sheep-touch-gaze{transform-origin:660px 468px}
+.club-sheep-sneeze-puff{opacity:0;pointer-events:none;transform-origin:913px 320px}
+.club-sheep-touch-gaze{transform-origin:645px 360px}
 /* An old arrival/celebration does not start over when a touch reaction finishes. */
 .club .club-sheep.has-been-petted :is(.club-sheep-hop,.club-sheep-head-pose,.club-sheep-hoof-pose,.club-sheep-ground-shadow,.club-sheep-sparks,.club-sheep-dust,.club-sheep-heart){animation:none}
 .club .club-sheep.has-been-petted .club-sheep-sparks>path{animation:none}
