@@ -6,6 +6,7 @@ import { ClubDialog, ClubModePicker, ClubPageControls, Icon, Stars, type ClubMod
 import { KidsClubPuzzle } from './KidsClubPuzzle';
 import { KidsClubPaint } from './KidsClubPaint';
 import { KidsClubHome } from './KidsClubHome';
+import { ClubAdventureMap } from '../components/ClubAdventureMap';
 import { ClubPicture } from '../components/ClubPicture';
 import { ClubPuzzlePicture as ClubStoryPicture } from '../components/ClubPuzzlePicture';
 import { ClubCompanion } from '../components/ClubCompanion';
@@ -25,7 +26,8 @@ const MODE_SAVE=CLUB_STORAGE.mode;
 type ClubModal = 'menu'|'album'|'help'|'restart'|'reset-all'|'hint'|'story'|'insight'|null;
 export function KidsClubPage() {
   const tablet=useClubTablet(),[storyPage,setStoryPage]=useState(0);
-  const storyRange=clubPage(CLUB_STATIONS.length,storyPage,tablet.pageSize);
+  const mapPageSize=tablet.active?tablet.pageSize:tablet.columns===2?4:6;
+  const storyRange=clubPage(CLUB_STATIONS.length,storyPage,mapPageSize);
   const [mode,setMode]=useState<ClubMode>(()=>{try{const requested=new URLSearchParams(window.location.search).get('mode');if(requested==='puzzle'||requested==='quiz'||requested==='paint')return requested;const saved=localStorage.getItem(MODE_SAVE);return saved==='puzzle'||saved==='paint'?saved:'quiz';}catch{return 'quiz';}});
   const [home,setHome]=useState(()=>{try{return !['quiz','puzzle','paint'].includes(new URLSearchParams(window.location.search).get('mode')??'');}catch{return true;}});
   const [galleryRequest,setGalleryRequest]=useState(0),[childRound,setChildRound]=useState(0);
@@ -58,8 +60,8 @@ export function KidsClubPage() {
     if(index!==riddle.correct){setReaction('retry');sayLine('retry');}
   }
   function chooseStories(){stopVoice();setAudioError('');setStories(g=>updateClubStories(g,{type:'gallery'}));setModal(null);setStarted(true);}
-  function continueJourney(){stopVoice();setAudioError('');setStories(g=>updateClubStories(g,{type:'journey'}));setModal(null);setStarted(true);}
-  function chooseStory(story:number){stopVoice();setAudioError('');setStories(g=>updateClubStories(g,{type:'start',story}));setStarted(true);}
+  function continueJourney(){setStoryPage(Math.floor(Math.min(journey.step,stationCount-1)/mapPageSize));stopVoice();setAudioError('');setStories(g=>updateClubStories(g,{type:'journey'}));setModal(null);setStarted(true);}
+  function chooseStory(story:number){stopVoice();setAudioError('');setStories(g=>updateClubStories(g.level===currentLevel?g:updateClubStories(g,{type:'level',level:currentLevel}),{type:'start',story}));setStarted(true);}
   function nextRiddle(){if(singleStory){chooseStories();return;}setStarted(true);setJourney(g=>{const next=updateClubGame(g,{type:'next'});return next.phase==='map'?updateClubGame(next,{type:'start'}):next;});}
   function pause(){if(freePlay){chooseStories();return;}stopVoice();setAudioError('');setJourney(g=>g.phase==='reveal'?updateClubGame(g,{type:'next'}):g.phase==='question'?{...g,phase:'map'}:g);setModal(null);}
   function restart(level:ClubLevel){stopVoice();setAudioError('');setJourney(freshClubGame(level));setStories(g=>updateClubStories(g,{type:'journey'}));setModal(null);setStarted(true);}
@@ -115,35 +117,24 @@ export function KidsClubPage() {
       <div class="club-header-actions">{speaking&&<button class="club-menu-button club-header-stop" onClick={stopVoice} aria-label="Vorlesen stoppen"><Icon name="stop"/><span class="club-stop-label">Stopp</span></button>}<nav class="club-global-nav" aria-label="Spielnavigation"><button class="club-menu-button" onClick={goHome} aria-current={home?'page':undefined}><Icon name="home"/><span>Start</span></button><button class="club-menu-button" onClick={goToSelection} disabled={home}><Icon name="book"/><span>Zur Auswahl</span></button><button class="club-menu-button" onClick={()=>setModal('help')} aria-haspopup="dialog"><Icon name="help"/><span>Hilfe</span></button><button class="club-menu-button" onClick={()=>setModal('menu')} aria-haspopup="dialog"><Icon name="menu"/><span>Menü</span></button></nav></div>
     </header>
     {home&&<KidsClubHome key={childRound} onSay={line=>sayLine(line)} onChoose={changeMode} heading={heading} speaking={speaking} canListen={audio.available([clubLineAudio('welcome')])} onListen={()=>speaking?stopVoice():sayLine('welcome',true)}/>}
-    {!home&&mode==='quiz'&&<main class="club-main">
+    {!home&&mode==='quiz'&&<main class={'club-main'+((freePlay&&!singleStory||!freePlay&&game.phase==='map')?' club-map-main':'')}>
       {!freePlay&&game.phase!=='finished'&&<div class="club-progress"><span>Geschichte {game.step+1} von {stationCount}</span><div role="progressbar" aria-label="Gesammelte Karten" aria-valuenow={collectedCount} aria-valuemin={0} aria-valuemax={stationCount}><span style={{width:(collectedCount/stationCount*100)+'%'}}/></div></div>}
 
-      {freePlay&&!singleStory&&<section class="club-story-gallery" aria-label="Geschichte wählen">
-        <div class="club-gallery-top"><div class="club-gallery-heading"><ClubModePicker mode={mode} onChange={changeMode}/><h1 ref={heading} tabIndex={-1}>Welche Geschichte wählst du?</h1></div>
-        <ClubCompanion onSay={line=>sayLine(line)} state="choose" text={CLUB_LINES.chooseStory} speaking={speaking} hero>{audio.available([clubLineAudio('chooseStory')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else sayLine('chooseStory',true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion></div>
+      {(freePlay&&!singleStory||!freePlay&&game.phase==='map')&&<section class="club-story-gallery club-adventure-selection" aria-label="Geschichte wählen">
+        <div class="club-gallery-top"><div class="club-gallery-heading"><ClubModePicker mode={mode} onChange={changeMode}/><h1 ref={heading} tabIndex={-1}>{freePlay?'Welche Geschichte wählst du?':'Deine Abenteuerkarte'}</h1></div>
+          <ClubCompanion state="choose" text="Tippe auf ein gelbes Schild. Ich komme mit!" showFigure={false} hero/>
+        </div>
         <div class="club-gallery-options">
-        <fieldset class="club-level club-story-levels"><legend>Wie möchtest du rätseln?</legend>{(['discover','detective'] as const).map(level=><button key={level} class={stories.level===level?'is-selected':''} aria-pressed={stories.level===level} onClick={()=>changeLevel(level)}><Icon name={level==='discover'?'search':'star'}/><b>{level==='discover'?'Einfach':'Knifflig'}</b></button>)}</fieldset>
-        <button class="club-secondary club-journey-link" onClick={continueJourney}><Icon name="home"/>{journey.step===0&&journey.phase==='map'?'Alle Geschichten der Reihe nach':'Zurück zu meiner Reise'}</button>
-        <p class="club-story-collection"><Icon name="book"/>{collectedCount} von {stationCount} Geschichten entdeckt</p></div>
-        <div class="club-story-grid" style={tablet.active?{gridTemplateRows:'repeat('+Math.ceil((storyRange.end-storyRange.start)/tablet.columns)+', minmax(0, 1fr))'}:undefined}>{CLUB_STATIONS.slice(storyRange.start,storyRange.end).map((s,offset)=>{const i=storyRange.start+offset;return <button key={s.id} class={'club-story-card'+(collectedStars[i]>0?' is-collected':'')} onClick={()=>chooseStory(i)}><ClubStoryPicture storyId={s.id}/><b>{s.title}</b>{collectedStars[i]>0?<span class="club-story-state"><Icon name="check"/>Entdeckt <Stars count={collectedStars[i]}/></span>:stories.boards[stories.level+':'+i]?<span class="club-story-state">Weiterrätseln</span>:null}</button>;})}</div>
-        {tablet.active&&<ClubPageControls {...storyRange} total={stationCount} label="Geschichten" onPage={page=>{stopVoice();setStoryPage(page);}}/>}
+          <fieldset class="club-level club-story-levels"><legend>Wie möchtest du rätseln?</legend>{(['discover','detective'] as const).map(level=><button key={level} class={currentLevel===level?'is-selected':''} aria-pressed={currentLevel===level} onClick={()=>changeLevel(level)}><Icon name={level==='discover'?'search':'star'}/><b>{level==='discover'?'Einfach':'Knifflig'}</b></button>)}</fieldset>
+          {freePlay?<button class="club-secondary club-journey-link" onClick={continueJourney}><Icon name="home"/>{journey.step===0&&journey.phase==='map'?'Alle Geschichten der Reihe nach':'Zurück zu meiner Reise'}</button>:<button class="club-secondary club-journey-link" onClick={chooseStories}><Icon name="book"/>Geschichte wählen</button>}
+          <p class="club-story-collection"><Icon name="book"/>{collectedCount} von {stationCount} Geschichten entdeckt</p>
+        </div>
+        <ClubAdventureMap start={storyRange.start} end={storyRange.end} columns={tablet.columns} stars={collectedStars} current={freePlay?stories.story??journey.step:journey.step} onChoose={chooseStory} onTravel={stopVoice}/>
+        <ClubPageControls {...storyRange} total={stationCount} label="Geschichten" onPage={page=>{stopVoice();setStoryPage(page);if(!tablet.active)document.querySelector('.club-map')?.scrollIntoView({block:'start',behavior:'instant'});}}/>
+        {!freePlay&&<div class="club-map-journey-actions"><button class="club-primary club-start" onClick={()=>act({type:'start'})}><Icon name="play"/>{game.step===0?'Los geht’s!':'Weiterspielen'}</button><button class="club-secondary" onClick={()=>setModal('album')}><Icon name="book"/>Meine Karten <span class="club-count">{game.stars.length}</span></button></div>}
       </section>}
 
       {singleStory&&<div class="club-story-toolbar"><span>{stories.level==='discover'?'Einfach':'Knifflig'}</span></div>}
-
-      {!freePlay&&game.phase==='map'&&<section class="club-welcome" aria-label="Dein Abenteuer">
-        <ClubModePicker mode={mode} onChange={changeMode}/><h1 ref={heading} tabIndex={-1}>{game.step===0?'Hallo, Bibelentdecker!':'Dein Abenteuer geht weiter!'}</h1>
-        <p class="club-welcome-intro">Wir entdecken die Bibel. Du tippst auf ein Bild.</p>
-        <div class="club-welcome-scene"><ClubCompanion onSay={line=>sayLine(line)} state="welcome" text={CLUB_LINES.welcome} speaking={speaking} hero>{audio.available([clubLineAudio('welcome')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else sayLine('welcome',true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion><div class="club-next-story"><ClubStoryPicture storyId={station.id}/><h2>{station.title}</h2></div></div>
-        <div class="club-welcome-actions">
-        <button class="club-primary club-start" onClick={()=>act({type:'start'})}><Icon name="play"/>{game.step===0?'Los geht’s!':'Weiterspielen'}</button>
-        <button class="club-secondary club-choose-story" onClick={chooseStories}><Icon name="book"/>Geschichte wählen</button>
-        <button class="club-secondary" onClick={()=>setModal('album')}><Icon name="book"/>Meine Karten <span class="club-count">{game.stars.length}</span></button>
-        </div>
-        <p class="club-no-rush">Du hast Zeit. Ich helfe dir!</p>
-        <div class="club-how"><span><Icon name="book"/><b>Entdecke Geschichten</b></span><span><Icon name="search"/><b>Tippe ein Bild an</b></span><span><Icon name="book"/><b>Sammle Karten</b></span></div>
-
-      </section>}
 
       {(!freePlay||singleStory)&&game.phase==='question'&&<section class="club-play" aria-label="Dein Bibelrätsel">
         <h1 ref={heading} tabIndex={-1}>{riddle.question}</h1>

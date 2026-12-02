@@ -1,0 +1,80 @@
+/* Terrain is decorative. Only the raised gold signs are controls. */
+.club .club-map{position:relative;isolation:isolate;container-type:size;flex:1;min-height:720px;width:100%;margin:0;border:3px solid #9db8a2;border-radius:28px;background:#d8e9c2;box-shadow:0 6px 0 #bacdb0;overflow:hidden}
+.club .club-map svg.club-map-landscape{position:absolute;inset:0;width:100%!important;height:100%!important;pointer-events:none;z-index:-1}
+.club-map-stop{display:contents}
+.club-map-scene{position:absolute;width:min(calc(90cqw / var(--map-columns)),calc(90cqh / var(--map-rows)));aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.is-wide-world .club-map-scene{width:min(30cqw,44cqh)}
+.club-map-scene-art{width:100%;height:100%;background-size:300% 200%;background-repeat:no-repeat;filter:none;transform-origin:50% 80%}
+.club-map-stop.is-selected .club-map-scene-art{animation:club-map-scene-glow 1.05s ease-out both}
+.club.club-mode-quiz .club-map button.club-map-place{position:absolute;z-index:2;display:grid;grid-template-columns:26px minmax(0,1fr);align-content:center;align-items:center;justify-content:center;transform:translate(-50%,-50%);width:calc(84% / var(--map-columns));min-height:54px;height:auto;margin:0;padding:10px 12px;gap:3px 8px;border:3px solid #173b4c;border-radius:18px;background:#ffdb58;color:#12324a;box-shadow:0 5px 0 #bf921f;line-height:1.12;text-align:center;transition:background .15s,filter .15s}
+.club.club-mode-quiz .is-wide-world button.club-map-place{width:24%}
+.club.club-mode-quiz .club-map button.club-map-place:hover{transform:translate(-50%,-50%);background:#ffe47b;filter:brightness(1.03)}
+.club.club-mode-quiz .club-map button.club-map-place:active,.club.club-mode-quiz .club-map button.club-map-place.is-selected{transform:translate(-50%,calc(-50% + 4px));box-shadow:0 1px 0 #bf921f,0 0 0 4px #fff3bd,0 0 24px #e8ba25;background:#ffdc5a}
+.club.club-mode-quiz .club-map button.club-map-place:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #326d75,0 5px 0 #bf921f}
+.club-map-place:before{content:'';position:absolute;z-index:-1;top:100%;left:calc(50% - 5px);height:13px;width:10px;background:#bd9c6c;border:2px solid #8e8067;border-top:0;border-radius:0 0 3px 3px}
+.club .club-map .club-map-place>b{font-size:clamp(17px,2cqw,25px);line-height:1.12;text-wrap:balance;grid-column:2}
+.club .club-map-play{grid-column:1;grid-row:1 / span 2;display:flex;align-items:center;justify-content:center}
+.club .club-map-play>svg{width:25px;height:25px;fill:currentColor;stroke-width:1}
+.club-map-place-status{grid-column:2;display:flex;align-items:center;justify-content:center;gap:3px}
+.club .club-map-place-status .club-stars{gap:2px;width:auto;filter:drop-shadow(0 1px 0 #fff6cf)}
+.club .club-map-place-status .club-stars svg{width:16px!important;height:16px!important}
+.club-map-completed{position:absolute;right:-10px;top:-12px;width:29px;height:29px;display:flex;align-items:center;justify-content:center;background:#438345;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #285c3e;color:white}
+.club .club-map-completed>svg{width:21px;height:21px;stroke-width:3}
+.club-map-traveller{position:absolute;width:min(16cqw,27cqh);aspect-ratio:1.1;transform:translate(-50%,-55%);pointer-events:none;z-index:3;transition:left .85s ease-in-out,top .85s ease-in-out}
+.club-map-traveller .club-sheep{width:100%;height:auto;max-width:none}
+.club-map-traveller .club-sheep-fallback{width:100%;height:auto}
+.club-map-sheep-name{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);padding:2px 8px;border:1px solid #ab9460;border-radius:10px;background:#fff4c9;font-size:13px;font-weight:800;line-height:1.2;color:#654f22}
+.club-map-traveller.is-hopping .club-map-hop{animation:club-map-bounce .28s ease-in-out 3}
+.club-map-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+.club .club-map-main{width:100%;max-width:1380px}
+.club .club-adventure-selection{width:100%;max-width:1280px;display:flex;flex-direction:column;gap:12px;text-align:center;margin:auto}
+.club .club-adventure-selection .club-gallery-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:20px}
+.club .club-adventure-selection .club-gallery-heading>.club-mode-picker{margin:0 auto 8px}
+.club .club-adventure-selection .club-gallery-top>.club-companion{margin:0;max-width:none}
+.club .club-adventure-selection .club-gallery-top .club-companion-figure{display:none}
+.club .club-adventure-selection .club-gallery-top .club-companion-bubble:before{display:none}
+.club .club-adventure-selection .club-gallery-top .club-companion-bubble{padding:10px 14px}
+.club .club-adventure-selection .club-gallery-top .club-companion-copy{font-size:18px}
+.club .club-adventure-selection .club-gallery-options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.club .club-adventure-selection .club-gallery-options>.club-level{margin:0;max-width:360px;flex:1}
+.club .club-adventure-selection .club-level legend{margin-bottom:5px;font-size:15px}
+.club .club-adventure-selection .club-level button{min-height:44px;padding:8px 12px;font-size:17px}
+.club .club-adventure-selection .club-gallery-options>.club-journey-link{margin:0;min-height:44px;font-size:16px;padding:8px 12px}
+.club .club-adventure-selection .club-story-collection{margin:0;font-size:15px}
+.club-map-journey-actions{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.club .club-map-journey-actions>button{min-height:44px;font-size:17px;padding:8px 16px}
+.club .club-adventure-selection .club-page-controls{flex:none}
+.club-tablet .club-adventure-selection{flex:1;min-height:0;gap:7px}
+.club-tablet .club-map{min-height:0}
+.club:not(.club-tablet) .club-map{height:720px;flex:none}
+.club-tablet .club-adventure-selection .club-gallery-heading>h1{font-size:27px}
+.club-tablet .club-adventure-selection .club-gallery-top .club-companion-copy{font-size:16px}
+.club-tablet .club-map .club-map-place>b{font-size:clamp(17px,2cqw,23px)}
+@keyframes club-map-bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22px) rotate(4deg)}}
+@keyframes club-map-scene-glow{0%{filter:drop-shadow(0 0 0 #f6cf51);transform:scale(1)}22%,70%{filter:drop-shadow(0 0 3px #fff9d6) drop-shadow(0 0 8px #f0bf29);transform:scale(1.035)}100%{filter:drop-shadow(0 0 4px #f0bf29);transform:scale(1)}}
+@media(max-height:700px) and (min-width:900px){
+  .club-tablet .club-adventure-selection{gap:6px}
+  .club-tablet .club-adventure-selection .club-gallery-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .club-tablet .club-adventure-selection .club-gallery-heading>h1{font-size:24px}
+  .club-tablet .club-adventure-selection .club-gallery-heading>.club-mode-picker{margin-bottom:4px}
+  .club-tablet .club-map .club-map-place{min-height:48px;padding:7px 10px}
+}
+@media(max-width:899px){
+  .club .club-adventure-selection .club-gallery-top{grid-template-columns:1fr;gap:8px}
+  .club .club-adventure-selection .club-gallery-top>.club-companion{display:none}
+  .club .club-adventure-selection .club-gallery-options{gap:8px}
+  .club .club-adventure-selection .club-gallery-options>.club-level{max-width:none;flex-basis:100%}
+  .club .club-adventure-selection .club-gallery-options>.club-journey-link{flex:1}
+  .club .club-adventure-selection .club-story-collection{flex:1;justify-content:center}
+}
+@media(max-width:599px){
+  .club .club-adventure-selection{gap:12px}
+  .club:not(.club-tablet) .club-adventure-selection .club-map{height:660px;min-height:660px;border-radius:22px}
+  .club.club-mode-quiz .club-map button.club-map-place{width:44%;padding:8px 7px;grid-template-columns:18px minmax(0,1fr);gap:3px 5px;min-height:52px;border-radius:15px}
+  .club .club-map .club-map-place>b{font-size:16px}
+  .club .club-map-play>svg{width:20px;height:20px}
+  .club-map-traveller{width:110px}
+  .club .club-adventure-selection .club-gallery-options>.club-journey-link{flex-basis:100%}
+  .club .club-adventure-selection .club-story-collection{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.club-map-traveller{transition:none}.club-map-traveller.is-hopping .club-map-hop,.club-map-stop.is-selected .club-map-scene-art{animation:none}}

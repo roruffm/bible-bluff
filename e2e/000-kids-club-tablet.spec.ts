@@ -23,7 +23,7 @@ async function galleryPages(page:Page,selector:string){
   const titles:string[]=[];
   for(let i=0;i<4;i++){
     await fits(page);
-    titles.push(...await page.locator(selector+' > b').allTextContents());
+    titles.push(...await page.locator(selector).evaluateAll(els=>els.map(el=>el.getAttribute('aria-label')||el.querySelector('b')!.textContent!)));
     const next=page.getByRole('button',{name:'Nächste Seite',exact:true});
     if(!await next.count()||await next.isDisabled())break;
     await next.click();
