@@ -13,20 +13,30 @@ function fire(audio:ClubClip,name:'onplaying'|'onended'|'onerror'|'ontimeupdate'
   handler?.call(audio,new Event(name.slice(2)));
 }
 describe('prepared Kids Club recordings',()=>{
-  it('registers only the nine supplied sheep recordings and leaves missing recordings silent',()=>{
-    expect(Object.keys(CLUB_AUDIO_FILES).sort()).toEqual(['club-welcome','club-greet-wool','club-greet-curious','club-greet-hello','club-question','club-puzzle-choose','club-paint-choose','club-paint-intro','club-puzzle-intro'].sort());
+  it('registers only the supplied sheep recordings and leaves missing recordings silent',()=>{
+    expect(Object.keys(CLUB_AUDIO_FILES).sort()).toEqual(['club-welcome','club-greet-wool','club-greet-curious','club-greet-hello','club-question','club-choose-story','club-puzzle-choose','club-paint-choose','club-paint-intro','club-puzzle-intro'].sort());
     for(const file of Object.values(CLUB_AUDIO_FILES)){
-      expect(file.src).toMatch(/^\/kids-club\/audio\/salomaeh\/club-[a-z-]+-v1\.mp3$/);
+      expect(file.src).toMatch(/^\/kids-club\/audio\/salomaeh\/club-[a-z-]+-v[1-9]\d*\.mp3$/);
       expect(existsSync(new URL('../src/client/public'+file.src,import.meta.url))).toBe(true);
     }
     expect(CLUB_LINES.welcome).toContain('dein Bibelschaf');
     const create=vi.fn(()=>clip());
     const player=new ClubAudioPlayer(vi.fn(),vi.fn(),undefined,create);
-    player.play(['club-choose-story','club-correct','club-choose-next','club-puzzle-done']);
+    player.play(['club-wait','club-correct','club-choose-next','club-puzzle-done']);
     expect(player.any).toBe(true);
     expect(create).not.toHaveBeenCalled();
     player.play(['club-welcome']);
     expect(create).toHaveBeenCalledWith('/kids-club/audio/salomaeh/club-welcome-v1.mp3');
+  });
+  it('plays the supplied story selection and replacement coloring-book recording',()=>{
+    const create=vi.fn(()=>clip());
+    const player=new ClubAudioPlayer(vi.fn(),vi.fn(),undefined,create);
+    player.play(['club-choose-story']);
+    expect(create).toHaveBeenLastCalledWith('/kids-club/audio/salomaeh/club-choose-story-v1.mp3');
+    const story=create.mock.results[0].value;
+    player.play(['club-paint-choose']);
+    expect(story.pause).toHaveBeenCalled();
+    expect(create).toHaveBeenLastCalledWith('/kids-club/audio/salomaeh/club-paint-choose-v2.mp3');
   });
   it('provides a unique filename and exact script for every companion line and question in both levels',()=>{
     expect(new Set(CLUB_AUDIO_CUES.map(c=>c.id)).size).toBe(CLUB_AUDIO_CUES.length);
