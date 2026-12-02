@@ -1,4 +1,5 @@
-import { useId, useState } from 'preact/hooks';
+import { useId, useRef, useState } from 'preact/hooks';
+import { ClubSheepUpright, UPRIGHT_SHEEP } from './ClubSheepUpright';
 
 export type SheepMood='welcome'|'curious'|'gentle'|'happy'|'listening'|'proud'|'playful'|'sniff'|'cozy';
 export type SheepGesture='hello'|'wave'|'giggle'|'peek'|'think'|'encourage'|'celebrate'|'dance'|'paint'|'listen'|'nod'|'sniff'|'rest';
@@ -22,15 +23,26 @@ function Leg({x,far=false,fore=false,step='a'}:{x:number;far?:boolean;fore?:bool
 /** The existing storybook artwork is articulated at the neck and ear roots.
  * Quiet idle stays grounded; short reactions use the reserved space around the figure. */
 export function ClubSheep({mood='gentle',gesture,puzzlePiece=false,eventKey=''}:{mood?:SheepMood;gesture?:SheepGesture;puzzlePiece?:boolean;eventKey?:string|number}) {
-  const id=useId(),[loaded,setLoaded]=useState(0),[failed,setFailed]=useState(false);
-  const ready=loaded===3&&!failed;
-  // Stable variation keeps repeated successes different without random renders or timers.
-  const variant=Array.from(String(eventKey)).reduce((n,c)=>(n*33+c.charCodeAt(0))%5,0);
+  const id=useId(),[loaded,setLoaded]=useState(0),[failed,setFailed]=useState(false),[uprightFailed,setUprightFailed]=useState(false);
+  const history=useRef({key:'',variant:0,previous:new Map<string,number>()});
+  const performanceKey=mood+':'+gesture+':'+eventKey;
+  if(history.current.key!==performanceKey){
+    const family=gesture??mood,previous=history.current.previous.get(family);
+    // A coprime step visits every one of twelve performances before repeating.
+    const seed=Array.from(String(eventKey)).reduce((n,c)=>(n*33+c.charCodeAt(0))%12,0);
+    history.current.variant=previous===undefined?seed:(previous+5)%12;
+    history.current.previous.set(family,history.current.variant);history.current.key=performanceKey;
+  }
+  const variant=history.current.variant;
+  const upright=!uprightFailed&&(gesture==='wave'||gesture==='hello'||((gesture==='celebrate'||gesture==='dance')&&[2,5,6,7,9,11].includes(variant))||(gesture==='encourage'&&variant>=8));
+  const ready=(loaded&3)===3&&(!upright||(loaded&4)===4)&&!failed;
   const markHead=()=>setLoaded(n=>n|1),markBody=()=>setLoaded(n=>n|2),fail=()=>setFailed(true);
-  return <div class={'club-sheep sheep-'+mood+' motion-'+variant+(gesture?' gesture-'+gesture:'')+(ready?' has-puppet':'')} data-sheep-mood={mood} data-sheep-gesture={gesture} data-sheep-variant={variant} data-sheep-ready={ready}>
+  const markUpright=()=>setLoaded(n=>n|4),failUpright=()=>setUprightFailed(true);
+  return <div class={'club-sheep sheep-'+mood+' motion-'+variant+(gesture?' gesture-'+gesture:'')+(upright?' has-upright':'')+(ready?' has-puppet':'')} data-sheep-mood={mood} data-sheep-gesture={gesture} data-sheep-variant={variant} data-sheep-pose={upright?'upright':'all-fours'} data-sheep-ready={ready}>
     <span class="club-sheep-shadow"/>
     {!ready&&<img class="club-sheep-fallback" src="/kids-club/club-sheep-v1.webp" width="720" height="660" alt="" decoding="async"/>}
-    <svg data-sheep-art class="club-sheep-picture" width="720" height="660" viewBox="-35 -55 1120 820" aria-hidden="true" focusable="false">
+    <svg data-sheep-art class="club-sheep-picture" width="720" height="660" viewBox={upright?'160 -210 700 980':'-80 -205 1200 985'} aria-hidden="true" focusable="false">
+      <image href={UPRIGHT_SHEEP} width="1" height="1" visibility="hidden" onLoad={markUpright} onError={failUpright}/>
       <defs>
         <clipPath id={id+'-ear-left'}><path d={LEFT_EAR}/></clipPath>
         <clipPath id={id+'-ear-right'}><path d={RIGHT_EAR}/></clipPath>
@@ -46,9 +58,10 @@ export function ClubSheep({mood='gentle',gesture,puzzlePiece=false,eventKey=''}:
         <filter id={id+'-ground-blur'}><feGaussianBlur stdDeviation="8"/></filter>
         <filter id={id+'-clean-alpha'}><feComponentTransfer><feFuncA type="linear" slope="1.34" intercept="-.3"/></feComponentTransfer></filter>
       </defs>
-      <g class="club-sheep-stage" key={mood+':'+gesture+':'+eventKey}>
+      <g class="club-sheep-stage" key={performanceKey}>
       <ellipse class="club-sheep-ground-shadow" cx="490" cy="704" rx="240" ry="17" fill="#153e4b" opacity=".14" filter={'url(#'+id+'-ground-blur)'}/>
       <g class="club-sheep-hop">
+        <g class="club-sheep-quadruped" visibility={upright?'hidden':'visible'}>
         <Leg x={310} far step="a"/><Leg x={625} far step="b"/><Leg x={378} step="b"/><Leg x={700} fore step="a"/>
         <g transform="translate(0 20)">
         <g class="club-sheep-breathe"><svg data-sheep-art x="102.5" y="197" width="665" height="442" viewBox="226 171 1020 678" overflow="visible"><image href={BODY} width="1536" height="1024" filter={'url(#'+id+'-clean-alpha)'} onLoad={markBody} onError={fail}/></svg></g>
@@ -67,6 +80,8 @@ export function ClubSheep({mood='gentle',gesture,puzzlePiece=false,eventKey=''}:
           </svg>
         </g></g>
         </g>
+        </g>
+        {upright&&<ClubSheepUpright id={id} onLoad={markUpright} onError={failUpright}/>}
       </g>
       {puzzlePiece&&<svg data-sheep-art class="club-sheep-sniff-piece" x="795" y="490" width="130" height="130" viewBox="-12 -12 124 124"><path d="M23 18H43C33-3 67-3 57 18H78Q86 18 86 26V43C109 33 109 67 86 57V78Q86 86 78 86H58C68 109 34 109 44 86H23Q15 86 15 78V59C-8 69-8 35 15 45V26Q15 18 23 18Z" fill="#cbb5e8" stroke="#123947" stroke-width="6" stroke-linejoin="round"/><path d="M27 29H37M27 40V60" stroke="#f1e7fc" stroke-width="6" stroke-linecap="round"/></svg>}
       <g class="club-sheep-sparks" fill="#e9b945"><path d="m 858 120 7 20 20 7-20 7-7 20-7-20-20-7 20-7Z"/><path d="m 174 233 6 15 15 6-15 6-6 15-6-15-15-6 15-6Z"/><path d="m 944 304 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path d="m 345 112 6 16 16 6-16 6-6 16-6-16-16-6 16-6Z" fill="#b59cda"/><path d="m 137 445 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#83b9aa"/></g>
