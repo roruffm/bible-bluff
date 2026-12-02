@@ -3,12 +3,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { CLUB_STATIONS } from '../../shared/kids-club';
 import { PUZZLE_LEVELS, completedPuzzles, freshPuzzleGame, puzzleBoard, puzzleCount, puzzleKey, readPuzzleGame, updatePuzzle, type PuzzleLevel } from '../../shared/kids-club-puzzle';
 import { CLUB_STORAGE } from '../../shared/kids-club-storage';
-import { ClubPuzzlePicture } from '../components/ClubPuzzlePicture';
+import { ClubPuzzlePicture, PUZZLE_PICTURES } from '../components/ClubPuzzlePicture';
 import { ClubDialog, ClubPageControls, Icon } from '../components/KidsClubUi';
 import { ClubCompanion, type ClubCompanionState } from '../components/ClubCompanion';
 import { CLUB_LINES, clubLineAudio, clubQuizAudio } from '../../shared/kids-club-audio';
 import './kids-club-puzzle.css';
 import { clubPage, fitClubPuzzle, type ClubTabletLayout } from '../lib/use-club-tablet';
+import { useClubMapLayout } from '../lib/use-club-map-layout';
+import { CLUB_MAP_PLACES } from '../../shared/kids-club-map';
 
 const SAVE=CLUB_STORAGE.puzzle;
 function PieceArt({storyId,level,piece}:{storyId:string;level:PuzzleLevel;piece:number}){
@@ -25,8 +27,11 @@ function slotLabel(piece:number,level:PuzzleLevel){
 export function KidsClubPuzzle({autoStart,galleryRequest,modePicker,playAudio,hasAudio,stopVoice,speaking,audioCue,tablet}:{autoStart:boolean;galleryRequest:number;modePicker:ComponentChildren;playAudio:(ids:readonly string[],force?:boolean)=>void;hasAudio:(ids:readonly string[])=>boolean;stopVoice:()=>void;speaking:boolean;audioCue:string|null;tablet:ClubTabletLayout}){
   const [game,setGame]=useState(()=>{try{return readPuzzleGame(localStorage.getItem(SAVE))||freshPuzzleGame();}catch{return freshPuzzleGame();}});
   const [view,setView]=useState<'gallery'|'play'>(game.story===null?'gallery':'play');
-  const [galleryPage,setGalleryPage]=useState(Math.floor((game.story??0)/tablet.pageSize));
-  const range=clubPage(CLUB_STATIONS.length,galleryPage,tablet.pageSize);
+  const layout=useClubMapLayout(),shelfColumns=layout.device==='phone'?(layout.orientation==='landscape'?3:2):layout.columns;
+  const shelfPageSize=layout.device!=='phone'&&layout.orientation==='portrait'?(layout.pageSize===4?2:4):layout.pageSize;
+  const [galleryOffset,setGalleryOffset]=useState(game.story??0);
+  const range=clubPage(CLUB_STATIONS.length,Math.floor(galleryOffset/shelfPageSize),shelfPageSize);
+  const [opening,setOpening]=useState<number|null>(null),boxTimer=useRef<ReturnType<typeof setTimeout>>(),boxPending=useRef(false);
   const boardSpace=useRef<HTMLDivElement>(null),tray=useRef<HTMLDivElement>(null),traySpace=useRef<HTMLDivElement>(null);
   const [fit,setFit]=useState({board:0,piece:0});
   const [more,setMore]=useState(false);
@@ -67,9 +72,17 @@ export function KidsClubPuzzle({autoStart,galleryRequest,modePicker,playAudio,ha
     measure();const observer=new ResizeObserver(measure);observer.observe(boardSpace.current);observer.observe(traySpace.current);
     return()=>observer.disconnect();
   },[tablet.active,tablet.columns,game.level,game.story,view,solved]);
-  useEffect(()=>()=>stopVoice(),[]);
+  useEffect(()=>()=>{stopVoice();clearTimeout(boxTimer.current);},[]);
+  useEffect(()=>{clearTimeout(boxTimer.current);boxPending.current=false;setOpening(null);},[range.start,choice,view]);
   useLayoutEffect(()=>{if(galleryRequest)gallery();},[galleryRequest]);
-  function start(story:number,level:PuzzleLevel){stopVoice();started.current=true;setGame(g=>updatePuzzle(g,{type:'start',story,level}));setView('play');setChoice(level);setSelected(null);setFeedback('');react('puzzle');}
+  function start(story:number,level:PuzzleLevel){setGalleryOffset(story);stopVoice();started.current=true;setGame(g=>updatePuzzle(g,{type:'start',story,level}));setView('play');setChoice(level);setSelected(null);setFeedback('');react('puzzle');}
+  function openBox(story:number){
+    if(boxPending.current)return;
+    stopVoice();
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){start(story,choice);return;}
+    boxPending.current=true;setOpening(story);
+    boxTimer.current=setTimeout(()=>{boxPending.current=false;start(story,choice);},380);
+  }
   function gallery(){stopVoice();setView('gallery');setSelected(null);setFeedback('');setDrag(null);dragRef.current=null;}
   function select(piece:number){if(board?.placed.includes(piece))return;setSelected(piece);setFeedback('');react('puzzle-select');}
   function place(piece:number,slot:number){
@@ -100,13 +113,21 @@ export function KidsClubPuzzle({autoStart,galleryRequest,modePicker,playAudio,ha
   const nextStory=Array.from({length:CLUB_STATIONS.length},(_,i)=>((game.story??0)+i+1)%CLUB_STATIONS.length).find(i=>!game.boards[puzzleKey(game.level,i)]?.completed);
   const notice=storageError&&<p class="club-notice" role="status">Dein Puzzle kann gerade nicht gespeichert werden. Lass die Seite geöffnet.</p>;
 
-  if(view==='gallery'||!board)return <main class="club-main puzzle-gallery">
-    <div class="club-gallery-top"><div class="club-gallery-heading">{modePicker}<h1 ref={heading} tabIndex={-1}>Welches Bild puzzelst du?</h1></div><ClubCompanion onSay={line=>playAudio([clubLineAudio(line)])} state="choose" text={CLUB_LINES.puzzleChoose} speaking={speaking} hero>{hasAudio([clubLineAudio('puzzleChoose')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else playAudio([clubLineAudio('puzzleChoose')],true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion></div>
-    <div class="club-gallery-options">
-    <fieldset class="puzzle-levels"><legend>Wie viele Teile möchtest du?</legend>{(Object.keys(PUZZLE_LEVELS) as PuzzleLevel[]).map(level=><button key={level} class={choice===level?'is-selected':''} aria-pressed={choice===level} onClick={()=>setChoice(level)}><b>{puzzleCount(level)} Teile</b><span>{PUZZLE_LEVELS[level].label}</span></button>)}</fieldset>
+  if(view==='gallery'||!board)return <main class="club-main puzzle-gallery club-workshop-gallery" data-workshop-device={layout.device} data-workshop-orientation={layout.orientation}>
+    <header class="club-workshop-heading"><div><h1 ref={heading} tabIndex={-1}>Salomähs Puzzleschrank</h1><p>Welche Geschichte puzzelst du?</p></div>{modePicker}</header>
+    <div class="club-workshop-stage"><aside class="club-workshop-companion"><ClubCompanion onSay={line=>playAudio([clubLineAudio(line)])} state="choose" text={CLUB_LINES.puzzleChoose} speaking={speaking} hero>{hasAudio([clubLineAudio('puzzleChoose')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else playAudio([clubLineAudio('puzzleChoose')],true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion><p class="club-workshop-instruction">Tippe auf eine Schachtel!</p></aside>
+    <section class="club-cabinet-area" aria-label="Dein Puzzleschrank"><div class="club-gallery-options club-workshop-options">
+    <fieldset class="puzzle-levels"><legend>Wie viele Teile möchtest du?</legend>{(Object.keys(PUZZLE_LEVELS) as PuzzleLevel[]).map(level=><button key={level} class={choice===level?'is-selected':''} aria-label={puzzleCount(level)+' Teile '+PUZZLE_LEVELS[level].label} aria-pressed={choice===level} onClick={()=>setChoice(level)}><b>{puzzleCount(level)} Teile</b><span>{PUZZLE_LEVELS[level].label}</span></button>)}</fieldset>
     {board&&board.placed.length<count&&<button class="club-primary puzzle-resume" onClick={()=>start(game.story!,game.level)}><Icon name="play"/>Weiterpuzzeln <span>{station.title} · {count} Teile</span></button>}
     <p class="puzzle-collection"><Icon name="check"/>{collected} von {CLUB_STATIONS.length} Bildern geschafft</p></div>
-    <div class="puzzle-picture-grid" style={tablet.active?{gridTemplateRows:'repeat('+Math.ceil((range.end-range.start)/tablet.columns)+', minmax(0, 1fr))'}:undefined}>{CLUB_STATIONS.slice(range.start,range.end).map((s,offset)=>{const i=range.start+offset;const saved=game.boards[puzzleKey(choice,i)];return <button key={s.id} class={'puzzle-picture'+(saved?.completed?' is-complete':'')} onClick={()=>start(i,choice)}><ClubPuzzlePicture storyId={s.id}/><b>{s.title}</b>{saved?.completed?<span class="puzzle-picture-state"><Icon name="check"/>Geschafft</span>:saved?.placed.length?<span class="puzzle-picture-state">{saved.placed.length} / {puzzleCount(choice)} Teile</span>:null}</button>;})}</div>{tablet.active&&<ClubPageControls {...range} total={CLUB_STATIONS.length} label="Bilder" onPage={page=>{stopVoice();setGalleryPage(page);}}/>}{notice}
+    <div class="club-cabinet" style={{'--shelf-columns':shelfColumns,'--shelf-rows':Math.ceil((range.end-range.start)/shelfColumns)}}><div class="club-cabinet-crown" aria-hidden="true"><Icon name="puzzle"/></div>
+      <div class="puzzle-picture-grid club-cabinet-shelves">{CLUB_STATIONS.slice(range.start,range.end).map((s,offset)=>{const i=range.start+offset,saved=game.boards[puzzleKey(choice,i)];return <div class="club-cabinet-slot" key={s.id}>
+        <button class={'puzzle-picture club-puzzle-box'+(saved?.completed?' is-complete':'')+(opening===i?' is-opening':'')} onClick={()=>openBox(i)} aria-label={s.title} aria-disabled={opening!==null} data-workshop-story={s.id}>
+          <img class="club-box-cover" src={PUZZLE_PICTURES[s.id]} alt=""/><b>{CLUB_MAP_PLACES[s.id].name}</b><span class="club-box-open" aria-hidden="true"><Icon name="puzzle"/></span>
+          {saved?.completed?<span class="puzzle-picture-state club-box-sticker"><Icon name="check"/>Geschafft!</span>:saved?.placed.length?<span class="puzzle-picture-state club-box-sticker is-progress">{saved.placed.length} / {puzzleCount(choice)} Teile</span>:null}
+        </button></div>;})}</div>
+    </div></section></div>
+    <ClubPageControls {...range} total={CLUB_STATIONS.length} label="Puzzleschachteln" onPage={page=>{stopVoice();setGalleryOffset(page*shelfPageSize);}}/>{notice}
   </main>;
 
   return <main class="club-main puzzle-main">

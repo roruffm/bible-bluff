@@ -20,6 +20,17 @@ Navigation passen ohne Seitenscrollen in die Bildschirmhöhe. Beim Drehen bleibt
 aktuelle Geschichtenabschnitt erhalten. Freie Auswahl und die Reise der Reihe nach
 behalten ihre getrennten Spielstände und beide Schwierigkeitsstufen.
 
+Die Puzzleauswahl ist als **Salomähs Puzzleschrank** gestaltet: Große Schachteln stehen
+auf Holzregalen, öffnen sich beim Auswählen und zeigen abgeschlossene oder begonnene
+Bilder für 4, 6 und 12 Teile. Auf kleineren Bildschirmen erscheinen weniger Schachteln;
+alle zwölf Geschichten bleiben über die Blätterknöpfe erreichbar.
+Die Malauswahl ist **Salomähs Malbuch**: Eine einzelne Seite auf dem hochkant gehaltenen
+Smartphone oder eine Doppelseite auf größeren Bildschirmen zeigt neue und bereits
+bemalte Vorlagen. Register und Blätterknöpfe wechseln zwischen den zwölf Bildern.
+Gespeicherte Farben werden für die Buchvorschau aus den vorhandenen Flächen scharf
+gerendert. Öffnungs- und Blättereffekte berücksichtigen reduzierte Bewegung; die
+bisherigen Spielstände, Puzzlebedienung und Malwerkzeuge bleiben erhalten.
+
 Salomäh reagiert direkt auf Berührungen – in den Spielansichten und auf der Karte:
 Sie schaut zur berührten Stelle, niest, schüttelt ihre Wolle oder macht einen Satz.
 Die zufällige Reihenfolge berücksichtigt alle vier Reaktionen ohne direkte Wiederholung.

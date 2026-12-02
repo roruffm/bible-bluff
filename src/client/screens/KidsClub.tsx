@@ -22,6 +22,7 @@ import './kids-club-layout.css';
 import './kids-club-home.css';
 import './kids-club-theme.css';
 import './club-map-devices.css';
+import './club-workshops.css';
 
 const SAVE=CLUB_STORAGE.quiz;
 const MODE_SAVE=CLUB_STORAGE.mode;

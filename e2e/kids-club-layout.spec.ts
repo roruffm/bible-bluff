@@ -90,7 +90,7 @@ for(const size of sizes)test('Kids Club layout '+size.width+'×'+size.height+': 
   await expect(page.getByRole('dialog',{name:'So malst du',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Alles klar!',exact:true}).click();
   await page.getByRole('button',{name:'Zur Auswahl',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Welches Bild malst du aus?',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Salomähs Malbuch',exact:true})).toBeVisible();
   await home(page);
   await page.reload();
   await expect(page.locator('.club-home-card')).toHaveCount(3);
