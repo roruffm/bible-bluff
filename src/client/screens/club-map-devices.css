@@ -1,0 +1,116 @@
+/* Three purpose-built layouts share the same story IDs, controls and saved progress. */
+.club:has(>.club-map-main){height:100dvh;min-height:0;display:flex;flex-direction:column}
+.club .club-map-main[data-map-device]{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:1680px;padding:8px 20px 14px;gap:8px}
+.club .club-map-main>.club-progress{flex:none;margin:0;min-height:22px;max-width:none}
+.club .club-map-main .club-adventure-selection{flex:1;min-height:0;width:100%;max-width:none;margin:0;gap:10px}
+.club .club-map-main[data-map-device] .club-map{height:auto;min-height:0;flex:1}
+.club .club-map-main[data-map-device] .is-wide-world .club-map-traveller{width:min(12cqw,24cqh,120px)}
+.club:has(>.club-map-main)>.club-footer{display:none}
+.club-map-bottom{display:flex;align-items:center;gap:16px;flex:none;min-height:48px}
+.club-map-bottom>.club-page-controls{flex:1;min-width:0}
+.club-map-bottom>.club-map-journey-actions{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.club .club-map-bottom .club-map-journey-actions>button{width:100%;min-width:0;min-height:48px;font-size:17px;margin:0;padding:8px 12px}
+.club .club-map-bottom .club-page-controls{margin:0}
+
+/* Phone: compact shared navigation and two large stops in portrait, three in landscape. */
+.club[data-club-device=phone] .club-header{position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:4px;width:100%;min-height:52px;height:52px;max-height:52px;flex:0 0 52px;padding:4px 8px}
+.club[data-club-device=phone] .club-brand{font-size:16px;gap:5px;flex-shrink:0}
+.club[data-club-device=phone] .club-brand>img{width:25px;height:25px}
+.club[data-club-device=phone] .club-brand-tag{font-size:8px;margin-top:3px;letter-spacing:1.3px}
+.club[data-club-device=phone] .club-brand-tag b{font-size:8px;padding:2px 4px}
+.club[data-club-device=phone] .club-header-actions{display:contents}
+.club[data-club-device=phone] .club-global-nav{order:0;display:flex;flex-wrap:nowrap;width:auto;gap:0}
+.club[data-club-device=phone] .club-global-nav .club-menu-button{width:44px;height:44px;min-height:44px;flex:0 0 44px;padding:10px;border-radius:12px;gap:0}
+.club[data-club-device=phone] .club-global-nav .club-menu-button>svg{width:22px!important;height:22px!important}
+.club[data-club-device=phone] .club-global-nav .club-menu-button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.club[data-club-device=phone] .club-header:has(.club-header-stop) .club-brand{visibility:hidden}
+.club[data-club-device=phone] .club-header button.club-header-stop{position:absolute;left:8px;top:4px;width:100px;height:44px;min-height:44px;margin:0!important;padding:8px!important;font-size:16px}
+.club[data-club-device=phone] .club-header-stop .club-stop-label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none}
+.club .club-map-main[data-map-device=phone]{padding:6px 12px max(10px,env(safe-area-inset-bottom));gap:5px}
+.club .club-map-main[data-map-device=phone] .club-adventure-selection{gap:7px}
+.club .club-map-main[data-map-device=phone] .club-gallery-top{display:block;flex:none}
+.club .club-map-main[data-map-device=phone] .club-gallery-heading>.club-mode-picker,.club .club-map-main[data-map-device=phone] .club-gallery-top>.club-companion{display:none}
+.club .club-map-main[data-map-device=phone] .club-gallery-heading>h1{text-align:center;font-size:24px;line-height:1.2;letter-spacing:-.5px}
+.club .club-map-main[data-map-device=phone] .club-gallery-options{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;flex:none}
+.club .club-map-main[data-map-device=phone] .club-gallery-options>.club-level{flex:1;min-width:0;max-width:none;gap:7px;padding:0;margin:0}
+.club .club-map-main[data-map-device=phone] .club-level legend{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+.club .club-map-main[data-map-device=phone] .club-level button{min-height:44px;padding:7px 8px;gap:5px;grid-template-columns:20px auto;font-size:16px}
+.club .club-map-main[data-map-device=phone] .club-level button>svg{width:20px!important;height:20px!important}
+.club .club-map-main[data-map-device=phone] .club-gallery-options>.club-journey-link{display:none}
+.club .club-map-main[data-map-device=phone] .club-story-collection{flex:0 0 59px;gap:3px;min-width:0;margin:0;font-size:0}
+.club .club-map-main[data-map-device=phone] .club-story-collection>svg{width:18px!important;height:18px!important}
+.club .club-map-main[data-map-device=phone] .club-story-collection:after{content:attr(data-count);font-size:14px;font-weight:700;white-space:nowrap}
+.club .club-map-main[data-map-device=phone] .club-map{border-radius:22px}
+.club .club-map-main[data-map-device=phone] .club-map-scene{width:min(68cqw,42cqh)}
+.club .club-map-main[data-map-device=phone] .club-map button.club-map-place{width:76%;min-height:56px;padding:9px 12px;grid-template-columns:24px minmax(0,1fr);gap:3px 8px;border-radius:17px}
+.club .club-map-main[data-map-device=phone] .club-map-place>b{font-size:18px}
+.club .club-map-main[data-map-device=phone] .club-map-play>svg{width:24px;height:24px}
+.club .club-map-main[data-map-device=phone] .club-map-traveller{width:96px}
+.club .club-map-main[data-map-device=phone] .club-map-bottom{flex-direction:column;align-items:stretch;gap:7px;min-height:44px}
+.club .club-map-main[data-map-device=phone] .club-page-controls{gap:6px;min-height:44px}
+.club .club-map-main[data-map-device=phone] .club-page-controls>span{font-size:14px;white-space:nowrap}
+.club .club-map-main[data-map-device=phone] .club-page-controls .club-secondary{min-height:44px;padding:7px 9px;gap:4px;font-size:16px}
+.club .club-map-main[data-map-device=phone] .club-page-controls button>span{font-size:22px}
+.club .club-map-main[data-map-device=phone] .club-map-journey-actions{gap:7px}
+.club .club-map-main[data-map-device=phone] .club-map-journey-actions>button{font-size:16px;min-height:44px;padding:7px 8px;gap:5px}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-adventure-selection{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:6px 12px}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-gallery-top{grid-column:1;grid-row:1;align-self:center}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-gallery-heading>h1{font-size:22px;text-align:left}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-gallery-options{grid-column:2;grid-row:1}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-map{grid-column:1/-1;grid-row:2;height:100%}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-map-scene{width:min(29cqw,80cqh)}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-map button.club-map-place{width:28%;min-height:48px;padding:7px 10px}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-map-place>b{font-size:17px}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-map-traveller{width:min(14cqw,34cqh)}
+.club .club-map-main[data-map-device=phone][data-map-orientation=landscape] .club-map-bottom{grid-column:1/-1;grid-row:3;flex-direction:row;align-items:center;gap:14px}
+
+/* Tablet: large touch targets; the whole selection fits the available screen. */
+.club[data-club-device=tablet] .club-header{position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;width:100%;height:60px;min-height:60px;max-height:60px;flex:0 0 60px;padding:4px 12px;gap:8px}
+.club[data-club-device=tablet] .club-header-actions{display:contents}
+.club[data-club-device=tablet] .club-brand{font-size:18px;gap:6px}
+.club[data-club-device=tablet] .club-brand>img{width:30px;height:30px}
+.club[data-club-device=tablet] .club-global-nav{order:0;display:flex;flex-wrap:nowrap;width:auto;gap:6px}
+.club[data-club-device=tablet] .club-global-nav .club-menu-button{min-height:44px;font-size:15px;padding:7px 9px;gap:5px;flex-direction:row}
+.club[data-club-device=tablet] .club-header:has(.club-header-stop) .club-brand{visibility:hidden}
+.club[data-club-device=tablet] .club-header button.club-header-stop{position:absolute;left:12px;top:8px;width:110px;min-height:44px;margin:0!important}
+.club .club-map-main[data-map-device=tablet]{padding:6px 18px 12px}
+.club .club-map-main[data-map-device=tablet] .club-gallery-top{display:block;flex:none}
+.club .club-map-main[data-map-device=tablet] .club-gallery-heading{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:18px}
+.club .club-map-main[data-map-device=tablet] .club-gallery-heading>h1{font-size:28px;text-align:left}
+.club .club-map-main[data-map-device=tablet] .club-gallery-heading>.club-mode-picker{flex:0 0 360px;width:360px;max-width:none;margin:0}
+.club .club-map-main[data-map-device=tablet] .club-mode-picker legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.club .club-map-main[data-map-device=tablet] .club-gallery-top>.club-companion{display:none}
+.club .club-map-main[data-map-device=tablet] .club-map button.club-map-place{min-height:56px}
+.club .club-map-main[data-map-device=tablet] .club-map-place>b{font-size:clamp(18px,2.1cqw,24px)}
+.club .club-map-main[data-map-device=tablet][data-map-orientation=portrait] .club-gallery-heading{flex-direction:column;gap:7px}
+.club .club-map-main[data-map-device=tablet][data-map-orientation=portrait] .club-gallery-heading>h1{text-align:center}
+.club .club-map-main[data-map-device=tablet][data-map-orientation=portrait] .club-gallery-heading>.club-mode-picker{flex:auto;width:100%;max-width:500px}
+.club .club-map-main[data-map-device=tablet][data-map-orientation=portrait] .club-gallery-options{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px 14px}
+.club .club-map-main[data-map-device=tablet][data-map-orientation=portrait] .club-gallery-options>.club-level{grid-column:1;grid-row:1;width:100%;max-width:none}
+.club .club-map-main[data-map-device=tablet][data-map-orientation=portrait] .club-story-collection{grid-column:2;grid-row:1;font-size:15px;justify-content:center}
+.club .club-map-main[data-map-device=tablet][data-map-orientation=portrait] .club-gallery-options>.club-journey-link{grid-column:1/-1;grid-row:2;justify-self:center;max-width:none;margin:0}
+.club .club-map-main[data-map-device=tablet][data-map-orientation=portrait] .club-map-bottom{flex-direction:column;align-items:stretch;gap:8px}
+
+/* PC: persistent sidebar beside a generous landscape and a shared bottom toolbar. */
+.club[data-club-device=desktop] .club-header{height:72px;min-height:72px;max-height:72px;flex:0 0 72px}
+.club .club-map-main[data-map-device=desktop]{padding:8px 24px 18px}
+.club .club-map-main[data-map-device=desktop] .club-adventure-selection{display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:'heading heading' 'options world' 'tip world' 'bottom bottom';gap:16px 22px}
+.club .club-map-main[data-map-device=desktop] .club-gallery-top{display:contents}
+.club .club-map-main[data-map-device=desktop] .club-gallery-heading{grid-area:heading;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:24px}
+.club .club-map-main[data-map-device=desktop] .club-gallery-heading>h1{font-size:34px;text-align:left}
+.club .club-map-main[data-map-device=desktop] .club-gallery-heading>.club-mode-picker{flex:0 0 430px;width:430px;max-width:none;margin:0}
+.club .club-map-main[data-map-device=desktop] .club-mode-picker legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.club .club-map-main[data-map-device=desktop] .club-gallery-options{grid-area:options;display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:20px 16px;border:2px solid #aac9b5;border-radius:24px;background:#edf6ec}
+.club .club-map-main[data-map-device=desktop] .club-gallery-options>.club-level{flex:none;width:100%;max-width:none;display:grid;grid-template-columns:1fr;gap:10px}
+.club .club-map-main[data-map-device=desktop] .club-level legend{font-size:18px;margin-bottom:12px}
+.club .club-map-main[data-map-device=desktop] .club-level button{min-height:48px;justify-content:start;padding:10px 12px;font-size:18px}
+.club .club-map-main[data-map-device=desktop] .club-gallery-options>.club-journey-link{flex:none;min-height:52px;width:100%;max-width:none;line-height:1.25;font-size:16px;margin:0;padding:10px}
+.club .club-map-main[data-map-device=desktop] .club-story-collection{flex:none;justify-content:center;font-size:17px;line-height:1.35;margin:0}
+.club .club-map-main[data-map-device=desktop] .club-gallery-top>.club-companion{grid-area:tip;align-self:start;width:100%;max-width:none;margin:0}
+.club .club-map-main[data-map-device=desktop] .club-companion-bubble{width:100%;padding:16px}
+.club .club-map-main[data-map-device=desktop] .club-companion-copy{font-size:18px}
+.club .club-map-main[data-map-device=desktop] .club-map{grid-area:world;height:100%;min-width:0}
+.club .club-map-main[data-map-device=desktop] .club-map-bottom{grid-area:bottom}
+.club .club-map-main[data-map-device=desktop] .club-map button.club-map-place{min-height:60px}
+.club .club-map-main[data-map-device=desktop] .club-map-place>b{font-size:clamp(18px,2.1cqw,26px)}
+@media(max-height:820px){.club .club-map-main[data-map-device=desktop] .club-gallery-top>.club-companion{display:none}.club .club-map-main[data-map-device=desktop] .club-gallery-heading>h1{font-size:29px}}

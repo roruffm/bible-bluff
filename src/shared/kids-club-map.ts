@@ -18,6 +18,7 @@ const WORLD_STOPS=[
 export function clubMapLayout(start:number,end:number,columns:number):ClubMapNode[]{
   const count=Math.max(0,end-start),rows=Math.max(1,Math.ceil(count/columns));
   return Array.from({length:count},(_,offset)=>{
+    if(columns===1&&count<=2)return {index:start+offset,x:offset?65:34,y:offset?66:20,signX:50,signY:offset?88:43};
     if(columns===3&&count===6)return {index:start+offset,...WORLD_STOPS[offset]};
     const row=Math.floor(offset/columns),column=row%2===0?offset%columns:columns-1-offset%columns;
     const x=(column+.5)*100/columns,rowTop=3+row*92/rows;

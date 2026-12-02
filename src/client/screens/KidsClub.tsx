@@ -15,19 +15,22 @@ import { useClubAudio } from '../lib/use-club-audio';
 import './kids-club.css';
 import './club-companion.css';
 import { clubPage, useClubTablet } from '../lib/use-club-tablet';
+import { useClubMapLayout } from '../lib/use-club-map-layout';
 import './kids-club-tablet.css';
 import './kids-club-paint.css';
 import './kids-club-layout.css';
 import './kids-club-home.css';
 import './kids-club-theme.css';
+import './club-map-devices.css';
 
 const SAVE=CLUB_STORAGE.quiz;
 const MODE_SAVE=CLUB_STORAGE.mode;
 type ClubModal = 'menu'|'album'|'help'|'restart'|'reset-all'|'hint'|'story'|'insight'|null;
 export function KidsClubPage() {
-  const tablet=useClubTablet(),[storyPage,setStoryPage]=useState(0);
-  const mapPageSize=tablet.active?tablet.pageSize:tablet.columns===2?4:6;
-  const storyRange=clubPage(CLUB_STATIONS.length,storyPage,mapPageSize);
+  const tablet=useClubTablet(),mapLayout=useClubMapLayout(),[storyOffset,setStoryOffset]=useState(0);
+  const mapPageSize=mapLayout.pageSize;
+  // Keep the story anchor when rotating or switching between the three views.
+  const storyRange=clubPage(CLUB_STATIONS.length,Math.floor(storyOffset/mapPageSize),mapPageSize);
   const [mode,setMode]=useState<ClubMode>(()=>{try{const requested=new URLSearchParams(window.location.search).get('mode');if(requested==='puzzle'||requested==='quiz'||requested==='paint')return requested;const saved=localStorage.getItem(MODE_SAVE);return saved==='puzzle'||saved==='paint'?saved:'quiz';}catch{return 'quiz';}});
   const [home,setHome]=useState(()=>{try{return !['quiz','puzzle','paint'].includes(new URLSearchParams(window.location.search).get('mode')??'');}catch{return true;}});
   const [galleryRequest,setGalleryRequest]=useState(0),[childRound,setChildRound]=useState(0);
@@ -60,8 +63,8 @@ export function KidsClubPage() {
     if(index!==riddle.correct){setReaction('retry');sayLine('retry');}
   }
   function chooseStories(){stopVoice();setAudioError('');setStories(g=>updateClubStories(g,{type:'gallery'}));setModal(null);setStarted(true);}
-  function continueJourney(){setStoryPage(Math.floor(Math.min(journey.step,stationCount-1)/mapPageSize));stopVoice();setAudioError('');setStories(g=>updateClubStories(g,{type:'journey'}));setModal(null);setStarted(true);}
-  function chooseStory(story:number){stopVoice();setAudioError('');setStories(g=>updateClubStories(g.level===currentLevel?g:updateClubStories(g,{type:'level',level:currentLevel}),{type:'start',story}));setStarted(true);}
+  function continueJourney(){setStoryOffset(Math.min(journey.step,stationCount-1));stopVoice();setAudioError('');setStories(g=>updateClubStories(g,{type:'journey'}));setModal(null);setStarted(true);}
+  function chooseStory(story:number){setStoryOffset(story);stopVoice();setAudioError('');setStories(g=>updateClubStories(g.level===currentLevel?g:updateClubStories(g,{type:'level',level:currentLevel}),{type:'start',story}));setStarted(true);}
   function nextRiddle(){if(singleStory){chooseStories();return;}setStarted(true);setJourney(g=>{const next=updateClubGame(g,{type:'next'});return next.phase==='map'?updateClubGame(next,{type:'start'}):next;});}
   function pause(){if(freePlay){chooseStories();return;}stopVoice();setAudioError('');setJourney(g=>g.phase==='reveal'?updateClubGame(g,{type:'next'}):g.phase==='question'?{...g,phase:'map'}:g);setModal(null);}
   function restart(level:ClubLevel){stopVoice();setAudioError('');setJourney(freshClubGame(level));setStories(g=>updateClubStories(g,{type:'journey'}));setModal(null);setStarted(true);}
@@ -69,7 +72,7 @@ export function KidsClubPage() {
     stopVoice();setResetError('');
     let reset=false;try{reset=resetClubProgress(localStorage,crypto.randomUUID());}catch{}
     if(!reset){setResetError('Das Zurücksetzen hat nicht vollständig geklappt. Bitte versuche es noch einmal.');return;}
-    setChildRound(n=>n+1);setJourney(freshClubGame());setStories(freshClubStories());setMode('quiz');setHome(true);setGalleryRequest(0);setPendingLevel('discover');setSound(true);setStarted(false);setAudioError('');setStorageError(false);setModal(null);
+    setChildRound(n=>n+1);setJourney(freshClubGame());setStories(freshClubStories());setMode('quiz');setHome(true);setGalleryRequest(0);setStoryOffset(0);setPendingLevel('discover');setSound(true);setStarted(false);setAudioError('');setStorageError(false);setModal(null);
     try{const url=new URL(window.location.href);url.searchParams.delete('mode');window.history.replaceState(null,'',url);}catch{}
     window.scrollTo({top:0,behavior:'instant'});
     requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));
@@ -111,27 +114,28 @@ export function KidsClubPage() {
   },[]);
 
 
-  return <div data-club-mode={home?undefined:mode} class={'club'+(tablet.active?' club-tablet':'')+' club-mode-'+(home?'home':mode)+' club-view-'+(freePlay&&!singleStory?'stories':game.phase)}>
+  return <div data-club-mode={home?undefined:mode} data-club-device={mapLayout.device} class={'club'+(tablet.active?' club-tablet':'')+' club-mode-'+(home?'home':mode)+' club-view-'+(freePlay&&!singleStory?'stories':game.phase)}>
     <header class="club-header">
       <div class="club-brand"><img src="/logo-mark.svg" alt=""/><span>Biblebluff<span class="club-brand-tag">KIDS <b>CLUB</b></span></span></div>
       <div class="club-header-actions">{speaking&&<button class="club-menu-button club-header-stop" onClick={stopVoice} aria-label="Vorlesen stoppen"><Icon name="stop"/><span class="club-stop-label">Stopp</span></button>}<nav class="club-global-nav" aria-label="Spielnavigation"><button class="club-menu-button" onClick={goHome} aria-current={home?'page':undefined}><Icon name="home"/><span>Start</span></button><button class="club-menu-button" onClick={goToSelection} disabled={home}><Icon name="book"/><span>Zur Auswahl</span></button><button class="club-menu-button" onClick={()=>setModal('help')} aria-haspopup="dialog"><Icon name="help"/><span>Hilfe</span></button><button class="club-menu-button" onClick={()=>setModal('menu')} aria-haspopup="dialog"><Icon name="menu"/><span>Menü</span></button></nav></div>
     </header>
     {home&&<KidsClubHome key={childRound} onSay={line=>sayLine(line)} onChoose={changeMode} heading={heading} speaking={speaking} canListen={audio.available([clubLineAudio('welcome')])} onListen={()=>speaking?stopVoice():sayLine('welcome',true)}/>}
-    {!home&&mode==='quiz'&&<main class={'club-main'+((freePlay&&!singleStory||!freePlay&&game.phase==='map')?' club-map-main':'')}>
+    {!home&&mode==='quiz'&&<main data-map-device={mapLayout.device} data-map-orientation={mapLayout.orientation} class={'club-main'+((freePlay&&!singleStory||!freePlay&&game.phase==='map')?' club-map-main':'')}>
       {!freePlay&&game.phase!=='finished'&&<div class="club-progress"><span>Geschichte {game.step+1} von {stationCount}</span><div role="progressbar" aria-label="Gesammelte Karten" aria-valuenow={collectedCount} aria-valuemin={0} aria-valuemax={stationCount}><span style={{width:(collectedCount/stationCount*100)+'%'}}/></div></div>}
 
       {(freePlay&&!singleStory||!freePlay&&game.phase==='map')&&<section class="club-story-gallery club-adventure-selection" aria-label="Geschichte wählen">
-        <div class="club-gallery-top"><div class="club-gallery-heading"><ClubModePicker mode={mode} onChange={changeMode}/><h1 ref={heading} tabIndex={-1}>{freePlay?'Welche Geschichte wählst du?':'Deine Abenteuerkarte'}</h1></div>
+        <div class="club-gallery-top"><div class="club-gallery-heading"><ClubModePicker mode={mode} onChange={changeMode}/><h1 ref={heading} tabIndex={-1}>{mapLayout.device==='phone'?'Deine Abenteuerkarte':freePlay?'Welche Geschichte wählst du?':'Deine Abenteuerkarte'}</h1></div>
           <ClubCompanion state="choose" text="Tippe auf ein gelbes Schild. Ich komme mit!" showFigure={false} hero/>
         </div>
         <div class="club-gallery-options">
           <fieldset class="club-level club-story-levels"><legend>Wie möchtest du rätseln?</legend>{(['discover','detective'] as const).map(level=><button key={level} class={currentLevel===level?'is-selected':''} aria-pressed={currentLevel===level} onClick={()=>changeLevel(level)}><Icon name={level==='discover'?'search':'star'}/><b>{level==='discover'?'Einfach':'Knifflig'}</b></button>)}</fieldset>
           {freePlay?<button class="club-secondary club-journey-link" onClick={continueJourney}><Icon name="home"/>{journey.step===0&&journey.phase==='map'?'Alle Geschichten der Reihe nach':'Zurück zu meiner Reise'}</button>:<button class="club-secondary club-journey-link" onClick={chooseStories}><Icon name="book"/>Geschichte wählen</button>}
-          <p class="club-story-collection"><Icon name="book"/>{collectedCount} von {stationCount} Geschichten entdeckt</p>
+          <p class="club-story-collection" data-count={collectedCount+' / '+stationCount}><Icon name="book"/>{collectedCount} von {stationCount} Geschichten entdeckt</p>
         </div>
-        <ClubAdventureMap start={storyRange.start} end={storyRange.end} columns={tablet.columns} stars={collectedStars} current={freePlay?stories.story??journey.step:journey.step} onChoose={chooseStory} onTravel={stopVoice}/>
-        <ClubPageControls {...storyRange} total={stationCount} label="Geschichten" onPage={page=>{stopVoice();setStoryPage(page);if(!tablet.active)document.querySelector('.club-map')?.scrollIntoView({block:'start',behavior:'instant'});}}/>
+        <ClubAdventureMap start={storyRange.start} end={storyRange.end} columns={mapLayout.columns} device={mapLayout.device} orientation={mapLayout.orientation} stars={collectedStars} current={freePlay?stories.story??journey.step:journey.step} onChoose={chooseStory} onTravel={stopVoice}/>
+        <div class="club-map-bottom"><ClubPageControls {...storyRange} total={stationCount} label="Geschichten" onPage={page=>{stopVoice();setStoryOffset(page*mapPageSize);}}/>
         {!freePlay&&<div class="club-map-journey-actions"><button class="club-primary club-start" onClick={()=>act({type:'start'})}><Icon name="play"/>{game.step===0?'Los geht’s!':'Weiterspielen'}</button><button class="club-secondary" onClick={()=>setModal('album')}><Icon name="book"/>Meine Karten <span class="club-count">{game.stars.length}</span></button></div>}
+        </div>
       </section>}
 
       {singleStory&&<div class="club-story-toolbar"><span>{stories.level==='discover'?'Einfach':'Knifflig'}</span></div>}
