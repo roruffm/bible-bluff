@@ -3,6 +3,7 @@ import { CLUB_STATIONS } from '../../shared/kids-club';
 import { CLUB_MAP_PLACES, clubMapLayout, clubMapSprite, type ClubMapNode, type ClubMapLand } from '../../shared/kids-club-map';
 import { ClubSheep } from './ClubSheep';
 import { Icon, Stars } from './KidsClubUi';
+import type { ClubMapDevice } from '../lib/use-club-map-layout';
 import '../screens/club-adventure-map.css';
 
 /** Scenery is softer than the outlined story figures and gold play signs. */
@@ -30,8 +31,8 @@ function PlaceScenery({node,land,rows}:{node:ClubMapNode;land:ClubMapLand;rows:n
   </g>;
 }
 
-export function ClubAdventureMap({start,end,columns,stars,current=0,onChoose,onTravel}:{
-  start:number;end:number;columns:number;stars:readonly number[];current?:number;onChoose:(story:number)=>void;onTravel:()=>void;
+export function ClubAdventureMap({start,end,columns,device,orientation,stars,current=0,onChoose,onTravel}:{
+  start:number;end:number;columns:number;device:ClubMapDevice;orientation:'portrait'|'landscape';stars:readonly number[];current?:number;onChoose:(story:number)=>void;onTravel:()=>void;
 }){
   const [position,setPosition]=useState(current),[travelling,setTravelling]=useState<number|null>(null);
   const timer=useRef<ReturnType<typeof setTimeout>>(),pending=useRef(false),choose=useRef(onChoose);
@@ -39,7 +40,7 @@ export function ClubAdventureMap({start,end,columns,stars,current=0,onChoose,onT
   useEffect(()=>{
     pending.current=false;setTravelling(null);setPosition(current);
     return()=>{clearTimeout(timer.current);pending.current=false;};
-  },[start,end,columns,current]);
+  },[start,end,columns,current,device,orientation]);
   const nodes=clubMapLayout(start,end,columns),rows=Math.max(1,Math.ceil(nodes.length/columns));
   const location=nodes.find(node=>node.index===position)??nodes[0],wide=columns===3&&nodes.length===6;
   const hasWater=nodes.some(node=>CLUB_MAP_PLACES[CLUB_STATIONS[node.index].id].land==='water');
@@ -56,9 +57,9 @@ export function ClubAdventureMap({start,end,columns,stars,current=0,onChoose,onT
     timer.current=setTimeout(()=>{pending.current=false;choose.current(index);},1050);
   }
   if(!location)return null;
-  const sheepX=travelling===null?(wide?37:columns===3?34:50):location.signX+(location.signX>50?-10:10);
-  const sheepY=travelling===null?(wide?71:rows>=3?38:rows===2?58:60):Math.min(88,location.signY-12);
-  return <div class={'club-map'+(wide?' is-wide-world':'')+(travelling!==null?' is-travelling':'')} style={{'--map-columns':columns,'--map-rows':rows}} aria-label="Abenteuerkarte">
+  const sheepX=travelling===null?(columns===1?17:wide?61:columns===3?33:50):location.signX+(location.signX>50?-10:10);
+  const sheepY=travelling===null?(columns===1?56:wide?20:columns===3?22:14):Math.min(88,location.signY-12);
+  return <div data-map-device={device} data-map-orientation={orientation} class={'club-map'+(wide?' is-wide-world':'')+(travelling!==null?' is-travelling':'')} style={{'--map-columns':columns,'--map-rows':rows}} aria-label="Abenteuerkarte">
     <svg class="club-map-landscape" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
       <rect width="1000" height="700" fill="#d8e9c2"/><path d="M0 0h1000v117Q776 47 574 121T0 85Z" fill="#c6e7ee"/>
       <path d="M0 76Q132-12 256 73T525 79T789 57T1000 93V163Q773 95 566 174T0 143Z" fill="#bdd5b2" stroke="#a6c4a0" stroke-width="3"/>
