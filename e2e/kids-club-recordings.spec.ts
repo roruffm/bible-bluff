@@ -9,8 +9,6 @@ async function sheepOnly(page:Page){
   await expect(page.locator('.club-companion-name').first()).toHaveText('Salomäh');
   await expect(page.locator('.club .bluff-professor')).toHaveCount(0);
   await expect(page.getByText('Professor',{exact:false})).toHaveCount(0);
-  await expect(page.getByRole('button',{name:'Anhören',exact:true})).toHaveCount(0);
-  await expect(page.getByRole('button',{name:'Vorlesen stoppen',exact:true})).toHaveCount(0);
 }
 
 test('the sheep guides quiz and help without requesting the former Professor recordings',async({page})=>{
@@ -32,7 +30,8 @@ test('the sheep guides quiz and help without requesting the former Professor rec
   await expect(page.getByRole('dialog',{name:'Salomäh erzählt mehr',exact:true})).toBeVisible();
   // The extra explanation stays text-only, as requested, without a second mascot.
   await expect(page.getByRole('dialog').locator('.club-companion-figure')).toHaveCount(0);
-  expect(recordings).toEqual([]);
+  expect(recordings.length).toBeGreaterThan(0);
+  expect(recordings.every(url=>url.includes('/kids-club/audio/salomaeh/'))).toBe(true);
 });
 
 test('the sheep accompanies a complete puzzle and the painting workshop',async({page})=>{
@@ -51,7 +50,8 @@ test('the sheep accompanies a complete puzzle and the painting workshop',async({
   await page.getByRole('button',{name:'Alle an Bord!',exact:true}).click();
   await expect(page.locator('canvas[data-paint-ready="true"]')).toBeVisible();
   await sheepOnly(page);
-  expect(recordings).toEqual([]);
+  expect(recordings.length).toBeGreaterThan(0);
+  expect(recordings.every(url=>url.includes('/kids-club/audio/salomaeh/'))).toBe(true);
 });
 
 test('greeting the sheep rotates its replies without changing the saved game',async({page})=>{

@@ -6,4 +6,14 @@ export interface ClubAudioFile {
 }
 /** The sheep is the sole Kids Club narrator. Add only its supplied recordings here.
  * Earlier Professor recordings are deliberately not registered or requested. */
-export const CLUB_AUDIO_FILES:Readonly<Record<string,ClubAudioFile>> = {};
+export const CLUB_AUDIO_FILES:Readonly<Record<string,ClubAudioFile>> = {
+  'club-welcome':{src:'/kids-club/audio/salomaeh/club-welcome-v1.mp3'},
+  'club-greet-wool':{src:'/kids-club/audio/salomaeh/club-greet-wool-v1.mp3'},
+  'club-greet-curious':{src:'/kids-club/audio/salomaeh/club-greet-curious-v1.mp3'},
+  'club-greet-hello':{src:'/kids-club/audio/salomaeh/club-greet-hello-v1.mp3'},
+  'club-question':{src:'/kids-club/audio/salomaeh/club-question-v1.mp3'},
+  'club-puzzle-choose':{src:'/kids-club/audio/salomaeh/club-puzzle-choose-v1.mp3'},
+  'club-paint-choose':{src:'/kids-club/audio/salomaeh/club-paint-choose-v1.mp3'},
+  'club-paint-intro':{src:'/kids-club/audio/salomaeh/club-paint-intro-v1.mp3'},
+  'club-puzzle-intro':{src:'/kids-club/audio/salomaeh/club-puzzle-intro-v1.mp3'},
+};

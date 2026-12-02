@@ -37,8 +37,8 @@ export function ClubCompanion({state,text,speaking=false,eventKey='',hero=false,
     setGreeting(n=>n+1);
   }
   const greeted=!line&&canGreet&&event>0;
-  const mood=line?'playful':speaking?'cozy':greeted?'gentle':MOODS[state];
-  const gesture=line?GREETING_GESTURES[line]??'peek':speaking||greeted?'rest':GESTURES[state];
+  const mood=line?'playful':greeted?'gentle':MOODS[state];
+  const gesture=line?GREETING_GESTURES[line]??'peek':greeted?'rest':GESTURES[state];
   const lead=state==='success'?CLUB_LINES.correct:state==='puzzle-done'?CLUB_LINES.puzzleDone:'';
   const copy=line?CLUB_LINES[line]:lead&&text!==lead?lead+' '+text:text;
   return <div class={'club-companion companion-'+state+(hero?' is-hero':'')+(speaking?' is-speaking':'')+(!showFigure?' is-text-only':'')} data-companion-state={state}>

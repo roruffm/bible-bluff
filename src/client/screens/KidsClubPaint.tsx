@@ -10,11 +10,12 @@ import { ClubPaintCanvas } from '../components/ClubPaintCanvas';
 import { PAINT_PAGES } from '../lib/club-paint-pages';
 import { clubPage, type ClubTabletLayout } from '../lib/use-club-tablet';
 
-export function KidsClubPaint({galleryRequest,modePicker,tablet,playAudio,hasAudio,stopVoice,speaking}:{
-  galleryRequest:number;modePicker:ComponentChildren;tablet:ClubTabletLayout;playAudio:(ids:readonly string[],force?:boolean)=>void;
+export function KidsClubPaint({autoStart,galleryRequest,modePicker,tablet,playAudio,hasAudio,stopVoice,speaking}:{
+  autoStart:boolean;galleryRequest:number;modePicker:ComponentChildren;tablet:ClubTabletLayout;playAudio:(ids:readonly string[],force?:boolean)=>void;
   hasAudio:(ids:readonly string[])=>boolean;stopVoice:()=>void;speaking:boolean;
 }) {
   const [state,dispatch]=useReducer(updatePaint,undefined,()=>{try{return freshPaintSession(readPaintGame(localStorage.getItem(CLUB_STORAGE.paint))??freshPaintGame());}catch{return freshPaintSession(freshPaintGame());}});
+  const started=useRef(autoStart);
   const [page,setPage]=useState(0),[color,setColor]=useState<string>(PAINT_COLORS[6].value);
   const [ready,setReady]=useState(false),[storageError,setStorageError]=useState(false),[notice,setNotice]=useState('');
   const [dialog,setDialog]=useState<'clear'|'story'|null>(null),[saved,setSaved]=useState(false);
@@ -25,15 +26,19 @@ export function KidsClubPaint({galleryRequest,modePicker,tablet,playAudio,hasAud
   const art=station?PAINT_PAGES[station.id]:null,range=clubPage(CLUB_STATIONS.length,page,tablet.pageSize);
   const painted=Object.values(game.pages).filter(p=>Object.keys(p.fills).length>0).length;
   useLayoutEffect(()=>{try{localStorage.setItem(CLUB_STORAGE.paint,JSON.stringify(game));setStorageError(false);}catch{setStorageError(true);}},[game]);
-  useEffect(()=>{heading.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});return()=>stopVoice();},[game.story]);
+  useEffect(()=>{
+    heading.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+    if(started.current)playAudio([clubLineAudio(station?'paintIntro':'paintChoose')]);
+    return()=>stopVoice();
+  },[game.story]);
   useLayoutEffect(()=>{
     if(!tablet.active||!station||!pictureSpace.current)return;
     const space=pictureSpace.current;
     const measure=()=>{const box=space.getBoundingClientRect();setPictureWidth(Math.max(0,Math.floor(Math.min(box.width,box.height*11/7))));};
     measure();const observer=new ResizeObserver(measure);observer.observe(space);return()=>observer.disconnect();
   },[tablet.active,game.story]);
-  function open(story:string){setPaintEvent(0);stopVoice();setNotice('');setSaved(false);dispatch({type:'open',story});playAudio([clubLineAudio('paintIntro')]);}
-  function gallery(){stopVoice();setNotice('');setSaved(false);dispatch({type:'gallery'});playAudio([clubLineAudio('paintChoose')]);}
+  function open(story:string){started.current=true;setPaintEvent(0);stopVoice();setNotice('');setSaved(false);dispatch({type:'open',story});}
+  function gallery(){started.current=true;stopVoice();setNotice('');setSaved(false);dispatch({type:'gallery'});}
   useLayoutEffect(()=>{if(galleryRequest)gallery();},[galleryRequest]);
   function download(){
     if(!canvas.current||!station)return;

@@ -130,3 +130,7 @@
 @media(min-width:900px){
   .club-tablet :is(.club-result-scene,.puzzle-success) .club-companion.is-hero .club-companion-figure{width:clamp(128px,16vw,210px);flex-basis:clamp(128px,16vw,210px)}
 }
+/* Supplied recordings keep the current gesture and add a gentle speaking rhythm. */
+.club-companion.is-speaking .club-sheep-head-idle{animation:sheep-speaking-nod 2.4s ease-in-out infinite}
+@keyframes sheep-speaking-nod{0%,100%{transform:none}28%{transform:translateY(2px) rotate(.6deg)}60%{transform:translateY(-2px) rotate(-.8deg)}80%{transform:rotate(.3deg)}}
+@media(prefers-reduced-motion:reduce){.club-companion.is-speaking .club-sheep-head-idle{animation:none!important}}

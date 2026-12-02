@@ -12,7 +12,7 @@ export const CLUB_LINES = {
   next: 'Bereit für die nächste Geschichte? Tippe auf Weiter.',
   finish: 'Geschafft! Du hast alle Geschichten entdeckt. Schau dir deine Karten an!',
   puzzleChoose: 'Ich liebe Puzzle! Welches Bild setzen wir zusammen?',
-  puzzleIntro: 'Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen.',
+  puzzleIntro: 'Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild.',
   puzzleInstructions: 'Tippe ein Puzzleteil an. Tippe dann auf seinen Platz im Bild. Du kannst es auch dorthin ziehen. Bild ansehen zeigt dir die Vorlage. Mit Hilf mir setze ich ein Teil für dich ein.',
   puzzleSelect: 'Mähoment mal! Wo gehört dein Teil hin? Tippe auf seinen Platz.',
   puzzleRetry: 'Huch, das passt noch nicht. Suchen wir einen anderen Platz!',

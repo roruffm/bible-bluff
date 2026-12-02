@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-02",
+  "source": "Nine supplied MP3 recordings, copied unchanged. Speech content checked with Scribe. No speech generated.",
+  "recordings": [
+    {
+      "uploadedName": "1 schaf.mp3",
+      "cue": "club-welcome",
+      "asset": "/kids-club/audio/salomaeh/club-welcome-v1.mp3",
+      "duration": 5.328938,
+      "sha256": "2c20b881c65efb9786a847900f169f9c780d27a4f24923a361e49f4ba4cfbf10"
+    },
+    {
+      "uploadedName": "2 Schaf.mp3",
+      "cue": "club-greet-wool",
+      "asset": "/kids-club/audio/salomaeh/club-greet-wool-v1.mp3",
+      "duration": 3.160813,
+      "sha256": "415cb94c449c8f33b1119fb408f8185e394686c505937a0bf2c37604c9db6069"
+    },
+    {
+      "uploadedName": "3 schaf.mp3",
+      "cue": "club-greet-curious",
+      "asset": "/kids-club/audio/salomaeh/club-greet-curious-v1.mp3",
+      "duration": 3.866063,
+      "sha256": "8d145e1eb4cf53ad5e0303f7e6565b824ac0fe3b3283ce94d74852ee24cc561c"
+    },
+    {
+      "uploadedName": "4 schaf.mp3",
+      "cue": "club-greet-hello",
+      "asset": "/kids-club/audio/salomaeh/club-greet-hello-v1.mp3",
+      "duration": 3.239125,
+      "sha256": "1983b59600a1ee588f1a22e092c89a100235ca54f3ec6f492171d7eb70a49f68"
+    },
+    {
+      "uploadedName": "5 schaf.mp3",
+      "cue": "club-question",
+      "asset": "/kids-club/audio/salomaeh/club-question-v1.mp3",
+      "duration": 3.47425,
+      "sha256": "3d08a058f0a195c15622f05f118e1a8094da30bffb36cb9d1a3cab56be56025f"
+    },
+    {
+      "uploadedName": "6 schaf.mp3",
+      "cue": "club-puzzle-choose",
+      "asset": "/kids-club/audio/salomaeh/club-puzzle-choose-v1.mp3",
+      "duration": 3.709375,
+      "sha256": "00d615aa86a7deb6fb0fe2262ccc611a22344554a8d924afe2a6cacc2824b251"
+    },
+    {
+      "uploadedName": "7 schaf.mp3",
+      "cue": "club-paint-choose",
+      "asset": "/kids-club/audio/salomaeh/club-paint-choose-v1.mp3",
+      "duration": 5.328938,
+      "sha256": "07f1ad4903ff6206baf375be7ad341f76df6120e365f57f0b5d547440ce90402"
+    },
+    {
+      "uploadedName": "8 schaf.mp3",
+      "cue": "club-paint-intro",
+      "asset": "/kids-club/audio/salomaeh/club-paint-intro-v1.mp3",
+      "duration": 5.720813,
+      "sha256": "195e75e59b5ff312ef49b41b948746a2770d963d4d933e3550a248ee04de7f3b"
+    },
+    {
+      "uploadedName": "9 schaf.mp3",
+      "cue": "club-puzzle-intro",
+      "asset": "/kids-club/audio/salomaeh/club-puzzle-intro-v1.mp3",
+      "duration": 4.440813,
+      "sha256": "27d2c7d9bd7de6d674f9cb05ffda0df9c28c51a4d7446396e57970a0b2af931f"
+    }
+  ]
+}

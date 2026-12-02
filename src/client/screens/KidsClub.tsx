@@ -46,11 +46,12 @@ export function KidsClubPage() {
   const currentLevel=freePlay?stories.level:journey.level;
   const riddle=clubRiddle(game), station=CLUB_STATIONS[Math.min(game.step,stationCount-1)], total=collectedStars.reduce((a,b)=>a+b,0);
   const canSpeak=audio.any, questionCue=clubQuizAudio(station.id,game.level,'question');
-  const questionAudio=audio.available([questionCue]);
+  const questionPlaybackCue=audio.available([questionCue])?questionCue:clubLineAudio('question');
+  const questionAudio=audio.available([questionPlaybackCue]);
   const puzzleInstructionLine:ClubLine=audio.available([clubLineAudio('puzzleInstructions')])?'puzzleInstructions':'puzzleIntro';
   const stopVoice=audio.stop;
   const sayLine=(line:ClubLine,force=false)=>audio.play([clubLineAudio(line)],force);
-  function readQuestion(force=false){audio.play([questionCue],force);}
+  function readQuestion(force=false){audio.play([questionPlaybackCue],force);}
   function act(action:ClubAction){setStarted(true);if(singleStory&&(action.type==='answer'||action.type==='hint'))setStories(g=>updateClubStories(g,action));else setJourney(g=>updateClubGame(g,action));}
   function choose(index:number){
     act({type:'answer',index});
@@ -172,8 +173,8 @@ export function KidsClubPage() {
       {audioError&&<p class="club-notice" role="status">{audioError}</p>}
       {storageError&&<p class="club-notice" role="status">Dein Spielstand kann gerade nicht gespeichert werden. Lass die Seite geöffnet.</p>}
     </main>}
-    {!home&&mode==='puzzle'&&<KidsClubPuzzle galleryRequest={galleryRequest} modePicker={<ClubModePicker mode={mode} onChange={changeMode}/>} playAudio={audio.play} hasAudio={audio.available} stopVoice={stopVoice} speaking={speaking} audioCue={audio.cue} tablet={tablet}/>}
-    {!home&&mode==='paint'&&<KidsClubPaint galleryRequest={galleryRequest} modePicker={<ClubModePicker mode={mode} onChange={changeMode}/>} tablet={tablet} playAudio={audio.play} hasAudio={audio.available} stopVoice={stopVoice} speaking={speaking}/>}
+    {!home&&mode==='puzzle'&&<KidsClubPuzzle autoStart={started} galleryRequest={galleryRequest} modePicker={<ClubModePicker mode={mode} onChange={changeMode}/>} playAudio={audio.play} hasAudio={audio.available} stopVoice={stopVoice} speaking={speaking} audioCue={audio.cue} tablet={tablet}/>}
+    {!home&&mode==='paint'&&<KidsClubPaint autoStart={started} galleryRequest={galleryRequest} modePicker={<ClubModePicker mode={mode} onChange={changeMode}/>} tablet={tablet} playAudio={audio.play} hasAudio={audio.available} stopVoice={stopVoice} speaking={speaking}/>}
     {!home&&mode!=='quiz'&&audioError&&<p class="club-notice" role="status">{audioError}</p>}
     {!home&&mode==='quiz'&&(!singleStory&&freePlay||game.phase==='map')&&<footer class="club-footer"><a href="/">Biblebluff</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>}
 

@@ -22,7 +22,7 @@ function slotLabel(piece:number,level:PuzzleLevel){
   return vertical[Math.floor(piece/columns)]+' '+horizontal[piece%columns];
 }
 
-export function KidsClubPuzzle({galleryRequest,modePicker,playAudio,hasAudio,stopVoice,speaking,audioCue,tablet}:{galleryRequest:number;modePicker:ComponentChildren;playAudio:(ids:readonly string[],force?:boolean)=>void;hasAudio:(ids:readonly string[])=>boolean;stopVoice:()=>void;speaking:boolean;audioCue:string|null;tablet:ClubTabletLayout}){
+export function KidsClubPuzzle({autoStart,galleryRequest,modePicker,playAudio,hasAudio,stopVoice,speaking,audioCue,tablet}:{autoStart:boolean;galleryRequest:number;modePicker:ComponentChildren;playAudio:(ids:readonly string[],force?:boolean)=>void;hasAudio:(ids:readonly string[])=>boolean;stopVoice:()=>void;speaking:boolean;audioCue:string|null;tablet:ClubTabletLayout}){
   const [game,setGame]=useState(()=>{try{return readPuzzleGame(localStorage.getItem(SAVE))||freshPuzzleGame();}catch{return freshPuzzleGame();}});
   const [view,setView]=useState<'gallery'|'play'>(game.story===null?'gallery':'play');
   const [galleryPage,setGalleryPage]=useState(Math.floor((game.story??0)/tablet.pageSize));
@@ -36,7 +36,7 @@ export function KidsClubPuzzle({galleryRequest,modePicker,playAudio,hasAudio,sto
   function react(state:ClubCompanionState){setReaction(r=>({state,event:r.event+1}));}
   const [drag,setDrag]=useState<{piece:number;x:number;y:number;width:number}|null>(null);
   const dragRef=useRef<{piece:number;pointer:number;x:number;y:number;moving:boolean;width:number}|null>(null);
-  const suppressClick=useRef({piece:-1,until:0}),heading=useRef<HTMLHeadingElement>(null),started=useRef(false);
+  const suppressClick=useRef({piece:-1,until:0}),heading=useRef<HTMLHeadingElement>(null),started=useRef(autoStart);
   const board=puzzleBoard(game),count=puzzleCount(game.level),shape=PUZZLE_LEVELS[game.level];
   const solved=!!board&&board.placed.length===count;
   const station=CLUB_STATIONS[game.story??0];
@@ -101,7 +101,7 @@ export function KidsClubPuzzle({galleryRequest,modePicker,playAudio,hasAudio,sto
   const notice=storageError&&<p class="club-notice" role="status">Dein Puzzle kann gerade nicht gespeichert werden. Lass die Seite geöffnet.</p>;
 
   if(view==='gallery'||!board)return <main class="club-main puzzle-gallery">
-    <div class="club-gallery-top"><div class="club-gallery-heading">{modePicker}<h1 ref={heading} tabIndex={-1}>Welches Bild puzzelst du?</h1></div><ClubCompanion onSay={line=>playAudio([clubLineAudio(line)])} state="choose" text={CLUB_LINES.puzzleChoose} speaking={speaking} hero>{hasAudio([clubLineAudio('puzzleChoose')])&&<button class="club-secondary" onClick={()=>playAudio([clubLineAudio('puzzleChoose')],true)}><Icon name="sound"/>Anhören</button>}</ClubCompanion></div>
+    <div class="club-gallery-top"><div class="club-gallery-heading">{modePicker}<h1 ref={heading} tabIndex={-1}>Welches Bild puzzelst du?</h1></div><ClubCompanion onSay={line=>playAudio([clubLineAudio(line)])} state="choose" text={CLUB_LINES.puzzleChoose} speaking={speaking} hero>{hasAudio([clubLineAudio('puzzleChoose')])&&<button class="club-secondary" onClick={()=>{if(speaking)stopVoice();else playAudio([clubLineAudio('puzzleChoose')],true);}}><Icon name={speaking?'stop':'sound'}/>{speaking?'Stopp':'Anhören'}</button>}</ClubCompanion></div>
     <div class="club-gallery-options">
     <fieldset class="puzzle-levels"><legend>Wie viele Teile möchtest du?</legend>{(Object.keys(PUZZLE_LEVELS) as PuzzleLevel[]).map(level=><button key={level} class={choice===level?'is-selected':''} aria-pressed={choice===level} onClick={()=>setChoice(level)}><b>{puzzleCount(level)} Teile</b><span>{PUZZLE_LEVELS[level].label}</span></button>)}</fieldset>
     {board&&board.placed.length<count&&<button class="club-primary puzzle-resume" onClick={()=>start(game.story!,game.level)}><Icon name="play"/>Weiterpuzzeln <span>{station.title} · {count} Teile</span></button>}
