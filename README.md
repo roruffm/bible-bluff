@@ -2,6 +2,15 @@
 
 # Bible Bluff
 
+## Kids Club – Salomähs Abenteuerkarte
+
+Im Solo-Spiel unter `/kids-club/` wählen Kinder die zwölf Bibelgeschichten auf einer
+illustrierten Abenteuerkarte. Jeder Ort hat einen Namen; entdeckte Geschichten zeigen
+ihre gespeicherten Sterne. Salomäh hüpft zum angetippten Ort, bevor das Rätsel öffnet.
+Bei reduzierter Bewegung öffnet es sofort. Auf Tablets und Handys wird die Karte in
+passenden Abschnitten durchgeblättert. Freie Auswahl und die Reise der Reihe nach
+behalten ihre getrennten Spielstände und beide Schwierigkeitsstufen.
+
 ## BibleBluff Kids – Die große Bluff-Jagd
 
 Über das Kids-Logo oben links auf der Startseite oder direkt unter `/kids` erreichbar.
